@@ -213,7 +213,7 @@ footer .hand{font-family:var(--hand);font-size:30px;font-weight:700;color:var(--
   }
   [["then","fThen","pickThen"],["now","fNow","pickNow"]].forEach(function(x){
     $(x[1]).onchange=function(){ var f=this.files&&this.files[0]; if(!f) return;
-      shrink(f,function(data){ if(!data){ setMsg("That photo couldn't be read. Try a JPG or PNG.","err"); return; }
+      shrink(f,function(data){ if(!data){ setMsg("That photo couldn't be opened. If it's an iPhone (HEIC) photo, save it as JPG or take a screenshot of it and choose that.","err"); return; }
         pics[x[0]]=data; var p=$(x[2]), im=p.querySelector("img")||document.createElement("img"); im.src=data; im.alt=""; p.appendChild(im); setMsg(""); }); };
   });
 
@@ -228,17 +228,18 @@ footer .hand{font-family:var(--hand);font-size:30px;font-weight:700;color:var(--
     if(!API_URL){ setMsg("Uploads open very soon. Please try again in a day or two.","err"); return; }
     fSubmit.disabled=true; setMsg("Uploading… this can take up to a minute.");
     var body={ branch:fBranch.value, name:name, then:pics.then, now:pics.now, city:$("fCity").value, work:$("fWork").value, family:$("fFamily").value, memory:$("fMemory").value, linkedin:$("fLinkedin").value.trim(), code:code, consent:true };
-    MBMAuth.ensure().then(function(a){ body.me=a.me; body.pin=a.pin; return fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}); })
-      .then(function(r){return r.json();})
+    function send(tries){ return fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).then(function(r){return r.json();})
+      .catch(function(e){ if(tries>1){ setMsg("Slow connection, retrying…"); return new Promise(function(r){ setTimeout(r, tries===3?2000:5000); }).then(function(){ return send(tries-1); }); } throw e; }); }
+    MBMAuth.ensure().then(function(a){ body.me=a.me; body.pin=a.pin; return send(3); })
       .then(function(d){
         if(d.ok){
           entries[norm(d.entry.name)]=d.entry; active=d.entry.branch in ROSTER ? d.entry.branch : active; renderTabs(); render();
           setMsg("Done! Your card is up. Thank you!","ok"); setTimeout(function(){ dlg.close(); }, 1600); }
         else if(d.error==="auth"||d.error==="locked"){ MBMAuth.clear(); setMsg(d.error==="locked"?"Too many tries. Please wait 30 minutes.":"We couldn't confirm your registration. Close this and verify again.","err"); fSubmit.disabled=false; }
         else if(d.error==="code"){ setMsg("Upload failed. Please try again.","err"); fSubmit.disabled=false; }
-        else { setMsg("Upload failed: "+(d.error||"unknown error")+". Please try again.","err"); fSubmit.disabled=false; }
+        else { setMsg({photo:"The photo couldn't be saved. Try a smaller one.",name:"Choose your own name from the list (you can only edit your own card).",limit:"Too many uploads just now. Try again in an hour."}[d.error]||("Upload failed: "+(d.error||"unknown error")+". Please try again."),"err"); fSubmit.disabled=false; }
       })
-      .catch(function(){ setMsg("Couldn't reach the server. Check your connection and try again.","err"); fSubmit.disabled=false; });
+      .catch(function(e){ if(e==="cancel"){ fSubmit.disabled=false; setMsg(""); return; } setMsg("Couldn't reach the server after 3 tries. Check your connection and try again.","err"); fSubmit.disabled=false; });
   });
 
   q.addEventListener("input", render);

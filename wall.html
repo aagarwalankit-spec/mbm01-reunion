@@ -352,6 +352,15 @@ footer .hand{font-family:var(--hand);font-size:30px;font-weight:700;color:var(--
   // ---------- upload ----------
   var picked=[], up=$("up");
   $("openUp").onclick=function(){ if(!MBMAuth.get()){ MBMAuth.ensure().then(function(){ $("openUp").onclick(); }).catch(function(){}); return; } picked=[]; $("thumbs").textContent=""; $("files").value=""; $("cap").value=""; $("me").value=(MBMAuth.get()||{}).name||store("mbm01me")||""; msg(""); $("uGo").disabled=false; up.showModal(); };
+  // retry a POST up to 3 times when the connection or server hiccups
+  function postRetry(body, tries){ tries = tries || 3;
+    return post(JSON.parse(JSON.stringify(body))).then(function(d){
+      if(d && !d.ok && /busy|server|timeout|lock/i.test(String(d.error)) && tries > 1) return wait(2500).then(function(){ return postRetry(body, tries - 1); });
+      return d;
+    }).catch(function(e){ if(tries > 1) return wait(tries === 3 ? 2000 : 5000).then(function(){ return postRetry(body, tries - 1); }); throw e; });
+  }
+  function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+  var UPERR = { limit: "upload limit reached for now (try again in an hour)", photo: "photo couldn't be saved (try a smaller one)", consent: "consent box not ticked" };
   function msg(t,c){ var m=$("uMsg"); m.textContent=t; m.className="msg"+(c?" "+c:""); }
   function shrink(file, cb){
     var url=URL.createObjectURL(file), im=new Image();
@@ -360,8 +369,12 @@ footer .hand{font-family:var(--hand);font-size:30px;font-weight:700;color:var(--
     im.onerror=function(){ URL.revokeObjectURL(url); cb(""); }; im.src=url;
   }
   $("files").onchange=function(){
-    var fs=[].slice.call(this.files||[],0,6); picked=[]; $("thumbs").textContent=""; if(!fs.length) return; msg("Preparing photos…");
-    var left=fs.length; fs.forEach(function(f,i){ shrink(f,function(d){ if(d){ picked[i]=d; var t=document.createElement("img"); t.src=d; t.alt=""; $("thumbs").appendChild(t);} if(--left===0) msg(picked.filter(Boolean).length+" ready"); }); });
+    var all=[].slice.call(this.files||[]), fs=all.slice(0,10), extra=all.length-fs.length, bad=0; picked=[]; $("thumbs").textContent=""; if(!fs.length) return; msg("Preparing photos…");
+    var left=fs.length; fs.forEach(function(f,i){ shrink(f,function(d){ if(d){ picked[i]=d; var t=document.createElement("img"); t.src=d; t.alt=""; $("thumbs").appendChild(t);} else bad++;
+      if(--left===0){ var n=picked.filter(Boolean).length, t=n+" ready";
+        if(bad) t+=" · "+bad+" couldn't be opened (iPhone HEIC? open it in Photos and share/save as JPG, or take a screenshot)";
+        if(extra>0) t+=" · max 10 at a time, "+extra+" left out";
+        msg(t, bad||extra>0 ? "err" : ""); } }); });
   };
   $("upForm").addEventListener("submit", function(ev){
     ev.preventDefault();
@@ -370,13 +383,18 @@ footer .hand{font-family:var(--hand);font-size:30px;font-weight:700;color:var(--
     if(!me) return msg("Type your name.","err");
     if(!$("ok").checked) return msg("Tick the box to allow showing the photos.","err");
     store("mbm01me", me); $("uGo").disabled=true;
-    var i=0, added=[];
+    var i=0, added=[], failed=[];
     (function next(){
-      if(i>=list.length){ msg("Done! "+added.length+" photo"+(added.length!==1?"s":"")+" added."+(window.skipped?" "+window.skipped+" already on the wall, skipped.":""),"ok"); window.skipped=0; photos=photos.concat(added); render(); board(); setTimeout(function(){ up.close(); if(added[0]) open(added[0].id); }, 900); return; }
+      if(i>=list.length){ var t="Done! "+added.length+" photo"+(added.length!==1?"s":"")+" added."+(window.skipped?" "+window.skipped+" already on the wall, skipped.":"");
+        if(failed.length) t+=" "+failed.length+" failed: "+failed.filter(function(v,k,a){return a.indexOf(v)===k;}).join("; ")+".";
+        msg(t, failed.length && !added.length ? "err" : "ok"); window.skipped=0; $("uGo").disabled=false;
+        if(failed.length && !added.length) return; photos=photos.concat(added); render(); board(); if(!failed.length) setTimeout(function(){ up.close(); if(added[0]) open(added[0].id); }, 900); return; }
       msg("Uploading "+(i+1)+" of "+list.length+"…");
-      post({action:"wall_upload",photo:list[i],caption:$("cap").value,uploader:me,consent:true,source:"upload"}).then(function(d){
-        if(d.ok) added.push(d.photo); else if(d.error==="dup"){ window.skipped=(window.skipped||0)+1; } else if(d.error==="auth"||d.error==="locked"){ MBMAuth.clear(); msg("We couldn't confirm your registration. Close and tap Upload photos to verify again.","err"); $("uGo").disabled=false; return; } i++; next();
-      }).catch(function(){ msg("Upload stopped (connection). "+added.length+" uploaded.","err"); photos=photos.concat(added); render(); $("uGo").disabled=false; });
+      postRetry({action:"wall_upload",photo:list[i],caption:$("cap").value,uploader:me,consent:true,source:"upload"}).then(function(d){
+        if(d.ok) added.push(d.photo); else if(d.error==="dup"){ window.skipped=(window.skipped||0)+1; } else if(d.error==="auth"||d.error==="locked"){ MBMAuth.clear(); msg(d.error==="locked"?"Too many tries. Please wait 30 minutes.":"We couldn't confirm your registration. Close and tap Upload photos to verify again.","err"); $("uGo").disabled=false; return; }
+        else failed.push(UPERR[d.error]||("error "+(d.error||"unknown")));
+        i++; next();
+      }, function(){ failed.push("no connection"); i++; next(); });
     })();
   });
 
