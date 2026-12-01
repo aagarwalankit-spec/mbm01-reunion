@@ -1,0 +1,162 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Post to Instagram · MBM '01</title>
+<meta property="og:title" content="Post to the MBM '01 Instagram">
+<meta property="og:description" content="Send your photos, posters and videos to @mbm01forever. The committee reviews them and they go up automatically.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Figtree:wght@400;500;600;700;800&family=Permanent+Marker&display=swap">
+<style>
+:root{--ground:#F5EFE4;--paper:#FFFCF6;--ink:#1C2A44;--ink-2:#4A566E;--line:#DDD2BF;--sand:#B8612F;--blue:#2E5597;--mustard:#E8BA4A;--ok:#2E7D4F;--display:"Permanent Marker",cursive;--hand:"Caveat",cursive;--body:"Figtree",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--ground:#0F1526;--paper:#18203A;--ink:#F1E9DA;--ink-2:#B5BCCB;--line:#2C3656;--sand:#E08E5B;--blue:#86A8E6;--ok:#6CC08F}}
+*{box-sizing:border-box}body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.55 var(--body)}
+.wrap{max-width:760px;margin-inline:auto;padding-inline:16px}
+nav{border-bottom:1px solid var(--line)}nav .wrap{display:flex;align-items:center;height:56px}
+.brand{font-family:var(--display);font-size:22px;color:var(--ink);text-decoration:none}.brand b{color:var(--sand);font-weight:400}
+.hero{display:flex;gap:18px;align-items:center;padding-block:28px 10px}
+.hero img{width:96px;height:96px;border-radius:22px;box-shadow:0 10px 26px rgba(0,0,0,.25);flex:none}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.05;margin:0 0 6px;font-weight:800}
+.lead{color:var(--ink-2);margin:0}
+.btn{display:inline-flex;align-items:center;gap:8px;font:700 17px/1 var(--body);padding:15px 22px;border-radius:13px;border:0;background:#E8BA4A;color:#1C2A44;cursor:pointer;text-decoration:none}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:16px 0}
+.card h2{margin:0 0 8px;font-size:20px}
+ol{margin:0;padding-left:22px}li{margin:6px 0}
+.ok{color:var(--ok);font-weight:700}
+.small{font-size:14px;color:var(--ink-2)}
+[hidden]{display:none!important}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+.tabs button{font:700 15px/1 var(--body);padding:11px 15px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+.inp{width:100%;font:16px/1.4 var(--body);padding:12px 13px;border-radius:12px;border:1px solid var(--line);background:var(--ground);color:var(--ink)}
+textarea.inp{min-height:110px;resize:vertical}
+label.f{display:grid;gap:6px;font-weight:700;font-size:15px;margin:12px 0}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:10px}
+.thumbs img,.thumbs video{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;background:#000;display:block}
+.pickc{border:3px solid transparent;border-radius:12px;padding:0;background:none;cursor:pointer;text-align:left;color:var(--ink);font:13px/1.3 var(--body)}
+.pickc[aria-pressed="true"]{border-color:var(--sand)}
+.pickc img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:9px;display:block;background:#ddd}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:12px 0}
+.consent input{width:20px;height:20px;margin-top:2px;flex:none}
+.msg{font-weight:700;min-height:1.4em;margin:10px 0 0}.msg.err{color:#B03A2E}.msg.ok{color:var(--ok)}
+.mine{display:grid;gap:8px}.mine .row{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font-size:15px}
+.st{font-weight:700;white-space:nowrap}
+</style>
+<link rel="stylesheet" href="theme.css?v=2"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1C2A44"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="MBM '01"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+</head><body>
+<nav id="mbm-nav"><div class="wrap"><a class="brand" href="index.html">MBM <b>'01</b></a></div></nav>
+<main class="wrap">
+  <h1 style="margin-top:28px">Post to Instagram 📸</h1>
+  <p class="lead">Send your photos, posters, dares or a short video to <a href="https://www.instagram.com/mbm01forever/" target="_blank" rel="noopener">@mbm01forever</a>. The committee takes a quick look, and approved posts go up automatically, usually within a few hours.</p>
+
+  <div class="card" id="gate">
+    <h2>Registered batchmates only</h2>
+    <p class="small">Confirm with your registered name and the last 4 digits of your mobile.</p>
+    <button class="btn" id="login" type="button">Sign in</button>
+    <p class="msg" id="gMsg" role="status"></p>
+  </div>
+
+  <form class="card" id="f" hidden>
+    <div class="tabs" role="group" aria-label="What are you posting?">
+      <button type="button" data-k="photos" aria-pressed="true">🖼️ Photos</button>
+      <button type="button" data-k="creation" aria-pressed="false">🎨 My poster / dare</button>
+      <button type="button" data-k="video" aria-pressed="false">🎬 Short video</button>
+    </div>
+    <div data-p="photos">
+      <label class="f">Choose 1–5 photos<input class="inp" type="file" id="ph" accept="image/*" multiple></label>
+      <p class="small">More than one becomes a swipeable carousel. Very tall or wide photos are trimmed to fit Instagram.</p>
+      <div class="thumbs" id="phT"></div>
+    </div>
+    <div data-p="creation" hidden>
+      <p class="small" id="crHint">Pick one of the posters or dares you made. <a href="poster.html">Make a poster</a> · <a href="dare.html">Make a dare</a></p>
+      <div class="thumbs" id="crList"></div>
+    </div>
+    <div data-p="video" hidden>
+      <label class="f">Choose a video (3–60 seconds, up to 30 MB)<input class="inp" type="file" id="vd" accept="video/mp4,video/quicktime,video/*"></label>
+      <p class="small">It goes up as a Reel. Upright (phone held straight) looks best.</p>
+      <div class="thumbs" id="vdT"></div>
+    </div>
+    <label class="f">Caption<textarea class="inp" id="cap" maxlength="1500" placeholder="e.g. Hostel 6 gang, final year. Who remembers this night? 😄"></textarea></label>
+    <p class="small">We add “📸 Shared by <span id="meName">you</span> · mbm01.life” and the batch hashtags automatically. The committee may tidy the caption.</p>
+    <label class="consent"><input type="checkbox" id="ok"> <span>These are my photos/video, and everyone clearly visible is OK with being posted publicly on Instagram.</span></label>
+    <button class="btn" id="go" type="submit">Send for review</button>
+    <p class="msg" id="fMsg" role="status" aria-live="polite"></p>
+  </form>
+
+  <section class="card" id="mineSec" hidden>
+    <h2>Your submissions</h2>
+    <div class="mine" id="mine"><p class="small">Loading…</p></div>
+  </section>
+</main>
+<script src="auth.js"></script>
+<script src="nav.js" defer></script>
+<script src="app.js" defer></script>
+<script>
+(function(){
+  var API="https://script.google.com/macros/s/AKfycby7EIHjCJ053khkkMHN4-gx1mttPKGnQrIkiNw7YXcTFotYF1it1OUQYgCQzlJSMfd9Ng/exec";
+  var $=function(id){return document.getElementById(id);}, kind="photos", photos=[], video="", creation=(location.search.match(/[?&]c=([A-Za-z0-9_-]+)/)||[])[1]||"";
+  function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
+  function msg(id,t,c){ var m=$(id); m.textContent=t||""; m.className="msg "+(c||""); }
+  function norm(s){ return String(s||"").toLowerCase().replace(/[^a-z ]/g,"").replace(/\s+/g," ").trim(); }
+  function same(a,b){ a=norm(a).split(" "); b=norm(b).split(" "); return a[0]===b[0] && a[a.length-1]===b[b.length-1]; }
+  function post(body){ var a=MBMAuth.get(); if(!a) return Promise.reject("auth"); body.code="MBM2001"; body.me=a.me; body.pin=a.pin;
+    return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).then(function(r){ return r.json(); }); }
+  var ERR={auth:"Please sign in again.",locked:"Too many tries. Wait 30 minutes.",limit:"You've sent a lot today. Try again tomorrow.",photo:"A photo couldn't be saved. Try smaller ones.",video:"The video couldn't be saved. Try a shorter one (under 30 MB).",caption:"Add a caption.",consent:"Tick the box to confirm.",owner:"You can only send posters and dares you made.",dup:"That one is already sent.",id:"Couldn't find that poster. Refresh and try again."};
+  var ST={pending:["⏳ Waiting for review",""],approved:["✅ Approved, going up soon","ok"],posted:["📤 On Instagram","ok"],rejected:["✖ Not approved",""],failed:["⚠ Couldn't post, the committee will check",""]};
+
+  function start(){ msg("gMsg","");
+    MBMAuth.ensure().then(function(a){ $("gate").hidden=true; $("f").hidden=false; $("mineSec").hidden=false; $("meName").textContent=a.me; mine(); loadCreations(a.me); if(creation) tab("creation"); })
+      .catch(function(e){ if(e!=="cancel") msg("gMsg","No connection. Try again.","err"); }); }
+  $("login").onclick=start; if(MBMAuth.get()) start();
+
+  function tab(k){ kind=k; [].forEach.call(document.querySelectorAll(".tabs button"),function(b){ b.setAttribute("aria-pressed", b.dataset.k===k); });
+    [].forEach.call(document.querySelectorAll("[data-p]"),function(p){ p.hidden=p.dataset.p!==k; }); msg("fMsg",""); }
+  [].forEach.call(document.querySelectorAll(".tabs button"),function(b){ b.onclick=function(){ tab(b.dataset.k); }; });
+
+  // fit a photo to Instagram's allowed shape (4:5 to 1.91:1), max 1440px, JPEG
+  function fit(file, cb){ var url=URL.createObjectURL(file), im=new Image();
+    im.onload=function(){ var w=im.naturalWidth, h=im.naturalHeight, sx=0, sy=0, sw=w, sh=h, r=w/h;
+      if(r<0.8){ sh=Math.round(w/0.8); sy=Math.round((h-sh)/2); } else if(r>1.91){ sw=Math.round(h*1.91); sx=Math.round((w-sw)/2); }
+      var s=Math.min(1,1440/Math.max(sw,sh)), c=document.createElement("canvas"); c.width=Math.round(sw*s); c.height=Math.round(sh*s);
+      var x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,c.width,c.height); x.drawImage(im,sx,sy,sw,sh,0,0,c.width,c.height); URL.revokeObjectURL(url); cb(c.toDataURL("image/jpeg",0.86)); };
+    im.onerror=function(){ URL.revokeObjectURL(url); cb(""); }; im.src=url; }
+  $("ph").onchange=function(){ var fs=[].slice.call(this.files||[]), use=fs.slice(0,5), bad=0, left=use.length; photos=[]; $("phT").textContent=""; if(!left) return; msg("fMsg","Preparing photos…");
+    use.forEach(function(f,i){ fit(f,function(d){ if(d){ photos[i]=d; } else bad++;
+      if(--left===0){ photos=photos.filter(Boolean); photos.forEach(function(d){ var t=new Image(); t.src=d; t.alt=""; $("phT").appendChild(t); });
+        msg("fMsg", photos.length+" ready"+(bad?" · "+bad+" couldn't be opened (iPhone HEIC? save as JPG or screenshot it)":"")+(fs.length>5?" · only the first 5 are used":""), bad||fs.length>5?"err":""); } }); }); };
+
+  $("vd").onchange=function(){ var f=this.files&&this.files[0]; video=""; $("vdT").textContent=""; if(!f) return;
+    if(f.size>30*1024*1024){ msg("fMsg","That video is over 30 MB. Trim it or send a shorter clip.","err"); this.value=""; return; }
+    var u=URL.createObjectURL(f), v=document.createElement("video"); v.preload="metadata"; v.muted=true; v.playsInline=true; v.src=u; v.controls=true;
+    v.onloadedmetadata=function(){ if(v.duration && (v.duration<3||v.duration>60)){ msg("fMsg","Videos need to be 3 to 60 seconds long (this one is "+Math.round(v.duration)+"s).","err"); $("vd").value=""; return; }
+      $("vdT").appendChild(v); msg("fMsg","Reading video…"); var r=new FileReader(); r.onload=function(){ video=r.result; msg("fMsg","Video ready ("+(f.size/1048576).toFixed(1)+" MB)"); }; r.readAsDataURL(f); };
+    v.onerror=function(){ msg("fMsg","That video can't be played here. Try an MP4.","err"); }; };
+
+  function loadCreations(me){ fetch(API+"?action=creations",{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
+    var box=$("crList"); box.textContent=""; var list=(d.items||[]).filter(function(x){ return same(x.by,me) || x.id===creation; });
+    if(!list.length){ box.appendChild(el("p","small","You haven't made any yet.")); return; }
+    list.forEach(function(it){ var b=el("button","pickc"); b.type="button"; b.setAttribute("aria-pressed", it.id===creation);
+      var im=new Image(); im.referrerPolicy="no-referrer"; im.alt=""; im.src="https://drive.google.com/thumbnail?id="+encodeURIComponent(it.photo)+"&sz=w400"; b.appendChild(im);
+      b.appendChild(el("div",null,(it.kind==="dare"?"Dare":"Poster")+(it.to?" · "+it.to:"")));
+      b.onclick=function(){ creation=it.id; [].forEach.call(box.querySelectorAll(".pickc"),function(z){ z.setAttribute("aria-pressed", z===b); });
+        if(!$("cap").value) $("cap").value = it.kind==="dare" ? ("New dare on the MBM '01 wall! "+(it.title?"“"+it.title+"”":"")+(it.to?" for "+it.to:"")+" 😄 Make yours at mbm01.life") : ((it.title||"A poster for the Silver Jubilee")+" 🎉 25–27 Dec 2026, Garh Govind, Jodhpur"); };
+      box.appendChild(b); if(it.id===creation) b.onclick(); }); }).catch(function(){}); }
+
+  function mine(){ post({action:"insta_mine"}).then(function(d){ var box=$("mine"); box.textContent="";
+    if(!d.ok || !d.items.length){ box.appendChild(el("p","small","Nothing sent yet.")); return; }
+    d.items.forEach(function(it){ var r=el("div","row"), l=el("div"); l.appendChild(el("div",null,(it.caption||"").slice(0,70)+((it.caption||"").length>70?"…":"")));
+      l.appendChild(el("div","small",it.ts+(it.note?" · "+it.note:""))); r.appendChild(l); var s=ST[it.status]||[it.status,""]; r.appendChild(el("span","st "+s[1],s[0])); box.appendChild(r); }); }).catch(function(){}); }
+
+  $("f").addEventListener("submit",function(ev){ ev.preventDefault();
+    var cap=$("cap").value.trim(), body={action:"insta_submit",kind:kind,caption:cap,consent:$("ok").checked};
+    if(kind==="photos"){ if(!photos.length) return msg("fMsg","Choose at least one photo.","err"); body.photos=photos; }
+    if(kind==="creation"){ if(!creation) return msg("fMsg","Pick a poster or dare.","err"); body.creationId=creation; }
+    if(kind==="video"){ if(!video) return msg("fMsg","Choose a video (wait until it says ready).","err"); body.videoFile=video; }
+    if(cap.length<3) return msg("fMsg","Add a caption.","err");
+    if(!body.consent) return msg("fMsg","Tick the box to confirm.","err");
+    $("go").disabled=true; msg("fMsg", kind==="photos"&&photos.length>1||kind==="video" ? "Uploading… this can take a minute." : "Sending…");
+    var tries=0; (function send(){ post(body).then(function(d){ $("go").disabled=false;
+      if(d.ok){ msg("fMsg","Sent! The committee will review it. You'll see the status below.","ok"); photos=[]; video=""; $("phT").textContent=""; $("vdT").textContent=""; $("ph").value=""; $("vd").value=""; $("cap").value=""; $("ok").checked=false; mine(); }
+      else { if(d.error==="auth") MBMAuth.clear(); msg("fMsg",ERR[d.error]||("Couldn't send: "+(d.error||"error")),"err"); } })
+      .catch(function(){ if(++tries<3){ msg("fMsg","Slow connection, retrying…"); setTimeout(send, tries*2500); } else { $("go").disabled=false; msg("fMsg","Couldn't reach the server. Check your connection and try again.","err"); } }); })();
+  });
+})();
+</script>
+</body></html>

@@ -100,6 +100,11 @@ textarea.inp{min-height:130px;resize:vertical;line-height:1.45}
       <p class="small" style="margin:6px 0 12px">Hide anything that shouldn't be on the home page. Faded ones are hidden.</p>
       <div class="cgrid" id="cItems" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px"></div>
     </section>
+    <section style="margin:0 0 40px" id="igSec">
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">📸 Instagram submissions <span class="tag" id="igCount" hidden></span></h2><button class="btn ghost sm" id="igRefresh" type="button">Refresh</button></div>
+      <p class="small" style="margin:6px 0 12px">Batchmates send these from <a href="insta.html">Post to Instagram</a>. Approved posts go out on @mbm01forever automatically (checked every 2 hours, 9 AM–9 PM, max 3 a day). You can edit the caption before approving.</p>
+      <div id="igItems" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px"></div>
+    </section>
   </div>
 </main>
 <script src="auth.js"></script>
@@ -116,7 +121,7 @@ textarea.inp{min-height:130px;resize:vertical;line-height:1.45}
 
   function signIn(){ msg("gMsg","");
     MBMAuth.ensure().then(function(){ msg("gMsg","Checking admin access…"); return post({action:"news_list"}); }).then(function(d){
-      if(d.ok){ $("gate").hidden=true; $("app").hidden=false; list(d.news); cList(); }
+      if(d.ok){ $("gate").hidden=true; $("app").hidden=false; list(d.news); cList(); iList(); }
       else { if(d.error==="auth") MBMAuth.clear(); msg("gMsg",ERR[d.error]||"Couldn't sign in.","err"); } }).catch(function(e){ if(e!=="cancel") msg("gMsg","No connection. Try again.","err"); }); }
   $("login").onclick=signIn; if(MBMAuth.get()) signIn();
 
@@ -141,6 +146,29 @@ textarea.inp{min-height:130px;resize:vertical;line-height:1.45}
       var k=el("button","btn ghost sm",it.show?"Hide":"Show"); k.type="button"; k.onclick=function(){ k.disabled=true; post({action:"creation_set",id:it.id,value:!it.show}).then(function(r){ if(r.ok) cList(); else { k.disabled=false; alert(ERR[r.error]||"Couldn't update."); } }).catch(function(){ k.disabled=false; }); };
       c.appendChild(k); box.appendChild(c); }); }).catch(function(){}); }
   $("cRefresh").onclick=cList;
+
+  var IGST={pending:"⏳ Waiting for review",approved:"✅ Approved · in the queue",posted:"📤 Posted",rejected:"✖ Not approved",failed:"⚠ Posting failed"};
+  function igMedia(m){ var w=el("div"); w.style.cssText="display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory";
+    (m||[]).forEach(function(x){ var e;
+      if(x.type==="video"){ e=document.createElement("iframe"); e.src="https://drive.google.com/file/d/"+encodeURIComponent(x.id)+"/preview"; e.allow="autoplay"; e.style.cssText="border:0;width:100%;aspect-ratio:9/16;max-height:420px;border-radius:8px;background:#000;flex:0 0 100%"; }
+      else { e=new Image(); e.referrerPolicy="no-referrer"; e.alt=""; e.loading="lazy"; e.src="https://drive.google.com/thumbnail?id="+encodeURIComponent(x.id)+"&sz=w600"; e.style.cssText="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;background:#ddd;flex:0 0 "+((m.length>1)?"85%":"100%")+";scroll-snap-align:start"; }
+      w.appendChild(e); }); return w; }
+  function iList(){ var box=$("igItems"); post({action:"insta_list"}).then(function(d){ box.textContent=""; if(!d.ok){ box.appendChild(el("p","small",ERR[d.error]||"Couldn't load.")); return; }
+    var pend=d.items.filter(function(x){return x.status==="pending";}).length, cnt=$("igCount"); cnt.hidden=!pend; cnt.textContent=pend+" to review";
+    if(!d.items.length){ box.appendChild(el("p","small","No submissions yet.")); return; }
+    d.items.forEach(function(it){ var c=el("article","it"+(it.status==="rejected"?" off":"")); c.style.padding="10px";
+      c.appendChild(igMedia(it.media));
+      c.appendChild(el("div","meta",(IGST[it.status]||it.status)+" · "+it.by+" · "+it.ts+(it.reviewer?" · by "+it.reviewer:"")+(it.posted?" · "+it.posted:"")));
+      if(it.note) c.appendChild(el("p","small",it.note));
+      var ta=el("textarea","inp"); ta.value=it.caption; ta.rows=4; ta.maxLength=1900; ta.style.cssText="width:100%;margin:6px 0"; ta.disabled=it.status==="posted"; c.appendChild(ta);
+      if(it.status!=="posted"){ var r=el("div","row"), note=el("input","inp"); note.placeholder="Note to sender (optional)"; note.maxLength=200; note.style.flex="1 1 100%";
+        [["approve",it.status==="approved"?"Save caption":"Approve"],["reject","Reject"]].forEach(function(b){ if(b[0]==="reject"&&it.status==="rejected") return;
+          var k=el("button","btn sm"+(b[0]==="reject"?" ghost":""),b[1]); k.type="button"; k.onclick=function(){ if(b[0]==="approve"&&!confirm("Post this on @mbm01forever (public)?")) return; k.disabled=true;
+            post({action:"insta_review",id:it.id,decision:b[0],caption:ta.value,note:note.value}).then(function(x){ if(x.ok) iList(); else { k.disabled=false; alert(ERR[x.error]||"Couldn't update."); } }).catch(function(){ k.disabled=false; }); };
+          r.appendChild(k); });
+        r.appendChild(note); c.appendChild(r); }
+      box.appendChild(c); }); }).catch(function(){}); }
+  $("igRefresh").onclick=iList;
   function refresh(){ post({action:"news_list"}).then(function(d){ if(d.ok) list(d.news); }); }
   $("refresh").onclick=refresh;
 

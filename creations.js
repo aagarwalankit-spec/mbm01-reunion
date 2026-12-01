@@ -18,7 +18,8 @@
   function doSave(a, o, sig){
     say(o.box, "Adding it to the home page…");
     return post(a, o).then(function(d){
-      if (d.ok) { lastSig = sig; say(o.box, "✓ Added to the home page. Everyone can see it under “Dares & posters”.", "ok"); try { sessionStorage.removeItem("mbm01cre"); } catch (e) {} }
+      if (d.ok) { lastSig = sig; var ig = el("a", "btn ghost", "📸 Share on Instagram"); ig.href = "insta.html?c=" + encodeURIComponent(d.id); ig.style.display = "inline-flex";
+        say(o.box, "✓ Added to the home page. Everyone can see it under “Dares & posters”.", "ok", ig); try { sessionStorage.removeItem("mbm01cre"); } catch (e) {} }
       else { if (d.error === "auth" && window.MBMAuth) MBMAuth.clear(); say(o.box, d.error === "limit" ? "You've added a lot today. Try again in an hour." : d.error === "auth" ? "Couldn't confirm it's you. Tap below to try again." : "Couldn't add it to the home page right now.", "err", d.error === "auth" ? askBtn(o, sig) : null); }
     }).catch(function(){ say(o.box, "No connection, so it wasn't added to the home page.", "err"); });
   }
