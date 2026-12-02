@@ -10,9 +10,9 @@
       ["Schedule", H("#schedule"), "🗓️"], ["Venues", H("#venues"), "🏰"], ["Travel & stay", H("#travel"), "🚆"],
       ["Food menu", "menu.html", "🍛"], ["Announcements", "news.html", "📣"], ["FAQ", H("#faq"), "❓"], ["Get the app", "get-app.html", "📲"] ] },
     { t: "Batchmates", items: [
-      ["Who's coming", H("#batch"), "✅"], ["Then & Now", "batchmates.html", "📸"], ["Slam Book", "slam.html", "📖"], ["Professional Wall", "work.html", "🏢"], ["Memories", H("#memories"), "🎞️"] ] },
+      ["Batch list", H("#batch"), "✅"], ["Then & Now", "batchmates.html", "📸"], ["Slam Book", "slam.html", "📖"], ["Professional Wall", "work.html", "🏢"], ["Memories", H("#memories"), "🎞️"] ] },
     { t: "Photos", items: [ ["Photo Wall", "wall.html", "🖼️"], ["Photo Booth", "booth.html", "🤳"], ["Poster Maker", "poster.html", "🎨"], ["Post to Instagram", "insta.html", "📸"] ] },
-    { t: "Games", items: [ ["Play & challenges", "play.html", "🎲"], ["Canteen Catch", "game.html", "🥟"], ["Dare Card", "dare.html", "🎯"] ] }
+    { t: "Games", items: [ ["Play & challenges", H("#play"), "🎲"], ["Canteen Catch", "game.html", "🥟"], ["Dare Card", "dare.html", "🎯"] ] }
   ];
 
   var css =
@@ -67,7 +67,7 @@
   function closeAll(){ groups.forEach(function(w){ w.classList.remove("open"); w.firstChild.setAttribute("aria-expanded", "false"); }); }
 
   var mb = el("button", "mb"); mb.type = "button"; mb.setAttribute("aria-expanded", "false"); mb.setAttribute("aria-controls", "mbmmp"); mb.appendChild(el("i")); mb.appendChild(document.createTextNode("Menu")); inr.appendChild(mb);
-  var cta = el("a", "cta", "Register"); cta.href = H("#register"); inr.appendChild(cta);
+  var cta = el("a", "cta", "Photo Wall"); cta.href = "wall.html"; inr.appendChild(cta);
 
   var mp = el("div", "mp"); mp.id = "mbmmp";
   GROUPS.forEach(function(g){ var s = el("div"); s.appendChild(el("h3", null, g.t)); var l = el("div", "l"); g.items.forEach(function(it){ l.appendChild(link(it)); }); s.appendChild(l); mp.appendChild(s); });

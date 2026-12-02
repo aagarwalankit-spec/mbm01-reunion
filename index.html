@@ -4,10 +4,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Figtree:wght@400;500;600;700;800&family=Permanent+Marker&display=swap">
 <style>
-:root{
-  --ground:#F5EFE4; --paper:#FFFCF6; --ink:#1C2A44; --ink-2:#4A566E; --line:#DDD2BF;
-  --sand:#B8612F; --blue:#2E5597; --mustard:#E8BA4A; --mustard-ink:#1C2A44;
-  --band:#1C2A44; --band-ink:#F5EFE4; --band-2:#C9D3E6;
+:root{color-scheme:light;
+  --ground:#F3EAD9; --paper:#FFFAF0; --ink:#1A1613; --ink-2:#5C5248; --line:#DED0B8;
+  --sand:#B8441A; --blue:#7A5410; --mustard:#D9A63A; --mustard-ink:#1A1613;
+  --band:#1A1613; --band-ink:#F7ECD6; --band-2:#D8C9AD;
   --shadow:0 1px 2px rgba(40,30,15,.08),0 8px 24px rgba(40,30,15,.10);
   --tbc-bg:#FBE7B8; --tbc-ink:#6B4A06;
   --display:"Permanent Marker","Marker Felt","Comic Sans MS",cursive;
@@ -17,18 +17,18 @@
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     color-scheme:dark;
-    --ground:#0F1526; --paper:#18203A; --ink:#F1E9DA; --ink-2:#B5BCCB; --line:#2C3656;
-    --sand:#E08E5B; --blue:#86A8E6; --mustard:#E4B862; --mustard-ink:#1C2A44;
-    --band:#0A0F1C; --band-ink:#F1E9DA; --band-2:#9DAACB;
+    --ground:#12100E; --paper:#1E1A16; --ink:#F3EAD9; --ink-2:#C2B49B; --line:#3A3129;
+    --sand:#E2774A; --blue:#D9A63A; --mustard:#D9A63A; --mustard-ink:#1A1613;
+    --band:#0F0D0B; --band-ink:#F3EAD9; --band-2:#C2B49B;
     --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.45);
     --tbc-bg:#3A3016; --tbc-ink:#F1CF7C;
   }
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --ground:#0F1526; --paper:#18203A; --ink:#F1E9DA; --ink-2:#B5BCCB; --line:#2C3656;
-  --sand:#E08E5B; --blue:#86A8E6; --mustard:#E4B862; --mustard-ink:#1C2A44;
-  --band:#0A0F1C; --band-ink:#F1E9DA; --band-2:#9DAACB;
+  --ground:#12100E; --paper:#1E1A16; --ink:#F3EAD9; --ink-2:#C2B49B; --line:#3A3129;
+  --sand:#E2774A; --blue:#D9A63A; --mustard:#D9A63A; --mustard-ink:#1A1613;
+  --band:#0F0D0B; --band-ink:#F3EAD9; --band-2:#C2B49B;
   --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.45);
   --tbc-bg:#3A3016; --tbc-ink:#F1CF7C;
 }
@@ -40,7 +40,7 @@ a{color:var(--blue)}
 :focus-visible{outline:3px solid var(--mustard);outline-offset:2px;border-radius:4px}
 .wrap{max-width:1080px;margin-inline:auto;padding-inline:20px}
 .label{font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sand)}
-h2{font-size:clamp(30px,5vw,44px);line-height:1.1;margin:.2em 0 .5em;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:.2em 0 .5em;font-family:var(--display);font-weight:400;letter-spacing:-.01em;text-wrap:balance}
 h3{font-size:20px;margin:0 0 .3em;line-height:1.25}
 p{margin:0 0 .8em;max-width:65ch}
 .hand{font-family:var(--hand);font-weight:700}
@@ -64,7 +64,7 @@ nav.top li a.cta{background:var(--ink);color:var(--ground)}
 .hero-img::after{content:"";position:absolute;inset:auto 0 -1px 0;height:46px;background:var(--ground);
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 46' preserveAspectRatio='none'%3E%3Cpath d='M0 22 L40 18 L85 26 L130 15 L180 24 L230 12 L290 22 L340 16 L400 27 L455 14 L510 23 L570 17 L620 26 L680 13 L735 22 L790 16 L850 25 L905 12 L960 21 L1020 15 L1075 24 L1130 14 L1200 20 L1200 46 L0 46Z' fill='black'/%3E%3C/svg%3E") center/100% 100%;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 46' preserveAspectRatio='none'%3E%3Cpath d='M0 22 L40 18 L85 26 L130 15 L180 24 L230 12 L290 22 L340 16 L400 27 L455 14 L510 23 L570 17 L620 26 L680 13 L735 22 L790 16 L850 25 L905 12 L960 21 L1020 15 L1075 24 L1130 14 L1200 20 L1200 46 L0 46Z' fill='black'/%3E%3C/svg%3E") center/100% 100%}
-.hero-note{position:absolute;right:max(20px,calc((100% - 1040px)/2));top:22px;background:#FFFCF3;color:#1C2A44;padding:12px 16px 10px;transform:rotate(3deg);box-shadow:var(--shadow);font-family:var(--hand);font-size:24px;line-height:1.05;font-weight:700;max-width:200px}
+.hero-note{position:absolute;right:max(20px,calc((100% - 1040px)/2));top:22px;background:#FFFCF3;color:#1A1613;padding:12px 16px 10px;transform:rotate(3deg);box-shadow:var(--shadow);font-family:var(--hand);font-size:24px;line-height:1.05;font-weight:700;max-width:200px}
 .hero-note::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:20px;transform:translateX(-50%) rotate(-4deg);background:rgba(232,186,74,.75)}
 @media (max-width:560px){.hero-note{display:none}}
 .lockup{display:grid;grid-template-columns:1fr auto;gap:28px 40px;align-items:end;padding-block:8px 34px}
@@ -96,8 +96,8 @@ nav.top li a.cta{background:var(--ink);color:var(--ground)}
 section{padding-block:72px 8px;scroll-margin-top:60px}
 .intro{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
 .intro .big{font-size:clamp(20px,2.4vw,24px);line-height:1.5}
-.checklist{list-style:none;padding:20px 24px;margin:0;background:#FFFCF3;color:#1C2A44;box-shadow:var(--shadow);transform:rotate(1.5deg);font-family:var(--hand);font-size:28px;font-weight:700;line-height:1.35}
-.checklist li::before{content:"\2611";margin-right:10px;color:#2E5597}
+.checklist{list-style:none;padding:20px 24px;margin:0;background:#FFFCF3;color:#1A1613;box-shadow:var(--shadow);transform:rotate(1.5deg);font-family:var(--hand);font-size:28px;font-weight:700;line-height:1.35}
+.checklist li::before{content:"\2611";margin-right:10px;color:#B8441A}
 @media (max-width:760px){.intro{grid-template-columns:1fr}.checklist{max-width:340px}}
 
 /* schedule */
@@ -115,25 +115,6 @@ section{padding-block:72px 8px;scroll-margin-top:60px}
 @media (max-width:860px){.days{grid-template-columns:1fr}}
 .note{font-size:14.5px;color:var(--ink-2);margin-top:14px}
 
-/* register */
-.register{background:var(--band);color:var(--band-ink);border-radius:22px;padding:clamp(24px,5vw,48px);display:grid;grid-template-columns:1.2fr 1fr;gap:36px}
-.register h2{color:var(--band-ink)}
-.register .label{color:var(--mustard)}
-.register p{color:var(--band-2)}
-.steps{list-style:none;counter-reset:s;padding:0;margin:18px 0 24px;display:grid;gap:12px}
-.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;color:var(--band-ink)}
-.steps li::before{content:counter(s);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--mustard);color:#1C2A44;font-weight:800}
-.register .btn{background:var(--mustard);border-color:var(--mustard);color:#1C2A44}
-.register .btn.ghost{background:transparent;color:var(--band-ink);border-color:var(--band-2)}
-.card-dark{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:20px}
-.card-dark h3{color:var(--band-ink)}
-.card-dark dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:15.5px}
-.card-dark dt{color:var(--band-2);font-weight:600}
-.card-dark dd{margin:0;font-weight:700}
-.msg{margin-top:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px}
-.msg pre{white-space:pre-wrap;font:15px/1.5 var(--body);margin:8px 0 14px;color:var(--band-ink);max-height:180px;overflow:auto}
-.copied{font-weight:700;color:var(--mustard);margin-left:10px}
-@media (max-width:820px){.register{grid-template-columns:1fr}}
 
 /* travel */
 .travel-band{height:clamp(160px,26vw,260px);border-radius:18px;background:url(img/jodhpur.jpg) center 55%/cover;margin-bottom:26px;position:relative;overflow:hidden}
@@ -155,7 +136,7 @@ section{padding-block:72px 8px;scroll-margin-top:60px}
 .pola{margin:0;background:#FFFCF6;padding:10px 10px 0;box-shadow:var(--shadow);transform:rotate(var(--r,0deg));transition:transform .25s ease}
 .pola:hover{transform:rotate(0) scale(1.03);z-index:2}
 .pola img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;filter:sepia(.12) saturate(.95)}
-.pola figcaption{font-family:var(--hand);font-weight:700;font-size:23px;color:#1C2A44;text-align:center;padding:6px 0 8px}
+.pola figcaption{font-family:var(--hand);font-weight:700;font-size:23px;color:#1A1613;text-align:center;padding:6px 0 8px}
 .ask{margin-top:30px;padding:16px 20px;border:2px dashed var(--line);border-radius:14px;font-size:16px}
 
 /* faq */
@@ -166,7 +147,7 @@ section{padding-block:72px 8px;scroll-margin-top:60px}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{margin:10px 0 2px;color:var(--ink-2)}
 
-footer{margin-top:80px;border-top:1px solid var(--line);padding-block:36px 48px;text-align:center}
+footer{margin-top:0;border-top:1px solid var(--line);padding-block:36px 48px;text-align:center}
 footer .hand{font-size:34px;color:var(--ink)}
 footer p{margin:6px auto 0;color:var(--ink-2);font-size:14.5px}
 .venues{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -194,7 +175,7 @@ footer p{margin:6px auto 0;color:var(--ink-2);font-size:14.5px}
 .stat b{display:block;font-size:40px;line-height:1;color:var(--band-ink);font-variant-numeric:tabular-nums}
 .feature{margin:0 0 34px;background:#FFFCF6;padding:12px 12px 0;box-shadow:var(--shadow);transform:rotate(-.6deg)}
 .feature img{display:block;width:100%;height:auto}
-.feature figcaption{font-family:var(--hand);font-weight:700;font-size:24px;color:#1C2A44;text-align:center;padding:8px 0 10px}
+.feature figcaption{font-family:var(--hand);font-weight:700;font-size:24px;color:#1A1613;text-align:center;padding:8px 0 10px}
 .batch-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 22px}
 .chip{font:600 14px/1 var(--body);padding:9px 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink-2);cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--ground);border-color:var(--ink)}
@@ -206,14 +187,9 @@ footer p{margin:6px auto 0;color:var(--ink-2);font-size:14.5px}
 .bgroup h3 span{color:var(--ink-2);font-variant-numeric:tabular-nums}
 .bgroup ul{list-style:none;margin:0;padding:0;font-size:15.5px;line-height:1.75}
 .bempty{color:var(--ink-2)}
-.bgroup li.paid{background:#D9F7E4;color:#0B6B31;font-weight:700;border-radius:7px;padding:0 8px;margin:2px 0 2px -8px;display:table}
-.bgroup li.paid::after{content:" ✓";font-weight:800}
 .bgroup li.mem{color:var(--ink-2);font-style:italic}
 .bgroup li.mem::after{content:" · in memory";font-size:13px}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bgroup li.paid{background:#0F4D2A;color:#B9F6CA}}
-:root[data-theme="dark"] .bgroup li.paid{background:#0F4D2A;color:#B9F6CA}
 .blegend{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:-8px 0 20px;font-size:14.5px;color:var(--ink-2)}
-.blegend .sw{display:inline-block;background:#D9F7E4;color:#0B6B31;font-weight:700;border-radius:7px;padding:1px 8px}
 .blegend b{color:var(--ink)}
 .mascot-wrap{justify-self:end;display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:-150px;position:relative}
 .mascot{width:200px;height:auto;display:block;filter:drop-shadow(0 6px 10px rgba(40,30,15,.18));transform-origin:50% 100%;animation:mama 3.5s ease-in-out infinite}
@@ -238,9 +214,141 @@ footer p{margin:6px auto 0;color:var(--ink-2);font-size:14.5px}
 .gg-gal img{width:100%;height:100%;object-fit:cover;display:block}
 .gg-gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;font-size:13px;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6))}
 @media (max-width:820px){.gg-wrap{grid-template-columns:1fr}.gg-gal{grid-template-columns:repeat(2,1fr)}}
+
+/* ===== games & countdown (merged from play.html) ===== */
+.pz{--green:#2e9a52;--blue:#1a1613;--hi:#3a2c1e;--deep:#0f0d0b;--deep2:#1e1a16;--deep3:#3a3027;--deepline:#3a3129;--mus:#d9a63a;--musd:#8d6a1c;--red:#c2491d;--redd:#7a2c10;--paper:#fffaf0;--dink:#1a1613;--dink2:#5c5248;--onhero:#f7ecd6;--onhero2:#d8c9ad;--ondeep2:#c2b49b;--bgL:#f3ead9;--bgD:#12100e;--inkD:#f3ead9;--lineL:#ded0b8;--softL:#ebdfc9;
+--bg:light-dark(var(--bgL),var(--bgD));--ink:light-dark(var(--dink),var(--inkD));--ink2:light-dark(var(--dink2),var(--ondeep2));--card:light-dark(var(--paper),var(--deep2));--line:light-dark(var(--lineL),var(--deepline));--soft:light-dark(var(--softL),var(--deepline));}
+.pz *{box-sizing:border-box;min-width:0}
+.pz{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.pz a{color:inherit}
+.pz .band{padding-block:clamp(40px,6vw,84px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.pz .in{max-width:1180px;margin-inline:auto}
+.pz h1,.pz h2,.pz h3,.pz .mk{font-family:"Permanent Marker",cursive;font-weight:400;letter-spacing:-.01em;line-height:1.05;margin:0}
+.pz h2{font-size:clamp(32px,5vw,52px);margin-bottom:.35em;text-wrap:balance}
+.pz .hand{font-family:Caveat,cursive;font-weight:700}
+.pz p{margin:0 0 .8em;max-width:62ch}
+.pz .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .15s}
+.pz .btn:hover{transform:translateY(-2px) rotate(-1deg)}
+.pz .b-red{background:var(--red);color:#fff;box-shadow:0 4px 0 var(--redd)}
+.pz .b-mus{background:var(--mus);color:var(--dink);box-shadow:0 4px 0 var(--musd)}
+.pz .b-ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.pz .tick{position:sticky;top:0;z-index:20;background:var(--red);color:#fff;font-weight:800;font-size:14px;overflow:hidden;white-space:nowrap;padding-block:9px}
+.pz .tick div{display:inline-block;animation:run 40s linear infinite}
+.pz .tick span{margin-right:42px}
+@keyframes run{to{transform:translateX(-50%)}}
+.pz .hero{background:radial-gradient(circle at 80% 20%,var(--hi) 0,var(--blue) 40%,var(--deep) 100%);color:var(--onhero);overflow:hidden}
+.pz .hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.pz .kick{font-size:clamp(26px,3vw,34px);color:var(--mus);transform:rotate(-2deg);display:inline-block}
+.pz .hero h1{font-size:clamp(46px,7.2vw,92px);margin:.08em 0 .15em}
+.pz .hero h1 em{font-style:normal;color:var(--mus)}
+.pz .sub{font-size:19px;color:var(--onhero2);max-width:40ch}
+.pz .cd{display:flex;gap:10px;margin:26px 0 28px;flex-wrap:wrap}
+.pz .cd>div{background:var(--paper);color:var(--dink);border-radius:14px;padding:10px 6px 8px;width:clamp(74px,9vw,104px);text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.pz .cd b{display:block;font:900 clamp(38px,5vw,60px)/1 Figtree;font-variant-numeric:tabular-nums}
+.pz .cd small{font-size:13px;font-weight:700;color:var(--dink2)}
+.pz .cd>div.dd{background:var(--mus)}
+.pz .ctas{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.pz .stack{position:relative;height:min(520px,46vw);min-height:360px}
+.pz .pol{position:absolute;background:var(--paper);padding:10px 10px 34px;width:62%;box-shadow:0 14px 30px rgba(0,0,0,.35);margin:0}
+.pz .pol img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#ccc}
+.pz .pol span{position:absolute;left:12px;right:12px;bottom:6px;font:700 20px/1 Caveat,cursive;color:var(--dink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pz .pin{position:absolute;top:-8px;left:50%;width:16px;height:16px;border-radius:50%;background:var(--red);box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.pz .stamp{position:absolute;right:0;bottom:2%;width:150px;height:150px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;text-align:center;transform:rotate(12deg);font:400 22px/1.05 "Permanent Marker";box-shadow:0 8px 0 var(--redd);z-index:5;padding:14px}
+.pz .arcade .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.pz .pts{background:var(--deep);color:var(--mus);border-radius:16px;padding:10px 18px;font-weight:800;white-space:nowrap}
+.pz .pts b{font:900 30px/1 Figtree;color:#fff;margin-right:6px}
+.pz .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.pz .game{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.pz .game h3{font-size:30px}
+.pz .tag{display:inline-block;font:800 13px Figtree;background:var(--red);color:#fff;border-radius:99px;padding:3px 10px;margin-bottom:6px}
+.pz .tag.y{background:var(--mus);color:var(--dink)}
+.pz .tag.b{background:var(--blue);color:#fff}
+.pz .tag.g{background:var(--green);color:#fff}
+.pz .muted{color:var(--ink2);font-size:15px;margin:0}
+.pz .qimg{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:var(--soft);display:block}
+.pz .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pz .opts button,.pz .tot button{font:700 16px Figtree;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;padding:6px 10px}
+.pz .opts button:hover,.pz .tot button:hover{border-color:var(--blue)}
+.pz .opts button.ok{background:var(--green);border-color:var(--green);color:#fff}
+.pz .opts button.no{background:var(--red);border-color:var(--red);color:#fff}
+.pz .qbar{display:flex;justify-content:space-between;font-weight:700;font-size:15px;color:var(--ink2)}
+.pz .bingo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.pz .bingo button{aspect-ratio:1;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 12.5px/1.2 Figtree;padding:5px;cursor:pointer;overflow-wrap:anywhere}
+.pz .bingo button[aria-pressed=true]{background:var(--mus);border-color:var(--musd);color:var(--dink);position:relative}
+.pz .bingo button[aria-pressed=true]::after{content:"";position:absolute;inset:18%;border:3px solid var(--red);border-radius:50%;transform:rotate(-12deg);opacity:.75}
+.pz .bingo button.win{background:var(--red);color:#fff;border-color:var(--red)}
+.pz .bmsg{font:400 24px "Permanent Marker";color:var(--red);min-height:30px}
+.pz .tot{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}
+.pz .tot button{min-height:84px;font-size:18px}
+.pz .tot i{font:400 22px "Permanent Marker";font-style:normal;color:var(--red)}
+.pz .prog{height:8px;border-radius:9px;background:var(--soft);overflow:hidden}
+.pz .prog i{display:block;height:100%;background:var(--mus);transition:width .3s}
+.pz .persona{background:var(--deep);color:var(--onhero);border-radius:16px;padding:18px}
+.pz .persona .mk{color:var(--mus);font-size:28px;margin-bottom:6px}
+.pz .ch{background:var(--deep);color:#f3ead8}
+.pz .ch .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:start}
+.pz .ch p{color:var(--ondeep2)}
+.pz .today{background:var(--mus);color:var(--dink);border-radius:22px;padding:26px;transform:rotate(-1deg);box-shadow:0 8px 0 var(--musd)}
+.pz .today .mk{font-size:clamp(26px,3vw,36px);margin:6px 0 10px}
+.pz .cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin-top:22px}
+.pz .cal button{border-radius:12px;border:2px solid var(--deepline);background:var(--deep2);color:var(--ondeep2);min-height:64px;font:800 13px Figtree;cursor:pointer;padding:4px}
+.pz .cal button b{display:block;font:900 22px/1 Figtree;color:#fff}
+.pz .cal button.done{background:var(--green);border-color:var(--green);color:#fff}
+.pz .cal button.now{border-color:var(--mus);box-shadow:0 0 0 3px var(--mus)}
+.pz .cal button:disabled{opacity:.4;cursor:default}
+.pz .cal button[aria-current=true]{background:var(--deep3)}
+.pz .more{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pz .tile{display:block;text-decoration:none;border-radius:18px;padding:20px;min-height:150px;color:var(--dink);transition:transform .15s}
+.pz .tile:hover{transform:translateY(-3px) rotate(-1deg)}
+.pz .tile h3{font-size:24px;margin-bottom:6px}
+.pz .tile p{font-size:15px;margin:0}
+.pz .reel{background:var(--mus);color:var(--dink)}
+.pz .reel .top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.pz .strip{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 4px 26px}
+.pz .strip .pol{position:relative;flex:0 0 clamp(220px,26vw,300px);width:auto;scroll-snap-align:start;box-shadow:0 10px 20px rgba(0,0,0,.2)}
+.pz .strip .pol:nth-child(odd){transform:rotate(-2deg)}
+.pz .strip .pol:nth-child(even){transform:rotate(2deg)}
+.pz .strip .by{position:absolute;right:10px;top:-10px;background:var(--red);color:#fff;font:800 12px Figtree;padding:3px 9px;border-radius:99px}
+.pz .arr{display:flex;gap:8px}
+.pz .arr button{width:48px;height:48px;border-radius:50%;border:2px solid var(--dink);background:transparent;font:800 20px Figtree;cursor:pointer;color:var(--dink)}
+.pz .days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:18px}
+.pz .day{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:24px}
+.pz .day .d{font:400 64px/1 "Permanent Marker";color:var(--blue)}
+.pz .day .w{font-weight:800;color:var(--red);font-size:15px}
+.pz .day h3{margin:8px 0 10px;font:800 22px Figtree}
+.pz .day ul{margin:0;padding-left:18px;color:var(--ink2)}
+.pz .last{background:var(--red);color:#fff}
+.pz .last .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:30px;align-items:center}
+.pz .last h2{font-size:clamp(40px,6.5vw,84px)}
+.pz .foot{background:var(--deep);color:var(--ondeep2);font-size:14px}
+.pz .toast{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:0 10px 24px rgba(0,0,0,.18);font-size:15px;max-width:330px;display:flex;gap:10px;align-items:center;transform:translateY(160%);transition:transform .45s}
+.pz .toast.show{transform:none}
+.pz .toast i{width:10px;height:10px;border-radius:50%;background:var(--green);flex:none}
+@media(max-width:900px){.pz .more{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.pz .hero .in,.pz .ch .in,.pz .last .in,.pz .grid2{grid-template-columns:minmax(0,1fr)}
+.pz .stack{height:340px;min-height:0}
+.pz .days{grid-template-columns:minmax(0,1fr)}
+.pz .stamp{width:118px;height:118px;font-size:18px}}
+@media(max-width:520px){.pz .cd>div{width:calc(25% - 8px)}
+.pz .cd{gap:8px}
+.pz .toast{right:16px;max-width:none}
+.pz .bingo button{font-size:11px}
+.pz .more{grid-template-columns:minmax(0,1fr)}
+.pz .tile{min-height:0}}
+@media(prefers-reduced-motion:reduce){.pz *{animation:none!important;transition:none!important}}
+/* homepage merge fixes */
+.pz .tick{position:relative;z-index:1}
+.pz .tag{text-transform:none;letter-spacing:0;margin-top:0}
+.pz .btn{line-height:1.1;border:0}
+.pz .kick{text-decoration:none}
+.pz .hero{position:relative}
+.pz section.band{scroll-margin-top:60px}
+.pz .in{max-width:1040px}
+.pz .tag.b,.pz .pts{box-shadow:inset 0 0 0 1.5px var(--mus)}
+
 </style>
 <link rel="stylesheet" href="theme.css?v=2">
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1C2A44"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="MBM '01"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1A1613"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="MBM '01"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 </head><body>
 
 <nav class="top" aria-label="Sections">
@@ -251,7 +359,7 @@ footer p{margin:6px auto 0;color:var(--ink-2);font-size:14.5px}
       <li><a href="menu.html">Food menu</a></li>
       <li><a href="game.html">Game</a></li>
       <li><a href="dare.html">Dare Card</a></li>
-      <li><a href="play.html">Play</a></li>
+      <li><a href="#play">Games</a></li>
       <li><a href="#venues">Venues</a></li>
       <li><a href="#travel">Travel &amp; stay</a></li>
       <li><a href="#memories">Memories</a></li>
@@ -261,41 +369,37 @@ footer p{margin:6px auto 0;color:var(--ink-2);font-size:14.5px}
       <li><a href="wall.html">Photo Wall</a></li>
       <li><a href="booth.html">Photo Booth</a></li>
       <li><a href="#faq">FAQ</a></li>
-      <li class="keep"><a class="cta" href="#register">Register</a></li>
     </ul>
   </div>
 </nav>
 
-<header class="hero" id="top">
-  <div class="hero-img" role="img" aria-label="Main building of Mugneeram Bangur Memorial Engineering College, Jodhpur">
+<div class="pz">
+<div class="tick" aria-label="Updates"><div id="tk"></div></div>
+<header class="hero band" id="top">
+ <div class="in">
+  <div>
+   <span class="kick hand">MBM '01 · Silver Jubilee · 25 years later</span>
+   <h1>Chai pe milte hain, <em>Jodhpur</em> mein!</h1>
+   <p class="sub">MBM Silver Jubilee · 25–27 Dec 2026 · Garh Govind Resort. Every branch, every gang, one last roll call.</p>
+   <div class="cd" aria-live="off">
+    <div class="dd"><b id="cdD">23</b><small>days</small></div>
+    <div><b id="cdH">00</b><small>hours</small></div>
+    <div><b id="cdM">00</b><small>mins</small></div>
+    <div><b id="cdS">00</b><small>secs</small></div>
+   </div>
+   <div class="ctas">
+    <a class="btn b-red" href="#play">Play while you wait →</a>
+    <a class="btn b-ghost" style="color:var(--onhero)" href="#schedule">See the schedule</a>
+   </div>
   </div>
-  <div class="wrap">
-    <div class="lockup">
-      <div>
-        <h1 class="logo">MBM <span>'01</span></h1>
-        <div class="reunion">Silver Jubilee Reunion</div>
-        <p class="tag">25 years later. '01 batch.</p>
-      </div>
-      <div class="mascot-wrap">
-        <div class="bubble">Chai pe milte hain, Jodhpur mein!</div>
-        <svg class="mascot" xmlns="http://www.w3.org/2000/svg" viewBox="60 30 480 780" role="img" aria-label="Mirchi Mama, the MBM '01 reunion mascot: a smiling mirchi bada in a leheriya safa with a big moustache, holding a kulhad of chai"> <defs> <radialGradient id="batter" cx="40%" cy="35%" r="75%"> <stop offset="0" stop-color="#F4C66A"/> <stop offset=".55" stop-color="#E0A043"/> <stop offset="1" stop-color="#B8692C"/> </radialGradient> <pattern id="leheriya" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"> <rect width="28" height="28" fill="#C0392B"/> <rect y="0" width="28" height="7" fill="#E8BA4A"/> <rect y="14" width="28" height="5" fill="#E67E22"/> </pattern> <linearGradient id="chilli" x1="0" y1="0" x2="1" y2="1"> <stop offset="0" stop-color="#7BC043"/> <stop offset="1" stop-color="#2E7D32"/> </linearGradient> </defs> <ellipse cx="300" cy="790" rx="150" ry="15" fill="#1C2A44" opacity=".18"/> <path d="M258 680 L 250 752" stroke="#8A4A1C" stroke-width="16" stroke-linecap="round"/> <path d="M340 680 L 350 752" stroke="#8A4A1C" stroke-width="16" stroke-linecap="round"/> <path d="M212 760 Q 214 782 246 784 L 276 784 Q 284 766 266 752 L 228 752 Q 214 752 212 760 Z" fill="#1C2A44" stroke="#0F1A2E" stroke-width="4" stroke-linejoin="round"/> <path d="M388 760 Q 386 782 354 784 L 324 784 Q 316 766 334 752 L 372 752 Q 386 752 388 760 Z" fill="#1C2A44" stroke="#0F1A2E" stroke-width="4" stroke-linejoin="round"/> <path d="M214 762 Q 200 750 210 738" fill="none" stroke="#E8BA4A" stroke-width="5" stroke-linecap="round"/> <path d="M386 762 Q 400 750 390 738" fill="none" stroke="#E8BA4A" stroke-width="5" stroke-linecap="round"/> <path d="M300 170 C 330 168, 352 178, 366 196 C 380 204, 392 222, 392 240 C 404 256, 408 280, 402 300 C 414 320, 416 348, 408 370 C 418 392, 418 420, 410 442 C 420 466, 418 494, 408 516 C 414 540, 410 566, 396 586 C 398 612, 384 636, 364 650 C 352 672, 326 688, 300 690 C 274 688, 248 672, 236 650 C 216 636, 202 612, 204 586 C 190 566, 186 540, 192 516 C 182 494, 180 466, 190 442 C 182 420, 182 392, 192 370 C 184 348, 186 320, 198 300 C 192 280, 196 256, 208 240 C 208 222, 220 204, 234 196 C 248 178, 270 168, 300 170 Z" fill="url(#batter)" stroke="#8A4A1C" stroke-width="6" stroke-linejoin="round"/> <g fill="#9C5A22" opacity=".55"> <circle cx="232" cy="560" r="4"/><circle cx="252" cy="600" r="3"/><circle cx="370" cy="560" r="4"/><circle cx="352" cy="610" r="3"/> <circle cx="224" cy="470" r="3"/><circle cx="382" cy="480" r="3"/><circle cx="300" cy="640" r="4"/><circle cx="274" cy="660" r="3"/> <circle cx="330" cy="655" r="3"/><circle cx="214" cy="520" r="3"/><circle cx="392" cy="530" r="3"/> </g> <g fill="#FBE3A6" opacity=".7"> <circle cx="248" cy="530" r="3"/><circle cx="360" cy="590" r="2.5"/><circle cx="238" cy="620" r="2.5"/><circle cx="376" cy="450" r="2.5"/> </g> <path d="M372 612 C 382 600, 392 606, 388 620 C 384 634, 368 640, 362 630 C 358 624, 364 618, 372 612 Z" fill="url(#chilli)" stroke="#8A4A1C" stroke-width="4" stroke-linejoin="round"/> <path d="M206 420 L 394 560 L 386 594 L 198 454 Z" fill="#1C2A44" stroke="#0F1A2E" stroke-width="4" stroke-linejoin="round"/> <text x="0" y="0" transform="translate(300 512) rotate(36.7)" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="22" fill="#E8BA4A" letter-spacing="2">MBM '01</text> <path d="M200 470 Q 150 470 140 520" fill="none" stroke="#8A4A1C" stroke-width="16" stroke-linecap="round"/> <path d="M112 506 L 168 506 L 160 560 Q 140 568 120 560 Z" fill="#B8612F" stroke="#5C2E14" stroke-width="4" stroke-linejoin="round"/> <path d="M112 506 L 168 506" stroke="#7E3D17" stroke-width="7" stroke-linecap="round"/> <ellipse cx="140" cy="506" rx="26" ry="5" fill="#C9954F"/> <path d="M128 492 Q 118 478 130 466 Q 140 454 132 440 M 150 492 Q 142 476 154 464 Q 164 452 156 438" fill="none" stroke="#9AA3B1" stroke-width="4" stroke-linecap="round" opacity=".8"/> <circle cx="150" cy="528" r="14" fill="#E0A043" stroke="#8A4A1C" stroke-width="4"/> <path d="M402 460 Q 452 446 462 404" fill="none" stroke="#8A4A1C" stroke-width="16" stroke-linecap="round"/> <g fill="#E0A043" stroke="#8A4A1C" stroke-width="4" stroke-linejoin="round"> <ellipse cx="444" cy="366" rx="8" ry="17" transform="rotate(-28 444 366)"/> <ellipse cx="458" cy="358" rx="8" ry="19" transform="rotate(-10 458 358)"/> <ellipse cx="474" cy="358" rx="8" ry="19" transform="rotate(8 474 358)"/> <ellipse cx="488" cy="366" rx="7.5" ry="16" transform="rotate(26 488 366)"/> <ellipse cx="438" cy="396" rx="7.5" ry="14" transform="rotate(-62 438 396)"/> <circle cx="464" cy="390" r="22"/> </g> <path d="M500 330 Q 514 346 508 364 M 510 316 Q 530 340 522 370" fill="none" stroke="#E8BA4A" stroke-width="5" stroke-linecap="round"/> <path d="M236 272 Q 256 256 282 266" fill="none" stroke="#3B2410" stroke-width="9" stroke-linecap="round"/> <path d="M318 266 Q 344 256 364 272" fill="none" stroke="#3B2410" stroke-width="9" stroke-linecap="round"/> <ellipse cx="262" cy="298" rx="17" ry="20" fill="#FFFFFF" stroke="#3B2410" stroke-width="4"/> <ellipse cx="338" cy="298" rx="17" ry="20" fill="#FFFFFF" stroke="#3B2410" stroke-width="4"/> <circle cx="266" cy="302" r="9" fill="#2A1A0C"/><circle cx="334" cy="302" r="9" fill="#2A1A0C"/> <circle cx="269" cy="298" r="3" fill="#FFFFFF"/><circle cx="337" cy="298" r="3" fill="#FFFFFF"/> <path d="M300 306 Q 316 330 298 338" fill="none" stroke="#8A4A1C" stroke-width="5" stroke-linecap="round"/> <path d="M252 368 Q 300 420 348 368 Q 300 388 252 368 Z" fill="#7A2E1A" stroke="#3B2410" stroke-width="4" stroke-linejoin="round"/> <path d="M268 376 Q 300 390 332 376 L 328 384 Q 300 396 272 384 Z" fill="#FFFFFF"/> <ellipse cx="226" cy="340" rx="15" ry="9" fill="#E0633A" opacity=".45"/> <ellipse cx="374" cy="340" rx="15" ry="9" fill="#E0633A" opacity=".45"/> <path d="M300 344 C 280 334, 250 336, 232 350 C 214 364, 196 360, 190 344 C 186 332, 196 322, 206 328 C 198 336, 204 346, 214 342 C 232 334, 262 324, 300 336 C 338 324, 368 334, 386 342 C 396 346, 402 336, 394 328 C 404 322, 414 332, 410 344 C 404 360, 386 364, 368 350 C 350 336, 320 334, 300 344 Z" fill="#2A1A0C" stroke="#2A1A0C" stroke-width="2" stroke-linejoin="round"/> <g stroke="#5C2E14" stroke-width="4" stroke-linejoin="round"> <path d="M220 214 C 180 250, 172 330, 184 400 L 206 396 C 198 330, 206 266, 240 228 Z" fill="url(#leheriya)"/> <path d="M184 400 L 180 414 L 202 410 L 206 396 Z" fill="#E8BA4A"/> <path d="M206 226 C 190 170, 228 118, 300 114 C 372 110, 414 160, 398 226 C 360 244, 244 244, 206 226 Z" fill="url(#leheriya)"/> <path d="M212 204 C 250 180, 334 172, 396 190" fill="none" stroke-width="3"/> <path d="M222 170 C 260 146, 330 140, 384 156" fill="none" stroke-width="3"/> <path d="M206 224 C 264 242, 344 240, 398 224" fill="none" stroke="#E8BA4A" stroke-width="8"/> <path d="M296 120 C 290 92, 300 66, 322 58 C 330 56, 336 62, 332 68 C 316 76, 310 96, 312 120 Z" fill="url(#chilli)" stroke="#1E5A22"/> <path d="M318 62 C 328 48, 346 46, 352 54" fill="none" stroke="#1E5A22" stroke-width="6" stroke-linecap="round"/> <circle cx="300" cy="150" r="12" fill="#E8BA4A" stroke="#5C2E14"/> <circle cx="300" cy="150" r="5" fill="#1C2A44" stroke="none"/> </g>
-</svg>
+  <div class="stack" id="stack" aria-label="Photos from the batch">
+   <div class="stamp">Don't be the empty chair</div>
+  </div>
+ </div>
+</header>
+</div>
 
-        <div class="count" aria-live="polite">
-          <div class="n" id="days">93</div>
-          <div class="u" id="daysLabel">days to go</div>
-        </div>
-        <div class="mname">Mirchi Mama · our mascot</div>
-      </div>
-    </div>
-    <div class="actions">
-      <a class="btn" href="#register">Register now
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="btn ghost" href="#photos">See the photos</a>
-      <a class="btn ghost" href="game.html">🥟 Dare a batchmate</a>
-      <a class="btn ghost" href="dare.html">🎯 Make a Dare Card</a>
-      <a class="btn ghost" href="play.html">🎲 Games &amp; daily challenges</a>
-    </div>
+<div class="wrap">
     <section class="hwall" id="photos" aria-labelledby="hwallT">
       <style>
       .hwall{margin:30px 0 0;padding:0}
@@ -305,11 +409,11 @@ footer p{margin:6px auto 0;color:var(--ink-2);font-size:14.5px}
       .hwall .hd a.btn{margin-left:auto;padding:10px 14px;font-size:15px}
       .hgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
       @media (max-width:760px){.hgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
-      .hph{display:block;position:relative;background:#FFFCF6;padding:8px 8px 34px;border-radius:4px;box-shadow:0 1px 2px rgba(40,30,15,.1),0 8px 22px rgba(40,30,15,.14);text-decoration:none;color:#1C2A44;transform:rotate(var(--r,0deg));transition:transform .2s}
+      .hph{display:block;position:relative;background:#FFFCF6;padding:8px 8px 34px;border-radius:4px;box-shadow:0 1px 2px rgba(40,30,15,.1),0 8px 22px rgba(40,30,15,.14);text-decoration:none;color:#1A1613;transform:rotate(var(--r,0deg));transition:transform .2s}
       .hph:hover{transform:rotate(0) scale(1.03);z-index:2}
       .hph img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#E8E1D3}
       .hph span{position:absolute;left:8px;right:8px;bottom:6px;font-family:var(--hand);font-weight:700;font-size:19px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
-      .hph b{position:absolute;top:14px;left:14px;font:700 11px/1 var(--body);letter-spacing:.08em;background:rgba(28,42,68,.85);color:#F5EFE4;padding:4px 7px;border-radius:5px}
+      .hph b{position:absolute;top:14px;left:14px;font:700 11px/1 var(--body);letter-spacing:.08em;background:rgba(26,22,19,.85);color:#F5EFE4;padding:4px 7px;border-radius:5px}
       </style>
       <div class="hd">
         <h2 id="hwallT">Latest on the Photo Wall</h2>
@@ -351,10 +455,68 @@ footer p{margin:6px auto 0;color:var(--ink-2);font-size:14.5px}
       <div class="fact"><div class="k">When</div><div class="v">25 – 27 Dec 2026</div><div class="s">Fri to Sun · Christmas weekend</div></div>
       <div class="fact"><div class="k">Where</div><div class="v">Jodhpur, Rajasthan</div><div class="s">Garh Govind Resort · <a href="#venues">venue</a></div></div>
       <div class="fact"><div class="k">Who</div><div class="v">Batch of 2001</div><div class="s">All branches · families welcome</div></div>
-      <div class="fact"><div class="k">Join us</div><div class="v">Count me in</div><div class="s"><a href="#register">How to register &amp; pay</a></div></div>
+      <div class="fact"><div class="k">What</div><div class="v">3 days together</div><div class="s"><a href="#schedule">See the schedule</a></div></div>
     </div>
+</div>
+
+<div class="pz">
+<section class="arcade band" id="play">
+ <div class="in">
+  <div class="head">
+   <div><span class="kick hand" style="color:var(--red)">The '01 arcade</span><h2 style="margin:0">Warm up before Jodhpur</h2></div>
+   <div class="pts"><b id="xp">0</b>MBMite points</div>
   </div>
-</header>
+  <div class="grid2">
+   <div class="game" id="quiz">
+    <div><span class="tag">Photo quiz</span><h3>Whose album is it?</h3><p class="muted">Real photos from the Photo Wall. Guess who posted each one.</p></div>
+    <img class="qimg" id="qImg" alt="">
+    <div class="qbar"><span id="qCap">Loading photos…</span><span id="qSc">0 / 0</span></div>
+    <div class="opts" id="qOpts"></div>
+   </div>
+   <div class="game" id="tot">
+    <div><span class="tag y">This or that</span><h3>Which MBMite are you?</h3><p class="muted">Eight quick picks. No thinking allowed, just like viva.</p></div>
+    <div class="prog"><i id="tProg" style="width:0"></i></div>
+    <div id="tBody"></div>
+   </div>
+   <div class="game" id="bg">
+    <div><span class="tag b">Reunion bingo</span><h3>Bring this card to Jodhpur</h3><p class="muted">Tick a square when you do it at the reunion. A full row, column or diagonal is a bingo. Screenshot your card and post it on the Photo Wall.</p></div>
+    <div class="bingo" id="bingo"></div>
+    <div class="ctas" style="justify-content:space-between"><span class="bmsg" id="bMsg"></span><button class="btn b-ghost" id="bNew" type="button" style="min-height:40px">New card</button></div>
+   </div>
+   <div class="game" id="mem">
+    <div><span class="tag g">Memory match</span><h3>Jodhpur memory match</h3><p class="muted">Flip two cards and find the pairs. Fewer flips, more bragging rights.</p></div>
+    <div class="bingo" id="mm" style="grid-template-columns:repeat(4,minmax(0,1fr))"></div>
+    <div class="qbar"><span id="mmT">Flips: 0</span><button class="btn b-ghost" id="mmNew" type="button" style="min-height:40px">Shuffle</button></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="ch band" id="challenge">
+ <div class="in">
+  <div>
+   <span class="kick hand">One a day till we meet</span>
+   <h2>The countdown challenge</h2>
+   <p>A new challenge opens every day until 25 Dec. Do it, post the proof on the Photo Wall or the batch WhatsApp group, and tick the day off.</p>
+   <div class="today"><span class="tag" id="cTag">Today</span><div class="mk" id="cTxt"></div><div class="ctas"><button class="btn b-red" id="cDone" type="button">Done it!</button><a class="btn b-ghost" href="wall.html">Post proof</a></div></div>
+  </div>
+  <div><div class="cal" id="cal"></div><p style="margin-top:14px;font-size:14px">Future days stay locked. Missed one? You can still go back and do it.</p></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="in">
+  <h2>More games on the site</h2>
+  <div class="more">
+   <a class="tile" style="background:var(--mus)" href="game.html"><h3>Canteen Catch</h3><p>Catch the kachoris, dodge the backlogs.</p></a>
+   <a class="tile" style="background:#ffc9b8" href="dare.html"><h3>Dare Card</h3><p>Make a dare and send it to a batchmate.</p></a>
+   <a class="tile" style="background:#c9d6ff" href="slam.html"><h3>Slam Book</h3><p>Fill your page like it's final year again.</p></a>
+   <a class="tile" style="background:#c7efd3" href="booth.html"><h3>Photo Booth</h3><p>Strike a pose in a 2001 frame.</p></a>
+  </div>
+ </div>
+</section>
+</div>
+
 
 <main class="wrap">
   <section class="intro" aria-label="About the reunion">
@@ -382,7 +544,7 @@ footer p{margin:6px auto 0;color:var(--ink-2);font-size:14.5px}
         <div class="dt"><div class="dnum">25</div><div class="dw">Friday<small>December</small></div></div>
         <div class="theme">Arrive &amp; reconnect</div>
         <ul class="slots">
-          <li><time>07:00–12:00</time><span>Arrival, registration &amp; room check-in. Collect your badge and merchandise<br><em class="at gg">Garh Govind</em> <em class="at ot">Reception</em></span></li>
+          <li><time>07:00–12:00</time><span>Arrival &amp; room check-in. Collect your badge and merchandise<br><em class="at gg">Garh Govind</em> <em class="at ot">Reception</em></span></li>
           <li><time>10:00–12:00</time><span>Informal meet &amp; greet<br><em class="at gg">Garh Govind</em> <em class="at ot">Reception</em></span></li>
           <li><time>12:30–14:00</time><span><b>Felicitation of our MBM faculty</b><br><em class="at gg">Garh Govind</em> <em class="at ot">Banquet hall</em></span></li>
           <li><time>12:30–15:00</time><span>Lunch<br><em class="at gg">Garh Govind</em> <em class="at ot">Lawn</em></span></li>
@@ -441,80 +603,6 @@ footer p{margin:6px auto 0;color:var(--ink-2);font-size:14.5px}
     <p class="note">Everyone who booked a stay option is at Garh Govind. Buses to college on 26 Dec leave from the resort.</p>
   </section>
 
-  <section id="register">
-    <div class="register">
-      <div>
-        <div class="label">Count me in</div>
-        <h2>Registration</h2>
-        <ol class="steps">
-          <li><span><b>Already registered?</b> You're all set. Updates come on the batch WhatsApp group.</span></li>
-          <li><span><b>Not yet?</b> Reach out to the organising team to check availability and get the form.</span></li>
-          <li><span><b>Paying?</b> Bank transfer to the MBM Alumni Association. See <a href="#pay" style="color:inherit">How to pay</a> below.</span></li>
-          <li><span>Book your travel to Jodhpur. See the travel section below.</span></li>
-        </ol>
-      </div>
-      <div>
-        <div class="msg" style="margin-top:0">
-          <h3 style="color:var(--band-ink)">Know a batchmate who isn't on the group?</h3>
-          <pre id="invite">MBM '01 – Silver Jubilee Reunion 🎓
-25 years later. '01 batch.
-📅 25–27 December 2026
-📍 Jodhpur, Rajasthan
-All branches of the 2001 batch – save the date and forward this to every batchmate you're in touch with.
-Once MBMites, Always MBMites ❤️</pre>
-          <button class="btn ghost" id="copyBtn" type="button">Copy invite message</button><span class="copied" id="copied" hidden>Copied</span>
-        </div>
-      </div>
-    </div>
-      <div class="pay" id="pay">
-      <style>
-      .pay{margin-top:26px;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,36px);display:grid;grid-template-columns:1fr 1fr;gap:30px;box-shadow:var(--shadow)}
-      @media (max-width:820px){.pay{grid-template-columns:1fr}}
-      .pay h2{margin:.1em 0 .4em}
-      .pay ol{margin:0;padding-left:1.3em;display:grid;gap:10px}
-      .pay ol li{padding-left:4px}
-      .pay .warn{margin-top:14px;background:color-mix(in srgb,var(--mustard) 30%,var(--paper));border-left:4px solid var(--saffron,#FF7A00);border-radius:10px;padding:10px 14px;font-size:15px}
-      .bank{background:var(--dots,none),var(--blue-grad,#0B3C91);color:#fff;border-radius:18px;padding:20px 22px;display:grid;gap:4px;align-content:start}
-      .bank h3{margin:0 0 6px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#FFC53D}
-      .bank dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;align-items:center}
-      .bank dt{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.8)}
-      .bank dd{margin:0;font-weight:700;font-size:17px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;word-break:break-word}
-      .bank dd.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:19px;letter-spacing:.04em}
-      .bank small{font-weight:600;font-size:12.5px;color:#FFE08A}
-      .cp{font:700 12.5px/1 var(--body);padding:6px 9px;border-radius:8px;border:1.5px solid rgba(255,255,255,.7);background:transparent;color:#fff;cursor:pointer}
-      .cp.done{background:#FFC53D;border-color:#FFC53D;color:#0A2350}
-      </style>
-      <div>
-        <div class="label">Payment</div>
-        <h2>How to pay</h2>
-        <ol>
-          <li>Transfer the amount to the <b>MBM Alumni Association</b> bank account shown here.</li>
-          <li>Email the <b>transaction ID and a payment screenshot</b> to <a href="mailto:Pradeep.agarwal@gmail.com">Pradeep.agarwal@gmail.com</a> and <a href="mailto:mbmalumni@yahoo.com">mbmalumni@yahoo.com</a>.</li>
-          <li>Also send the transaction ID and screenshot on WhatsApp to <b>Pradeep Agarwal</b>: <a href="https://wa.me/919971960933">+91 99719 60933</a>.</li>
-          <li>Paying <b>more than ₹50,000</b>? Share your PAN number too.</li>
-        </ol>
-        <p class="warn"><b>Please note:</b> payments are non-refundable.</p>
-      </div>
-      <div class="bank">
-        <h3>Bank details</h3>
-        <dl>
-          <dt>A/C name</dt><dd>MBM Engineering College and University Alumni Association</dd>
-          <dt>Bank</dt><dd>Bank of Baroda, University Campus, Jodhpur</dd>
-          <dt>A/C no.</dt><dd class="mono">05710100000259 <button class="cp" type="button" data-copy="05710100000259">Copy</button></dd>
-          <dt>IFSC</dt><dd class="mono">BARB0UNIJOD <button class="cp" type="button" data-copy="BARB0UNIJOD">Copy</button><small>5th character is zero (0), not the letter O</small></dd>
-          <dt>MICR</dt><dd class="mono">342012006</dd>
-          <dt>Type</dt><dd>Savings</dd>
-        </dl>
-      </div>
-      <script>
-      document.querySelectorAll('.pay .cp').forEach(function(b){ b.addEventListener('click', function(){
-        var v=b.getAttribute('data-copy'); function ok(){ b.textContent='Copied'; b.classList.add('done'); setTimeout(function(){ b.textContent='Copy'; b.classList.remove('done'); },1600); }
-        if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(v).then(ok,function(){ prompt('Copy this:',v); }); } else { prompt('Copy this:',v); }
-      }); });
-      </script>
-    </div>
-  </section>
-
   <section id="travel">
     <div class="label">Getting there</div>
     <h2>Travel &amp; stay in Jodhpur</h2>
@@ -567,7 +655,7 @@ Once MBMites, Always MBMites ❤️</pre>
       <input class="batch-search" id="batchSearch" type="search" placeholder="Search a name" aria-label="Search the batch by name">
       <div id="chips" style="display:flex;flex-wrap:wrap;gap:8px"></div>
     </div>
-    <p class="blegend" id="blegend" hidden></p>
+    
     <div class="bgroups" id="bgroups"></div>
     <p class="bempty" id="bempty" hidden>No one by that name. Try part of the first name or surname.</p>
     <p class="note">From the MBM alumni association's 2001 list. Missing name or a spelling mistake? Tell the organising team.</p>
@@ -576,14 +664,22 @@ Once MBMites, Always MBMites ❤️</pre>
   <section id="faq" class="faq">
     <div class="label">Questions</div>
     <h2>FAQ</h2>
-    <details><summary>Who can attend?</summary><p>Everyone from the MBM batch of 2001, across all branches. Spouses and kids are welcome. Choose a family option when you register.</p></details>
-    <details><summary>How much does it cost?</summary><p>The booking amount depends on the option you picked when registering: with or without a hotel room, and on your own or with family. Room options include the stay at Garh Govind. Travel to Jodhpur is on your own. For payment questions, contact the treasurer.</p></details>
+    <details><summary>Who can attend?</summary><p>Everyone from the MBM batch of 2001, across all branches. Spouses and kids are welcome.</p></details>
     <details><summary>Is there a dress code?</summary><p>Casual for most of it. For the gala night there may be a theme, and there are rumours of a 90s theme. To be confirmed.</p></details>
     <details><summary>Can I bring drinks?</summary><p>For the late-night music session on 25 Dec, yes. It's a bring-your-own-drinks night at Garh Govind.</p></details>
-    <details><summary>Can I attend only one day?</summary><p>Yes. Tell us which days when you register so we can plan meals and seats.</p></details>
+    <details><summary>Can I attend only one day?</summary><p>Yes. Let the organising team know which days you'll be there so they can plan meals and seats.</p></details>
     <details><summary>Where will updates be posted?</summary><p>On the batch WhatsApp group and on this page. Bookmark it.</p></details>
   </section>
 </main>
+
+<div class="pz">
+<section class="last band">
+ <div class="in">
+  <div><h2><span id="dLeft">23</span> days. Once in 25 years.</h2><p style="font-size:19px">Dig out the old photos, warm up with the games, and bring the whole gang to Jodhpur.</p></div>
+  <div class="ctas" style="flex-direction:column;align-items:stretch"><a class="btn b-mus" href="#play">Play the games</a><button class="btn b-ghost" id="cp" type="button">Copy invite for your gang</button></div>
+ </div>
+</section>
+</div>
 
 <footer class="wrap">
   <div class="hand">Once MBMites, Always MBMites ♥</div>
@@ -592,17 +688,6 @@ Once MBMites, Always MBMites ❤️</pre>
 
 <script>
 (function(){
-  // countdown to 25 Dec 2026, 00:00 IST
-  var target = Date.UTC(2026, 11, 24, 18, 30);
-  function tick(){
-    var ms = target - Date.now(), d = Math.ceil(ms / 86400000);
-    var n = document.getElementById('days'), l = document.getElementById('daysLabel');
-    if (d > 1) { n.textContent = d; l.textContent = 'days to go'; }
-    else if (d === 1) { n.textContent = '1'; l.textContent = 'day to go'; }
-    else if (Date.now() < target + 3 * 86400000) { n.textContent = '🎉'; l.textContent = 'reunion is on'; }
-    else { n.textContent = '25'; l.textContent = 'years & counting'; }
-  }
-  tick(); setInterval(tick, 60000);
 
   var photos = [
     ['m01','Suited up!'],['m02','The gang'],['m03','Hostel evenings'],['m04','Trips together'],
@@ -618,13 +703,6 @@ Once MBMites, Always MBMites ❤️</pre>
     f.appendChild(img); f.appendChild(c); board.appendChild(f);
   });
 
-  var btn = document.getElementById('copyBtn'), ok = document.getElementById('copied'), pre = document.getElementById('invite');
-  btn.addEventListener('click', function(){
-    var text = pre.textContent;
-    function flash(){ ok.hidden = false; setTimeout(function(){ ok.hidden = true; }, 2000); }
-    function fallback(){ var r = document.createRange(); r.selectNodeContents(pre); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
-    try { navigator.clipboard.writeText(text).then(flash, fallback); } catch (e) { fallback(); }
-  });
 })();
 </script>
 <script>
@@ -639,29 +717,170 @@ Once MBMites, Always MBMites ❤️</pre>
   function render(){ var term=(q.value||"").trim().toLowerCase(); groups.textContent=""; var shown=0;
     order.forEach(function(k){ if(active!=="All" && active!==k) return; var names=B[k].filter(function(n){return !term || n.toLowerCase().indexOf(term)>-1;}); if(!names.length) return; shown+=names.length;
       var g=document.createElement("div"); g.className="bgroup"; var h=document.createElement("h3"); h.textContent=labels[k]||k; var c=document.createElement("span"); c.textContent=names.length; h.appendChild(c); g.appendChild(h);
-      var ul=document.createElement("ul"); names.forEach(function(n){ var li=document.createElement("li"); li.textContent=n; if(MEM[k+"|"+n]) li.className="mem"; else if(PAID[k+"|"+n]) li.className="paid"; ul.appendChild(li); }); g.appendChild(ul); groups.appendChild(g); });
+      var ul=document.createElement("ul"); names.forEach(function(n){ var li=document.createElement("li"); li.textContent=n; if(MEM[k+"|"+n]) li.className="mem"; ul.appendChild(li); }); g.appendChild(ul); groups.appendChild(g); });
     empty.hidden = shown>0; }
   q.addEventListener("input", render); renderChips(); render();
-  // live roll call from the registration sheet: green = advance paid
+  // live batch list from the sheet (names and branches only)
   var API = "https://script.google.com/macros/s/AKfycby7EIHjCJ053khkkMHN4-gx1mttPKGnQrIkiNw7YXcTFotYF1it1OUQYgCQzlJSMfd9Ng/exec";
   var MAP = {"Civil":"Civil","CSE":"Computer Science","ECE":"Electronics & Comm.","EE":"Electrical","Mech":"Mechanical","Mining":"Mining","P&I":"Production & Industrial"};
   fetch(API + "?action=roster", {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(d){
     if(!d || !d.ok || !d.roster || !d.roster.length) return;
     var nb = {}, paid = 0, total = 0; PAID = {}; MEM = {};
-    d.roster.forEach(function(r){ var k = MAP[r.b] || r.b; (nb[k] = nb[k] || []).push(r.n); total++; if(r.m) MEM[k+"|"+r.n]=1; else if(r.p){ PAID[k+"|"+r.n]=1; paid++; } });
+    d.roster.forEach(function(r){ var k = MAP[r.b] || r.b; (nb[k] = nb[k] || []).push(r.n); total++; if(r.m) MEM[k+"|"+r.n]=1; });
     Object.keys(nb).forEach(function(k){ nb[k].sort(function(a,b){ return a.localeCompare(b); }); });
     B = nb; order = Object.keys(MAP).map(function(k){ return MAP[k]; }).filter(function(k){ return nb[k]; });
     if(order.indexOf(active) < 0) active = "All";
     document.getElementById("bcount").textContent = total;
-    var lg = document.getElementById("blegend"); lg.innerHTML = '<span class="sw">Name ✓</span> <span><b>' + paid + '</b> batchmates have paid the advance and are coming!</span><span style="font-size:13px">Updated live from the registration sheet · ' + (d.updated||"") + '</span>'; lg.hidden = false;
-    var S = d.stats || {};
-    function setAll(c, v){ if(v==null || v==="") return; document.querySelectorAll(c).forEach(function(e){ e.textContent = v; }); }
-    setAll(".st-reg", S.registered); setAll(".st-guests", S.guests); setAll(".st-paid", S.paid != null ? S.paid : paid);
-    var ao = document.getElementById("st-asof"); if(ao && d.updated) ao.textContent = "Live from the registration sheet · updated " + d.updated + ".";
     renderChips(); render();
   }).catch(function(){});
 })();
 </script>
+<script src="play-data.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{const v=localStorage.getItem("mbm01_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("mbm01_"+k,JSON.stringify(v))}catch(e){}}};
+const S=typeof SNAP!="undefined"?SNAP:{photos:295,top:[]};
+
+/* points */
+let XP=store.get("xp",0);const addXP=n=>{XP+=n;store.set("xp",XP);$("xp").textContent=XP};$("xp").textContent=XP;
+
+/* countdown to 25 Dec 2026, 00:00 IST */
+const T=Date.UTC(2026,11,24,18,30),pad=n=>String(n).padStart(2,"0");
+function tickCD(){const s=Math.max(0,Math.floor((T-Date.now())/1000)),d=Math.floor(s/86400);
+ $("cdD").textContent=d;$("cdH").textContent=pad(Math.floor(s%86400/3600));$("cdM").textContent=pad(Math.floor(s%3600/60));$("cdS").textContent=pad(s%60);$("dLeft").textContent=d}
+tickCD();setInterval(tickCD,1000);
+
+/* ticker */
+const msgs=["Reunion: 25–27 Dec, Garh Govind, Jodhpur","Faculty felicitation on 25 Dec","Buses to campus: 26 Dec, 9 am","New countdown challenge every day","Play Whose album? and score MBMite points",S.photos+" photos on the Photo Wall","Christmas week in Jodhpur fills up fast"];
+const tk=msgs.map(m=>`<span>★ ${esc(m)}</span>`).join("");$("tk").innerHTML=tk+tk;
+
+/* this or that */
+const Q=[["Mirchi bada","Pyaaz kachori"],["Front bench","Last bench"],["Canteen","Library"],["Night-out before exams","Slept early, topped anyway"],["Tapri chai","Makhaniya lassi"],["Freshers' party DJ","Antakshari on the hostel roof"],["Bunk the lecture","Proxy for a friend"],["Umaid Bhawan","Clock Tower market"]];
+const P=[["The Topper Who Bunked","Somehow did everything and still had time for chai. Everyone copied your assignments."],["Hostel Legend","You never studied in the library, but everyone knows your stories. You will be the loudest at the cultural night."],["Canteen Chairman","You ran the canteen table like a board meeting. You'll know every food counter in Jodhpur by 25 Dec."],["Quiet Heartthrob","Front bench, early to bed, secretly everyone's favourite. Time to tell your side of the stories."]];
+let tA=[],tI=0;
+function totRender(){const b=$("tBody");$("tProg").style.width=(tI/Q.length*100)+"%";
+ if(tI<Q.length){const [a,c]=Q[tI];b.innerHTML=`<p class="muted" style="margin-bottom:10px">${tI+1} of ${Q.length}</p><div class="tot"><button type="button" data-v="0">${esc(a)}</button><i>or</i><button type="button" data-v="1">${esc(c)}</button></div>`;return}
+ const s=tA.reduce((x,v,i)=>x+v*(i%2?2:1),0),p=P[s%P.length];
+ b.innerHTML=`<div class="persona"><div class="mk">${esc(p[0])}</div><p style="margin:0">${esc(p[1])}</p></div><div class="ctas" style="margin-top:12px"><button class="btn b-mus" type="button" id="tAgain">Play again</button><a class="btn b-ghost" href="https://mbm01.life/wall.html">Tell the batch</a></div>`;
+ $("tAgain").onclick=()=>{tA=[];tI=0;totRender()}}
+$("tBody").onclick=e=>{const t=e.target.closest("button[data-v]");if(!t)return;tA.push(+t.dataset.v);tI++;if(tI==Q.length)addXP(20);totRender()};
+totRender();
+
+/* bingo */
+const SQ=["Hug your old room-mate","Eat a mirchi bada","Selfie at the main gate","Find your old classroom","Sing a 90s song on stage","Meet someone's kids","Recall a professor's catchphrase","Dance at the cultural night","Take a photo with faculty","Find your hostel room","Join the morning joy run","Swap phone numbers with 5 people","Tell the story of your first ragging","Wear something from 2001","Drink makhaniya lassi","Get in the big group photo","Promise to meet again in 2031","Spot someone who hasn't aged","Remember a nickname","Visit the old canteen"];
+let card=store.get("bingoCard",null),marks=store.get("bingoMarks",[]);
+if(!card||card.length!=16)card=shuf(SQ).slice(0,16);
+const LINES=[];for(let i=0;i<4;i++){LINES.push([0,1,2,3].map(j=>i*4+j));LINES.push([0,1,2,3].map(j=>j*4+i))}LINES.push([0,5,10,15],[3,6,9,12]);
+let wins=0;
+function bingo(){const won=LINES.filter(l=>l.every(i=>marks.includes(i))),hot=new Set(won.flat());
+ $("bingo").innerHTML=card.map((t,i)=>`<button type="button" data-i="${i}" aria-pressed="${marks.includes(i)}" class="${hot.has(i)?"win":""}">${esc(t)}</button>`).join("");
+ $("bMsg").textContent=won.length?(won.length>1?won.length+"× BINGO!":"BINGO!"):marks.length+" / 16 done";
+ if(won.length>wins)addXP(30*(won.length-wins));wins=won.length;store.set("bingoCard",card);store.set("bingoMarks",marks)}
+$("bingo").onclick=e=>{const t=e.target.closest("button");if(!t)return;const i=+t.dataset.i;marks=marks.includes(i)?marks.filter(x=>x!=i):[...marks,i];bingo()};
+$("bNew").onclick=()=>{card=shuf(SQ).slice(0,16);marks=[];wins=0;bingo()};
+wins=LINES.filter(l=>l.every(i=>marks.includes(i))).length;bingo();
+
+/* memory match */
+const ICONS=["Kachori","Mirchi bada","Lassi","Chai","Clock Tower","Umaid Bhawan","Mehrangarh","Hostel"];
+let deck=[],open=[],got=new Set(),flips=0,lock=false;
+function mmNew(){deck=shuf([...ICONS,...ICONS]);open=[];got=new Set();flips=0;mmDraw()}
+function mmDraw(){$("mm").innerHTML=deck.map((t,i)=>{const up=open.includes(i)||got.has(t);return`<button type="button" data-i="${i}" aria-pressed="${up}" ${got.has(t)?'class="win"':''}>${up?esc(t):"?"}</button>`}).join("");
+ $("mmT").textContent=got.size==ICONS.length?`Done in ${flips} flips!`:`Flips: ${flips}`}
+$("mm").onclick=e=>{const t=e.target.closest("button");if(!t||lock)return;const i=+t.dataset.i;if(open.includes(i)||got.has(deck[i]))return;
+ open.push(i);flips++;mmDraw();
+ if(open.length==2){const [a,b]=open;if(deck[a]==deck[b]){got.add(deck[a]);open=[];mmDraw();if(got.size==ICONS.length)addXP(Math.max(10,60-flips))}else{lock=true;setTimeout(()=>{open=[];lock=false;mmDraw()},800)}}};
+$("mmNew").onclick=mmNew;mmNew();
+
+/* daily challenges: one per day from 2 Dec to 24 Dec */
+const CH=["Post your oldest MBM photo on the Photo Wall","Call a batchmate you haven't spoken to in 10 years","Share your hostel room number and wing in the group","Post a photo of your ID card or admit card from 1997–2001","Name three professors without Googling","Send a voice note singing a song from 1999","Dig out your final-year project title","Post your 2001 vs 2026 photo side by side","Tell the group your canteen order from back then","Tag your lab partner in a photo","Fill your Slam Book page","Make a Dare Card and send it to someone","Beat 200 in Canteen Catch","Share the funniest nickname from your branch","Post a photo with your family for the 'who's coming' album","Write a thank-you line for a professor","Pick your 90s outfit for the theme night","Book your train or flight to Jodhpur","Post your favourite Jodhpur food spot","Record a 10-second hello video for the batch","Pack a proper jacket. Jodhpur nights hit 10°C","Make a reunion bingo card and screenshot it","Pack your bags. See you tomorrow!"];
+const START=Date.UTC(2026,11,1,18,30);/* 2 Dec 00:00 IST */
+const todayIdx=Math.min(CH.length-1,Math.max(0,Math.floor((Date.now()-START)/86400000)));
+let doneC=store.get("chDone",[]),sel=todayIdx;
+function chDraw(){const dt=n=>2+n;
+ $("cal").innerHTML=CH.map((_,i)=>`<button type="button" data-i="${i}" ${i>todayIdx?"disabled":""} class="${doneC.includes(i)?"done":""} ${i==todayIdx?"now":""}" aria-current="${i==sel}"><b>${dt(i)}</b>Dec</button>`).join("");
+ $("cTag").textContent=sel==todayIdx?"Today · "+dt(sel)+" Dec":dt(sel)+" Dec";$("cTxt").textContent=CH[sel];
+ $("cDone").textContent=doneC.includes(sel)?"Done ✓":"Done it!"}
+$("cal").onclick=e=>{const t=e.target.closest("button");if(!t||t.disabled)return;sel=+t.dataset.i;chDraw()};
+$("cDone").onclick=()=>{if(!doneC.includes(sel)){doneC.push(sel);store.set("chDone",doneC);addXP(15)}chDraw()};
+chDraw();
+
+/* photos + quiz */
+fetch("play-photos.json").then(r=>r.json()).then(PH=>{
+ const pos=[[2,4,-7],[34,0,5],[10,40,4],[38,34,-4]];
+ $("stack").insertAdjacentHTML("afterbegin",PH.slice(0,4).map((p,i)=>`<figure class="pol" style="left:${pos[i][0]}%;top:${pos[i][1]}%;transform:rotate(${pos[i][2]}deg);z-index:${i+1}"><b class="pin"></b><img src="${p.src}" alt="${esc(p.cap||"Batch photo")}"><span>${esc(p.cap||"MBM '01")}</span></figure>`).join(""));
+ if($("strip"))$("strip").innerHTML=PH.slice(4).concat(PH.slice(0,4)).map(p=>`<figure class="pol"><b class="by">by ${esc(p.by)}</b><img src="${p.src}" alt="${esc(p.cap||"Batch photo")}" loading="lazy"><span>${esc(p.cap||"MBM '01")} ♥ ${p.r}</span></figure>`).join("");
+ const names=[...new Set([...PH.map(p=>p.by),...S.top.map(t=>t[0].split(" ")[0])])];
+ let order=shuf(PH),qi=0,sc=0,asked=0;
+ const ask=()=>{const p=order[qi%order.length];$("qImg").src=p.src;$("qImg").alt="Mystery photo";$("qCap").textContent=p.cap?"“"+p.cap+"”":"No caption, good luck";
+  const opts=shuf([p.by,...shuf(names.filter(n=>n!=p.by)).slice(0,3)]);
+  $("qOpts").innerHTML=opts.map(n=>`<button type="button" data-n="${esc(n)}">${esc(n)}</button>`).join("");
+  $("qOpts").onclick=e=>{const t=e.target.closest("button");if(!t||$("qOpts").dataset.lock)return;$("qOpts").dataset.lock=1;asked++;
+   const right=t.dataset.n==p.by;if(right){sc++;addXP(10)}
+   [...$("qOpts").children].forEach(b=>{if(b.dataset.n==p.by)b.className="ok";else if(b==t)b.className="no"});
+   $("qSc").textContent=sc+" / "+asked;setTimeout(()=>{delete $("qOpts").dataset.lock;qi++;ask()},1100)}};
+ ask();
+}).catch(()=>{$("qCap").textContent="Photos couldn't load"});
+$("cp").onclick=async()=>{const t="MBM '01 Silver Jubilee Reunion 🎓\n25–27 Dec 2026 · Jodhpur\nCountdown games and daily challenges are live. Are you in? https://mbm01.life";
+ try{await navigator.clipboard.writeText(t);$("cp").textContent="Copied! Paste it in your group"}catch(e){$("cp").textContent="mbm01.life · share it!"}};
+}
+</script>
+
+<!-- Play page pop-up: once a day, shows today's challenge -->
+<div id="mbmPop" hidden role="dialog" aria-modal="true" aria-labelledby="mbmPopT">
+<style>
+#mbmPop{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:16px;background:rgba(15,13,11,.72)}
+#mbmPop[hidden]{display:none!important}
+#mbmPop .bx{position:relative;width:min(420px,100%);background:#1a1613;color:#f7ecd6;border-radius:22px;padding:26px 22px 22px;box-shadow:0 20px 50px rgba(0,0,0,.5);border:2px solid #3a3129;font-family:Figtree,system-ui,sans-serif;animation:mbmIn .35s ease-out}
+@keyframes mbmIn{from{transform:translateY(24px) scale(.96);opacity:0}}
+#mbmPop .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;color:#c2b49b;font-size:26px;cursor:pointer}
+#mbmPop .k{font:700 22px/1 Caveat,cursive;color:#d9a63a;margin:0 0 4px}
+#mbmPop h2{font:400 clamp(28px,7vw,36px)/1.05 "Permanent Marker",cursive;margin:0 0 12px;color:#f7ecd6}
+#mbmPop .d{display:inline-block;background:#d9a63a;color:#1a1613;font-weight:900;border-radius:12px;padding:4px 12px;font-size:15px;margin-bottom:12px}
+#mbmPop .c{background:#fffaf0;color:#1a1613;border-radius:14px;padding:14px;margin:0 0 16px;transform:rotate(-1deg)}
+#mbmPop .c b{display:block;font-size:12.5px;color:#c2491d;margin-bottom:4px}
+#mbmPop .c span{font:400 19px/1.25 "Permanent Marker",cursive}
+#mbmPop .g{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding:0;list-style:none;font-size:13.5px;font-weight:700}
+#mbmPop .g li{background:#2a241e;border-radius:99px;padding:4px 10px;color:#d8c9ad}
+#mbmPop .b{display:flex;gap:10px;flex-wrap:wrap}
+#mbmPop .b a,#mbmPop .b button{flex:1 1 140px;min-height:48px;border-radius:99px;font:800 16px Figtree,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+#mbmPop .p{background:#c2491d;color:#fff;border:0;box-shadow:0 4px 0 #7a2c10}
+#mbmPop .l{background:none;color:#f7ecd6;border:2px solid #5c5248}
+@media(prefers-reduced-motion:reduce){#mbmPop .bx{animation:none}}
+</style>
+<div class="bx">
+<button class="x" type="button" aria-label="Close">×</button>
+<p class="k">Welcome to the '01 arcade</p>
+<h2 id="mbmPopT">Today's dare is open!</h2>
+<span class="d" id="mbmPopD">23 days to go</span>
+<div class="c"><b id="mbmPopL">Today's challenge</b><span id="mbmPopC"></span></div>
+<p style="margin:0 0 16px;font-size:15px;color:#d8c9ad">Do it, post the proof, tick it off. Then play the games below to earn MBMite points.</p>
+<div class="b"><a class="p" href="#challenge">Do the dare →</a><button class="l" type="button">Just play games</button></div>
+</div>
+</div>
+<script>
+(function(){
+  var CH=["Post your oldest MBM photo on the Photo Wall","Call a batchmate you haven't spoken to in 10 years","Share your hostel room number and wing in the group","Post a photo of your ID card or admit card from 1997–2001","Name three professors without Googling","Send a voice note singing a song from 1999","Dig out your final-year project title","Post your 2001 vs 2026 photo side by side","Tell the group your canteen order from back then","Tag your lab partner in a photo","Fill your Slam Book page","Make a Dare Card and send it to someone","Beat 200 in Canteen Catch","Share the funniest nickname from your branch","Post a photo with your family for the 'who's coming' album","Write a thank-you line for a professor","Pick your 90s outfit for the theme night","Book your train or flight to Jodhpur","Post your favourite Jodhpur food spot","Record a 10-second hello video for the batch","Pack a proper jacket. Jodhpur nights hit 10°C","Make a reunion bingo card and screenshot it","Pack your bags. See you tomorrow!"];
+  var now=Date.now(), START=Date.UTC(2026,11,1,18,30), END=Date.UTC(2026,11,24,18,30);
+  if(now<START||now>=END) return;
+  var key="mbm01_playpop", today=new Date(now+19800000).toISOString().slice(0,10);
+  try{ if(localStorage.getItem(key)===today) return; }catch(e){}
+  var pop=document.getElementById("mbmPop"); if(!pop) return;
+  var i=Math.min(CH.length-1,Math.floor((now-START)/86400000)), d=Math.max(1,Math.floor((END-now)/86400000));
+  document.getElementById("mbmPopC").textContent=CH[i];
+  document.getElementById("mbmPopL").textContent="Today's challenge · "+(2+i)+" Dec";
+  document.getElementById("mbmPopD").textContent=d+(d===1?" day":" days")+" to go";
+  function close(){ pop.hidden=true; try{localStorage.setItem(key,today);}catch(e){} document.removeEventListener("keydown",esc); }
+  function esc(e){ if(e.key==="Escape") close(); }
+  pop.addEventListener("click",function(e){ if(e.target===pop||e.target.closest(".x,.l")) close(); });
+  pop.querySelector(".p").addEventListener("click",function(){ close(); });
+  pop.querySelector(".l").addEventListener("click",function(){ var g=document.getElementById("play"); if(g) g.scrollIntoView({behavior:"smooth"}); });
+  setTimeout(function(){ pop.hidden=false; document.addEventListener("keydown",esc); pop.querySelector(".p").focus({preventScroll:true}); },1500);
+})();
+</script>
+
 <script src="wallboard.js" defer></script>
 <script src="creations.js" defer></script>
 <script src="workhome.js" defer></script>
