@@ -358,5 +358,57 @@ $("cp").onclick=async()=>{const t="MBM '01 Silver Jubilee Reunion 🎓\n25–27 
 
 </script>
 
+<!-- Play page pop-up: once a day, shows today's challenge -->
+<div id="mbmPop" hidden role="dialog" aria-modal="true" aria-labelledby="mbmPopT">
+<style>
+#mbmPop{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:16px;background:rgba(15,13,11,.72)}
+#mbmPop[hidden]{display:none!important}
+#mbmPop .bx{position:relative;width:min(420px,100%);background:#1a1613;color:#f7ecd6;border-radius:22px;padding:26px 22px 22px;box-shadow:0 20px 50px rgba(0,0,0,.5);border:2px solid #3a3129;font-family:Figtree,system-ui,sans-serif;animation:mbmIn .35s ease-out}
+@keyframes mbmIn{from{transform:translateY(24px) scale(.96);opacity:0}}
+#mbmPop .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;color:#c2b49b;font-size:26px;cursor:pointer}
+#mbmPop .k{font:700 22px/1 Caveat,cursive;color:#d9a63a;margin:0 0 4px}
+#mbmPop h2{font:400 clamp(28px,7vw,36px)/1.05 "Permanent Marker",cursive;margin:0 0 12px;color:#f7ecd6}
+#mbmPop .d{display:inline-block;background:#d9a63a;color:#1a1613;font-weight:900;border-radius:12px;padding:4px 12px;font-size:15px;margin-bottom:12px}
+#mbmPop .c{background:#fffaf0;color:#1a1613;border-radius:14px;padding:14px;margin:0 0 16px;transform:rotate(-1deg)}
+#mbmPop .c b{display:block;font-size:12.5px;color:#c2491d;margin-bottom:4px}
+#mbmPop .c span{font:400 19px/1.25 "Permanent Marker",cursive}
+#mbmPop .g{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding:0;list-style:none;font-size:13.5px;font-weight:700}
+#mbmPop .g li{background:#2a241e;border-radius:99px;padding:4px 10px;color:#d8c9ad}
+#mbmPop .b{display:flex;gap:10px;flex-wrap:wrap}
+#mbmPop .b a,#mbmPop .b button{flex:1 1 140px;min-height:48px;border-radius:99px;font:800 16px Figtree,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+#mbmPop .p{background:#c2491d;color:#fff;border:0;box-shadow:0 4px 0 #7a2c10}
+#mbmPop .l{background:none;color:#f7ecd6;border:2px solid #5c5248}
+@media(prefers-reduced-motion:reduce){#mbmPop .bx{animation:none}}
+</style>
+<div class="bx">
+<button class="x" type="button" aria-label="Close">×</button>
+<p class="k">Welcome to the '01 arcade</p>
+<h2 id="mbmPopT">Today's dare is open!</h2>
+<span class="d" id="mbmPopD">23 days to go</span>
+<div class="c"><b id="mbmPopL">Today's challenge</b><span id="mbmPopC"></span></div>
+<p style="margin:0 0 16px;font-size:15px;color:#d8c9ad">Do it, post the proof, tick it off. Then play the games below to earn MBMite points.</p>
+<div class="b"><a class="p" href="#challenge">Do the dare →</a><button class="l" type="button">Just play games</button></div>
+</div>
+</div>
+<script>
+(function(){
+  var CH=["Post your oldest MBM photo on the Photo Wall","Call a batchmate you haven't spoken to in 10 years","Share your hostel room number and wing in the group","Post a photo of your ID card or admit card from 1997–2001","Name three professors without Googling","Send a voice note singing a song from 1999","Dig out your final-year project title","Post your 2001 vs 2026 photo side by side","Tell the group your canteen order from back then","Tag your lab partner in a photo","Fill your Slam Book page","Make a Dare Card and send it to someone","Beat 200 in Canteen Catch","Share the funniest nickname from your branch","Post a photo with your family for the 'who's coming' album","Write a thank-you line for a professor","Pick your 90s outfit for the theme night","Book your train or flight to Jodhpur","Post your favourite Jodhpur food spot","Record a 10-second hello video for the batch","Pack a proper jacket. Jodhpur nights hit 10°C","Make a reunion bingo card and screenshot it","Pack your bags. See you tomorrow!"];
+  var now=Date.now(), START=Date.UTC(2026,11,1,18,30), END=Date.UTC(2026,11,24,18,30);
+  if(now<START||now>=END) return;
+  var key="mbm01_playpop", today=new Date(now+19800000).toISOString().slice(0,10);
+  try{ if(localStorage.getItem(key)===today) return; }catch(e){}
+  var pop=document.getElementById("mbmPop"); if(!pop) return;
+  var i=Math.min(CH.length-1,Math.floor((now-START)/86400000)), d=Math.max(1,Math.floor((END-now)/86400000));
+  document.getElementById("mbmPopC").textContent=CH[i];
+  document.getElementById("mbmPopL").textContent="Today's challenge · "+(2+i)+" Dec";
+  document.getElementById("mbmPopD").textContent=d+(d===1?" day":" days")+" to go";
+  function close(){ pop.hidden=true; try{localStorage.setItem(key,today);}catch(e){} document.removeEventListener("keydown",esc); }
+  function esc(e){ if(e.key==="Escape") close(); }
+  pop.addEventListener("click",function(e){ if(e.target===pop||e.target.closest(".x,.l")) close(); });
+  pop.querySelector(".p").addEventListener("click",function(){ close(); });
+  pop.querySelector(".l").addEventListener("click",function(){ var g=document.getElementById("play"); if(g) g.scrollIntoView({behavior:"smooth"}); });
+  setTimeout(function(){ pop.hidden=false; document.addEventListener("keydown",esc); pop.querySelector(".p").focus({preventScroll:true}); },1500);
+})();
+</script>
 </body>
 </html>
