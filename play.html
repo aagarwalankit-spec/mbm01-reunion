@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="favicon-32.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Play · MBM '01</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Figtree:wght@400;600;700;800;900&family=Permanent+Marker&display=swap">
+<style>
+/* VOICE occasion: a reunion poster that dares you to stay home, then hands you games
+   IDEA Mehrangarh at night: dark stone, fort-gold light, rust urgency, polaroids pinned up
+   PICTURE a giant ticking countdown over a pinned stack of real batch photos; below, a games arcade of real playable cards
+   COLOUR near-black stone, fort gold accent, rust for urgency, warm paper for photos
+   TYPE Permanent Marker (site's own) for display, Figtree text, Caveat for scribbles
+   LAYOUT laptop: countdown left, polaroid stack right; games in two columns; phone: one column */
+:root{color-scheme:light dark;
+--green:#2e9a52;--blue:#1a1613;--hi:#3a2c1e;--deep:#0f0d0b;--deep2:#1e1a16;--deep3:#3a3027;--deepline:#3a3129;--mus:#d9a63a;--musd:#8d6a1c;--red:#c2491d;--redd:#7a2c10;--paper:#fffaf0;--dink:#1a1613;--dink2:#5c5248;--onhero:#f7ecd6;--onhero2:#d8c9ad;--ondeep2:#c2b49b;--bgL:#f3ead9;--bgD:#12100e;--inkD:#f3ead9;--lineL:#ded0b8;--softL:#ebdfc9;
+--bg:light-dark(var(--bgL),var(--bgD));--ink:light-dark(var(--dink),var(--inkD));--ink2:light-dark(var(--dink2),var(--ondeep2));--card:light-dark(var(--paper),var(--deep2));--line:light-dark(var(--lineL),var(--deepline));--soft:light-dark(var(--softL),var(--deepline));}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,84px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin-inline:auto}
+h1,h2,h3,.mk{font-family:"Permanent Marker",cursive;font-weight:400;letter-spacing:-.01em;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,5vw,52px);margin-bottom:.35em;text-wrap:balance}
+.hand{font-family:Caveat,cursive;font-weight:700}
+p{margin:0 0 .8em;max-width:62ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .15s}
+.btn:hover{transform:translateY(-2px) rotate(-1deg)}
+.b-red{background:var(--red);color:#fff;box-shadow:0 4px 0 var(--redd)}
+.b-mus{background:var(--mus);color:var(--dink);box-shadow:0 4px 0 var(--musd)}
+.b-ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.tick{position:sticky;top:0;z-index:20;background:var(--red);color:#fff;font-weight:800;font-size:14px;overflow:hidden;white-space:nowrap;padding-block:9px}
+.tick div{display:inline-block;animation:run 40s linear infinite}
+.tick span{margin-right:42px}
+@keyframes run{to{transform:translateX(-50%)}}
+.hero{background:radial-gradient(circle at 80% 20%,var(--hi) 0,var(--blue) 40%,var(--deep) 100%);color:var(--onhero);overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.kick{font-size:clamp(26px,3vw,34px);color:var(--mus);transform:rotate(-2deg);display:inline-block}
+.hero h1{font-size:clamp(46px,7.2vw,92px);margin:.08em 0 .15em}
+.hero h1 em{font-style:normal;color:var(--mus)}
+.sub{font-size:19px;color:var(--onhero2);max-width:40ch}
+.cd{display:flex;gap:10px;margin:26px 0 28px;flex-wrap:wrap}
+.cd>div{background:var(--paper);color:var(--dink);border-radius:14px;padding:10px 6px 8px;width:clamp(74px,9vw,104px);text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.cd b{display:block;font:900 clamp(38px,5vw,60px)/1 Figtree;font-variant-numeric:tabular-nums}
+.cd small{font-size:13px;font-weight:700;color:var(--dink2)}
+.cd>div.dd{background:var(--mus)}
+.ctas{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.stack{position:relative;height:min(520px,46vw);min-height:360px}
+.pol{position:absolute;background:var(--paper);padding:10px 10px 34px;width:62%;box-shadow:0 14px 30px rgba(0,0,0,.35);margin:0}
+.pol img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#ccc}
+.pol span{position:absolute;left:12px;right:12px;bottom:6px;font:700 20px/1 Caveat,cursive;color:var(--dink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pin{position:absolute;top:-8px;left:50%;width:16px;height:16px;border-radius:50%;background:var(--red);box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.stamp{position:absolute;right:0;bottom:2%;width:150px;height:150px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;text-align:center;transform:rotate(12deg);font:400 22px/1.05 "Permanent Marker";box-shadow:0 8px 0 var(--redd);z-index:5;padding:14px}
+/* arcade */
+.arcade .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.pts{background:var(--deep);color:var(--mus);border-radius:16px;padding:10px 18px;font-weight:800;white-space:nowrap}
+.pts b{font:900 30px/1 Figtree;color:#fff;margin-right:6px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.game{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.game h3{font-size:30px}
+.tag{display:inline-block;font:800 13px Figtree;background:var(--red);color:#fff;border-radius:99px;padding:3px 10px;margin-bottom:6px}
+.tag.y{background:var(--mus);color:var(--dink)}.tag.b{background:var(--blue);color:#fff}.tag.g{background:var(--green);color:#fff}
+.muted{color:var(--ink2);font-size:15px;margin:0}
+/* quiz */
+.qimg{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:var(--soft);display:block}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts button,.tot button{font:700 16px Figtree;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;padding:6px 10px}
+.opts button:hover,.tot button:hover{border-color:var(--blue)}
+.opts button.ok{background:var(--green);border-color:var(--green);color:#fff}
+.opts button.no{background:var(--red);border-color:var(--red);color:#fff}
+.qbar{display:flex;justify-content:space-between;font-weight:700;font-size:15px;color:var(--ink2)}
+/* bingo */
+.bingo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.bingo button{aspect-ratio:1;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 12.5px/1.2 Figtree;padding:5px;cursor:pointer;overflow-wrap:anywhere}
+.bingo button[aria-pressed=true]{background:var(--mus);border-color:var(--musd);color:var(--dink);position:relative}
+.bingo button[aria-pressed=true]::after{content:"";position:absolute;inset:18%;border:3px solid var(--red);border-radius:50%;transform:rotate(-12deg);opacity:.75}
+.bingo button.win{background:var(--red);color:#fff;border-color:var(--red)}
+.bmsg{font:400 24px "Permanent Marker";color:var(--red);min-height:30px}
+/* this or that */
+.tot{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}
+.tot button{min-height:84px;font-size:18px}
+.tot i{font:400 22px "Permanent Marker";font-style:normal;color:var(--red)}
+.prog{height:8px;border-radius:9px;background:var(--soft);overflow:hidden}.prog i{display:block;height:100%;background:var(--mus);transition:width .3s}
+.persona{background:var(--deep);color:var(--onhero);border-radius:16px;padding:18px}
+.persona .mk{color:var(--mus);font-size:28px;margin-bottom:6px}
+/* daily challenges */
+.ch{background:var(--deep);color:#f3ead8}
+.ch .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:start}
+.ch p{color:var(--ondeep2)}
+.today{background:var(--mus);color:var(--dink);border-radius:22px;padding:26px;transform:rotate(-1deg);box-shadow:0 8px 0 var(--musd)}
+.today .mk{font-size:clamp(26px,3vw,36px);margin:6px 0 10px}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin-top:22px}
+.cal button{border-radius:12px;border:2px solid var(--deepline);background:var(--deep2);color:var(--ondeep2);min-height:64px;font:800 13px Figtree;cursor:pointer;padding:4px}
+.cal button b{display:block;font:900 22px/1 Figtree;color:#fff}
+.cal button.done{background:var(--green);border-color:var(--green);color:#fff}
+.cal button.now{border-color:var(--mus);box-shadow:0 0 0 3px var(--mus)}
+.cal button:disabled{opacity:.4;cursor:default}
+.cal button[aria-current=true]{background:var(--deep3)}
+/* more games */
+.more{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tile{display:block;text-decoration:none;border-radius:18px;padding:20px;min-height:150px;color:var(--dink);transition:transform .15s}
+.tile:hover{transform:translateY(-3px) rotate(-1deg)}
+.tile h3{font-size:24px;margin-bottom:6px}.tile p{font-size:15px;margin:0}
+/* reel */
+.reel{background:var(--mus);color:var(--dink)}
+.reel .top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.strip{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 4px 26px}
+.strip .pol{position:relative;flex:0 0 clamp(220px,26vw,300px);width:auto;scroll-snap-align:start;box-shadow:0 10px 20px rgba(0,0,0,.2)}
+.strip .pol:nth-child(odd){transform:rotate(-2deg)}.strip .pol:nth-child(even){transform:rotate(2deg)}
+.strip .by{position:absolute;right:10px;top:-10px;background:var(--red);color:#fff;font:800 12px Figtree;padding:3px 9px;border-radius:99px}
+.arr{display:flex;gap:8px}
+.arr button{width:48px;height:48px;border-radius:50%;border:2px solid var(--dink);background:transparent;font:800 20px Figtree;cursor:pointer;color:var(--dink)}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:18px}
+.day{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:24px}
+.day .d{font:400 64px/1 "Permanent Marker";color:var(--blue)}
+.day .w{font-weight:800;color:var(--red);font-size:15px}
+.day h3{margin:8px 0 10px;font:800 22px Figtree}
+.day ul{margin:0;padding-left:18px;color:var(--ink2)}
+:root[data-theme=dark] .day .d{color:var(--mus)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .day .d{color:var(--mus)}}
+.last{background:var(--red);color:#fff}
+.last .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:30px;align-items:center}
+.last h2{font-size:clamp(40px,6.5vw,84px)}
+.foot{background:var(--deep);color:var(--ondeep2);font-size:14px}
+.toast{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:0 10px 24px rgba(0,0,0,.18);font-size:15px;max-width:330px;display:flex;gap:10px;align-items:center;transform:translateY(160%);transition:transform .45s}
+.toast.show{transform:none}
+.toast i{width:10px;height:10px;border-radius:50%;background:var(--green);flex:none}
+@media(max-width:900px){.more{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.hero .in,.ch .in,.last .in,.grid2{grid-template-columns:minmax(0,1fr)}.stack{height:340px;min-height:0}.days{grid-template-columns:minmax(0,1fr)}.stamp{width:118px;height:118px;font-size:18px}}
+@media(max-width:520px){.cd>div{width:calc(25% - 8px)}.cd{gap:8px}.toast{right:16px;max-width:none}.bingo button{font-size:11px}.more{grid-template-columns:minmax(0,1fr)}.tile{min-height:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a href="index.html" style="position:absolute;left:-999px" class="skip">Home</a>
+
+<div class="tick" aria-label="Updates"><div id="tk"></div></div>
+
+<header class="hero band">
+ <div class="in">
+  <div>
+   <a href="index.html" class="kick hand" style="text-decoration:none">← mbm01.life · 25 years later</a>
+   <h1>Chai pe milte hain, <em>Jodhpur</em> mein!</h1>
+   <p class="sub">MBM Silver Jubilee · 25–27 Dec 2026 · Garh Govind Resort. Every branch, every gang, one last roll call.</p>
+   <div class="cd">
+    <div class="dd"><b id="cdD">23</b><small>days</small></div>
+    <div><b id="cdH">00</b><small>hours</small></div>
+    <div><b id="cdM">00</b><small>mins</small></div>
+    <div><b id="cdS">00</b><small>secs</small></div>
+   </div>
+   <div class="ctas">
+    <a class="btn b-red" href="https://wa.me/919971960933?text=Hi%20Pradeep%2C%20count%20me%20in%20for%20the%20MBM%20%2701%20Silver%20Jubilee!">Count me in →</a>
+    <a class="btn b-ghost" style="color:var(--onhero)" href="#play">Play while you wait</a>
+   </div>
+  </div>
+  <div class="stack" id="stack" aria-label="Photos from the batch">
+   <div class="stamp">Don't be the empty chair</div>
+  </div>
+ </div>
+</header>
+
+<section class="arcade band" id="play">
+ <div class="in">
+  <div class="head">
+   <div><span class="kick hand" style="color:var(--red)">The '01 arcade</span><h2 style="margin:0">Warm up before Jodhpur</h2></div>
+   <div class="pts"><b id="xp">0</b>MBMite points</div>
+  </div>
+  <div class="grid2">
+   <div class="game" id="quiz">
+    <div><span class="tag">Photo quiz</span><h3>Whose album is it?</h3><p class="muted">Real photos from the Photo Wall. Guess who posted each one.</p></div>
+    <img class="qimg" id="qImg" alt="">
+    <div class="qbar"><span id="qCap">Loading photos…</span><span id="qSc">0 / 0</span></div>
+    <div class="opts" id="qOpts"></div>
+   </div>
+   <div class="game" id="tot">
+    <div><span class="tag y">This or that</span><h3>Which MBMite are you?</h3><p class="muted">Eight quick picks. No thinking allowed, just like viva.</p></div>
+    <div class="prog"><i id="tProg" style="width:0"></i></div>
+    <div id="tBody"></div>
+   </div>
+   <div class="game" id="bg">
+    <div><span class="tag b">Reunion bingo</span><h3>Bring this card to Jodhpur</h3><p class="muted">Tick a square when you do it at the reunion. A full row, column or diagonal is a bingo. Screenshot your card and post it on the Photo Wall.</p></div>
+    <div class="bingo" id="bingo"></div>
+    <div class="ctas" style="justify-content:space-between"><span class="bmsg" id="bMsg"></span><button class="btn b-ghost" id="bNew" type="button" style="min-height:40px">New card</button></div>
+   </div>
+   <div class="game" id="mem">
+    <div><span class="tag g">Memory match</span><h3>Jodhpur memory match</h3><p class="muted">Flip two cards and find the pairs. Fewer flips, more bragging rights.</p></div>
+    <div class="bingo" id="mm" style="grid-template-columns:repeat(4,minmax(0,1fr))"></div>
+    <div class="qbar"><span id="mmT">Flips: 0</span><button class="btn b-ghost" id="mmNew" type="button" style="min-height:40px">Shuffle</button></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="ch band" id="challenge">
+ <div class="in">
+  <div>
+   <span class="kick hand">One a day till we meet</span>
+   <h2>The countdown challenge</h2>
+   <p>A new challenge opens every day until 25 Dec. Do it, post the proof on the Photo Wall or the batch WhatsApp group, and tick the day off.</p>
+   <div class="today"><span class="tag" id="cTag">Today</span><div class="mk" id="cTxt"></div><div class="ctas"><button class="btn b-red" id="cDone" type="button">Done it!</button><a class="btn b-ghost" href="https://mbm01.life/wall.html">Post proof</a></div></div>
+  </div>
+  <div><div class="cal" id="cal"></div><p style="margin-top:14px;font-size:14px">Future days stay locked. Missed one? You can still go back and do it.</p></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="in">
+  <h2>More games on the site</h2>
+  <div class="more">
+   <a class="tile" style="background:var(--mus)" href="https://mbm01.life/game.html"><h3>Canteen Catch</h3><p>Catch the kachoris, dodge the backlogs.</p></a>
+   <a class="tile" style="background:#ffc9b8" href="https://mbm01.life/dare.html"><h3>Dare Card</h3><p>Make a dare and send it to a batchmate.</p></a>
+   <a class="tile" style="background:#c9d6ff" href="https://mbm01.life/slam.html"><h3>Slam Book</h3><p>Fill your page like it's final year again.</p></a>
+   <a class="tile" style="background:#c7efd3" href="https://mbm01.life/booth.html"><h3>Photo Booth</h3><p>Strike a pose in a 2001 frame.</p></a>
+  </div>
+ </div>
+</section>
+
+<section class="reel band">
+ <div class="in">
+  <div class="top">
+   <div><h2 style="margin:0"><span id="nPh">295</span> photos and counting</h2><p style="margin:.3em 0 0;font-weight:600">Old albums are coming out of the cupboards. Yours next?</p></div>
+   <div class="arr"><button id="pv" aria-label="Previous">←</button><button id="nx" aria-label="Next">→</button></div>
+  </div>
+  <div class="strip" id="strip" tabindex="0" aria-label="Most-loved photos"></div>
+  <div class="ctas"><a class="btn b-red" href="https://mbm01.life/wall.html">Post your photos</a><a class="btn b-ghost" href="https://mbm01.life/booth.html">Try the Photo Booth</a></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="in">
+  <span class="kick hand" style="color:var(--red)">If you don't come, you'll hear about it for 25 more years</span>
+  <h2>What you'd be missing</h2>
+  <div class="days">
+   <div class="day"><div class="d">25</div><div class="w">Friday · Christmas</div><h3>Felicitation &amp; first night</h3><ul><li>Honouring our MBM faculty</li><li>Lunch and high tea on the lawn</li><li>Cultural evening, dinner and the late-night BYOB music session</li></ul></div>
+   <div class="day"><div class="d">26</div><div class="w">Saturday</div><h3>Back to campus</h3><ul><li>Joy run for the early risers</li><li>Buses from the resort to college at 9</li><li>Walk the old corridors, the big group photo</li><li>Second cultural night and dinner</li></ul></div>
+   <div class="day"><div class="d">27</div><div class="w">Sunday</div><h3>Goodbyes</h3><ul><li>Breakfast together</li><li>Check-out by 10</li><li>A promise not to wait another 25 years</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="last band">
+ <div class="in">
+  <div><h2><span id="dLeft">23</span> days. Once in 25 years.</h2><p style="font-size:19px">Christmas week in Jodhpur fills up fast. Message Pradeep on WhatsApp (+91 99719 60933) to register, then pay by bank transfer.</p></div>
+  <div class="ctas" style="flex-direction:column;align-items:stretch"><a class="btn b-mus" href="https://wa.me/919971960933?text=Hi%20Pradeep%2C%20count%20me%20in%20for%20the%20MBM%20%2701%20Silver%20Jubilee!">Register on WhatsApp</a><button class="btn b-ghost" id="cp" type="button">Copy invite for your gang</button></div>
+ </div>
+</section>
+
+<footer class="foot band"><div class="in">Once MBMites, always MBMites ♥ · MBM Engineering College, Jodhpur · Batch of 2001 · Silver Jubilee Reunion, 25–27 December 2026 · <a href="index.html">Back to the main page</a></div></footer>
+
+<div class="toast" id="toast" role="status"><i></i><span id="toastT"></span></div>
+
+<script src="play-data.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{const v=localStorage.getItem("mbm01_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("mbm01_"+k,JSON.stringify(v))}catch(e){}}};
+const S=typeof SNAP!="undefined"?SNAP:{photos:295,top:[]};
+
+/* points */
+let XP=store.get("xp",0);const addXP=n=>{XP+=n;store.set("xp",XP);$("xp").textContent=XP};$("xp").textContent=XP;
+
+/* countdown to 25 Dec 2026, 00:00 IST */
+const T=Date.UTC(2026,11,24,18,30),pad=n=>String(n).padStart(2,"0");
+function tickCD(){const s=Math.max(0,Math.floor((T-Date.now())/1000)),d=Math.floor(s/86400);
+ $("cdD").textContent=d;$("cdH").textContent=pad(Math.floor(s%86400/3600));$("cdM").textContent=pad(Math.floor(s%3600/60));$("cdS").textContent=pad(s%60);$("dLeft").textContent=d}
+tickCD();setInterval(tickCD,1000);
+$("nPh").textContent=S.photos;
+
+/* ticker */
+const msgs=["Reunion: 25–27 Dec, Garh Govind, Jodhpur","Faculty felicitation on 25 Dec","Buses to campus: 26 Dec, 9 am","New countdown challenge every day","Play Whose album? and score MBMite points",S.photos+" photos on the Photo Wall","Christmas week in Jodhpur fills up fast"];
+const tk=msgs.map(m=>`<span>★ ${esc(m)}</span>`).join("");$("tk").innerHTML=tk+tk;
+
+/* toasts: photo sharing + challenges */
+const toasts=[...S.top.map(([n,c])=>`<b>${esc(n)}</b> has shared ${c} photos`),"Today's countdown challenge is open","Got a bingo yet? Bring your card to Jodhpur"];
+let ti=0;const fire=()=>{if(!toasts.length)return;$("toastT").innerHTML=toasts[ti++%toasts.length];$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),4200)};
+setTimeout(fire,3000);setInterval(fire,11000);
+
+/* this or that */
+const Q=[["Mirchi bada","Pyaaz kachori"],["Front bench","Last bench"],["Canteen","Library"],["Night-out before exams","Slept early, topped anyway"],["Tapri chai","Makhaniya lassi"],["Freshers' party DJ","Antakshari on the hostel roof"],["Bunk the lecture","Proxy for a friend"],["Umaid Bhawan","Clock Tower market"]];
+const P=[["The Topper Who Bunked","Somehow did everything and still had time for chai. Everyone copied your assignments."],["Hostel Legend","You never studied in the library, but everyone knows your stories. You will be the loudest at the cultural night."],["Canteen Chairman","You ran the canteen table like a board meeting. You'll know every food counter in Jodhpur by 25 Dec."],["Quiet Heartthrob","Front bench, early to bed, secretly everyone's favourite. Time to tell your side of the stories."]];
+let tA=[],tI=0;
+function totRender(){const b=$("tBody");$("tProg").style.width=(tI/Q.length*100)+"%";
+ if(tI<Q.length){const [a,c]=Q[tI];b.innerHTML=`<p class="muted" style="margin-bottom:10px">${tI+1} of ${Q.length}</p><div class="tot"><button type="button" data-v="0">${esc(a)}</button><i>or</i><button type="button" data-v="1">${esc(c)}</button></div>`;return}
+ const s=tA.reduce((x,v,i)=>x+v*(i%2?2:1),0),p=P[s%P.length];
+ b.innerHTML=`<div class="persona"><div class="mk">${esc(p[0])}</div><p style="margin:0">${esc(p[1])}</p></div><div class="ctas" style="margin-top:12px"><button class="btn b-mus" type="button" id="tAgain">Play again</button><a class="btn b-ghost" href="https://mbm01.life/wall.html">Tell the batch</a></div>`;
+ $("tAgain").onclick=()=>{tA=[];tI=0;totRender()}}
+$("tBody").onclick=e=>{const t=e.target.closest("button[data-v]");if(!t)return;tA.push(+t.dataset.v);tI++;if(tI==Q.length)addXP(20);totRender()};
+totRender();
+
+/* bingo */
+const SQ=["Hug your old room-mate","Eat a mirchi bada","Selfie at the main gate","Find your old classroom","Sing a 90s song on stage","Meet someone's kids","Recall a professor's catchphrase","Dance at the cultural night","Take a photo with faculty","Find your hostel room","Join the morning joy run","Swap phone numbers with 5 people","Tell the story of your first ragging","Wear something from 2001","Drink makhaniya lassi","Get in the big group photo","Promise to meet again in 2031","Spot someone who hasn't aged","Remember a nickname","Visit the old canteen"];
+let card=store.get("bingoCard",null),marks=store.get("bingoMarks",[]);
+if(!card||card.length!=16)card=shuf(SQ).slice(0,16);
+const LINES=[];for(let i=0;i<4;i++){LINES.push([0,1,2,3].map(j=>i*4+j));LINES.push([0,1,2,3].map(j=>j*4+i))}LINES.push([0,5,10,15],[3,6,9,12]);
+let wins=0;
+function bingo(){const won=LINES.filter(l=>l.every(i=>marks.includes(i))),hot=new Set(won.flat());
+ $("bingo").innerHTML=card.map((t,i)=>`<button type="button" data-i="${i}" aria-pressed="${marks.includes(i)}" class="${hot.has(i)?"win":""}">${esc(t)}</button>`).join("");
+ $("bMsg").textContent=won.length?(won.length>1?won.length+"× BINGO!":"BINGO!"):marks.length+" / 16 done";
+ if(won.length>wins)addXP(30*(won.length-wins));wins=won.length;store.set("bingoCard",card);store.set("bingoMarks",marks)}
+$("bingo").onclick=e=>{const t=e.target.closest("button");if(!t)return;const i=+t.dataset.i;marks=marks.includes(i)?marks.filter(x=>x!=i):[...marks,i];bingo()};
+$("bNew").onclick=()=>{card=shuf(SQ).slice(0,16);marks=[];wins=0;bingo()};
+wins=LINES.filter(l=>l.every(i=>marks.includes(i))).length;bingo();
+
+/* memory match */
+const ICONS=["Kachori","Mirchi bada","Lassi","Chai","Clock Tower","Umaid Bhawan","Mehrangarh","Hostel"];
+let deck=[],open=[],got=new Set(),flips=0,lock=false;
+function mmNew(){deck=shuf([...ICONS,...ICONS]);open=[];got=new Set();flips=0;mmDraw()}
+function mmDraw(){$("mm").innerHTML=deck.map((t,i)=>{const up=open.includes(i)||got.has(t);return`<button type="button" data-i="${i}" aria-pressed="${up}" ${got.has(t)?'class="win"':''}>${up?esc(t):"?"}</button>`}).join("");
+ $("mmT").textContent=got.size==ICONS.length?`Done in ${flips} flips!`:`Flips: ${flips}`}
+$("mm").onclick=e=>{const t=e.target.closest("button");if(!t||lock)return;const i=+t.dataset.i;if(open.includes(i)||got.has(deck[i]))return;
+ open.push(i);flips++;mmDraw();
+ if(open.length==2){const [a,b]=open;if(deck[a]==deck[b]){got.add(deck[a]);open=[];mmDraw();if(got.size==ICONS.length)addXP(Math.max(10,60-flips))}else{lock=true;setTimeout(()=>{open=[];lock=false;mmDraw()},800)}}};
+$("mmNew").onclick=mmNew;mmNew();
+
+/* daily challenges: one per day from 2 Dec to 24 Dec */
+const CH=["Post your oldest MBM photo on the Photo Wall","Call a batchmate you haven't spoken to in 10 years","Share your hostel room number and wing in the group","Post a photo of your ID card or admit card from 1997–2001","Name three professors without Googling","Send a voice note singing a song from 1999","Dig out your final-year project title","Post your 2001 vs 2026 photo side by side","Tell the group your canteen order from back then","Tag your lab partner in a photo","Fill your Slam Book page","Make a Dare Card and send it to someone","Beat 200 in Canteen Catch","Share the funniest nickname from your branch","Post a photo with your family for the 'who's coming' album","Write a thank-you line for a professor","Pick your 90s outfit for the theme night","Book your train or flight to Jodhpur","Post your favourite Jodhpur food spot","Record a 10-second hello video for the batch","Pack a proper jacket. Jodhpur nights hit 10°C","Make a reunion bingo card and screenshot it","Pack your bags. See you tomorrow!"];
+const START=Date.UTC(2026,11,1,18,30);/* 2 Dec 00:00 IST */
+const todayIdx=Math.min(CH.length-1,Math.max(0,Math.floor((Date.now()-START)/86400000)));
+let doneC=store.get("chDone",[]),sel=todayIdx;
+function chDraw(){const dt=n=>2+n;
+ $("cal").innerHTML=CH.map((_,i)=>`<button type="button" data-i="${i}" ${i>todayIdx?"disabled":""} class="${doneC.includes(i)?"done":""} ${i==todayIdx?"now":""}" aria-current="${i==sel}"><b>${dt(i)}</b>Dec</button>`).join("");
+ $("cTag").textContent=sel==todayIdx?"Today · "+dt(sel)+" Dec":dt(sel)+" Dec";$("cTxt").textContent=CH[sel];
+ $("cDone").textContent=doneC.includes(sel)?"Done ✓":"Done it!"}
+$("cal").onclick=e=>{const t=e.target.closest("button");if(!t||t.disabled)return;sel=+t.dataset.i;chDraw()};
+$("cDone").onclick=()=>{if(!doneC.includes(sel)){doneC.push(sel);store.set("chDone",doneC);addXP(15)}chDraw()};
+chDraw();
+
+/* photos + quiz */
+fetch("play-photos.json").then(r=>r.json()).then(PH=>{
+ const pos=[[2,4,-7],[34,0,5],[10,40,4],[38,34,-4]];
+ $("stack").insertAdjacentHTML("afterbegin",PH.slice(0,4).map((p,i)=>`<figure class="pol" style="left:${pos[i][0]}%;top:${pos[i][1]}%;transform:rotate(${pos[i][2]}deg);z-index:${i+1}"><b class="pin"></b><img src="${p.src}" alt="${esc(p.cap||"Batch photo")}"><span>${esc(p.cap||"MBM '01")}</span></figure>`).join(""));
+ $("strip").innerHTML=PH.slice(4).concat(PH.slice(0,4)).map(p=>`<figure class="pol"><b class="by">by ${esc(p.by)}</b><img src="${p.src}" alt="${esc(p.cap||"Batch photo")}" loading="lazy"><span>${esc(p.cap||"MBM '01")} ♥ ${p.r}</span></figure>`).join("");
+ const names=[...new Set([...PH.map(p=>p.by),...S.top.map(t=>t[0].split(" ")[0])])];
+ let order=shuf(PH),qi=0,sc=0,asked=0;
+ const ask=()=>{const p=order[qi%order.length];$("qImg").src=p.src;$("qImg").alt="Mystery photo";$("qCap").textContent=p.cap?"“"+p.cap+"”":"No caption, good luck";
+  const opts=shuf([p.by,...shuf(names.filter(n=>n!=p.by)).slice(0,3)]);
+  $("qOpts").innerHTML=opts.map(n=>`<button type="button" data-n="${esc(n)}">${esc(n)}</button>`).join("");
+  $("qOpts").onclick=e=>{const t=e.target.closest("button");if(!t||$("qOpts").dataset.lock)return;$("qOpts").dataset.lock=1;asked++;
+   const right=t.dataset.n==p.by;if(right){sc++;addXP(10)}
+   [...$("qOpts").children].forEach(b=>{if(b.dataset.n==p.by)b.className="ok";else if(b==t)b.className="no"});
+   $("qSc").textContent=sc+" / "+asked;setTimeout(()=>{delete $("qOpts").dataset.lock;qi++;ask()},1100)}};
+ ask();
+}).catch(()=>{$("qCap").textContent="Photos couldn't load"});
+const st=$("strip"),step=d=>st.scrollBy({left:d*st.clientWidth*.8,behavior:"smooth"});
+$("pv").onclick=()=>step(-1);$("nx").onclick=()=>step(1);
+st.addEventListener("keydown",e=>{if(e.key=="ArrowRight")step(1);if(e.key=="ArrowLeft")step(-1)});
+
+$("cp").onclick=async()=>{const t="MBM '01 Silver Jubilee Reunion 🎓\n25–27 Dec 2026 · Jodhpur\nCountdown games and daily challenges are live. Are you in? https://mbm01.life";
+ try{await navigator.clipboard.writeText(t);$("cp").textContent="Copied! Paste it in your group"}catch(e){$("cp").textContent="mbm01.life · share it!"}};
+}
+
+</script>
+
+</body>
+</html>
