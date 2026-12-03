@@ -1,0 +1,244 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Photo Book · MBM '01</title>
+<meta name="description" content="The MBM 2001 batch photo book: flip through Then & Now, campus days, trips and get-togethers, built from everyone's uploads.">
+<meta property="og:title" content="MBM '01 · The Photo Book">
+<meta property="og:description" content="25 years in one album. Flip through it, then add your own photos at mbm01.life.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Figtree:wght@400;500;600;700;800&family=Permanent+Marker&display=swap">
+<style>
+:root{--night:#0f0d0b;--night-2:#1a1613;--gold:#d9a63a;--rust:#c2491d;--paper:#fffaf0;--paper-2:#f3ead9;--ink:#1a1613;--ink-2:#5c5248;--line:#ded0b8;
+  --display:"Permanent Marker",cursive;--hand:"Caveat",cursive;--body:"Figtree",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--night);color:#f7ecd6;font:16px/1.5 var(--body)}
+nav{border-bottom:1px solid #2b241e}
+nav .wrap{display:flex;align-items:center;height:56px;max-width:1180px;margin:0 auto;padding:0 16px}
+.brand{font-family:var(--display);font-size:22px;color:#f7ecd6;text-decoration:none}.brand b{color:var(--gold);font-weight:400}
+.head{max-width:1180px;margin:0 auto;padding:18px 16px 6px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;justify-content:space-between}
+.head h1{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(28px,5vw,40px);color:var(--gold);line-height:1.05}
+.head p{margin:2px 0 0;color:#cbbda4;font-size:15px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tools select,.tools input{font:15px/1.2 var(--body);padding:9px 11px;border-radius:10px;border:1px solid #3a3129;background:var(--night-2);color:#f7ecd6;max-width:210px}
+.btn{font:700 15px/1 var(--body);padding:10px 14px;border-radius:10px;border:0;background:var(--gold);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.ghost{background:transparent;color:#f7ecd6;border:1px solid #3a3129}
+.stage{max-width:1180px;margin:0 auto;padding:10px 16px 8px;display:flex;justify-content:center;min-height:60vh}
+#book{margin:0 auto}
+.bar{max-width:1180px;margin:0 auto;padding:6px 16px 30px;display:flex;gap:10px;justify-content:center;align-items:center}
+.bar .count{min-width:120px;text-align:center;color:#cbbda4;font-size:14px}
+.loading{color:#cbbda4;text-align:center;padding:80px 16px;font-family:var(--hand);font-size:28px}
+
+/* pages */
+.page{background:var(--paper);color:var(--ink);overflow:hidden;box-shadow:inset 0 0 40px rgba(120,90,40,.12)}
+.page .in{position:absolute;inset:0;padding:5.5% 6% 4%;display:flex;flex-direction:column}
+.page.--left .in{box-shadow:inset -18px 0 24px -18px rgba(0,0,0,.25)}
+.page.--right .in{box-shadow:inset 18px 0 24px -18px rgba(0,0,0,.25)}
+.pno{position:absolute;bottom:2.2%;left:0;right:0;text-align:center;font-size:11px;color:#a8977c;letter-spacing:.1em}
+.chap{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--rust);font-weight:800;margin-bottom:2%}
+.hard{background:var(--night-2);color:#f7ecd6}
+.hard .in{align-items:center;justify-content:center;text-align:center;padding:9%}
+.cover-t{font-family:var(--display);color:var(--gold);font-size:clamp(28px,9cqw,64px);line-height:1;margin:6% 0 3%}
+.cover-s{font-family:var(--hand);font-size:clamp(20px,5.2cqw,34px);color:#f7ecd6;line-height:1.1}
+.cover-m{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#cbbda4;margin-top:6%}
+.collage{position:relative;width:86%;aspect-ratio:1.2;margin:2% auto 0}
+.collage .pol{position:absolute;width:46%}
+.page{container-type:size}
+/* polaroid */
+.pol{background:#fff;padding:3.2% 3.2% 0;box-shadow:0 6px 16px rgba(0,0,0,.22),0 1px 2px rgba(0,0,0,.2);border-radius:2px;display:flex;flex-direction:column}
+.ph{position:relative;background:#e9dfcc;overflow:hidden;aspect-ratio:4/3}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+.ph img.on{opacity:1}
+.ph img.r90,.ph img.r270{object-fit:contain}
+.cap{font-family:var(--hand);font-size:clamp(15px,4.6cqw,24px);line-height:1.05;padding:3% 2% 4%;color:#2a2420;min-height:2.6em}
+.cap small{display:block;font-family:var(--body);font-size:clamp(9px,2.5cqw,12px);color:#8a7b65;margin-top:2px}
+.tape{position:absolute;top:-10px;left:50%;width:34%;height:20px;transform:translateX(-50%) rotate(-3deg);background:rgba(217,166,58,.55);z-index:2}
+.two{flex:1;display:grid;grid-template-rows:1fr 1fr;gap:3%;padding-bottom:4%;align-items:center;justify-items:center}
+.two .pol{width:72%;position:relative}
+.two .pol:nth-child(1){transform:rotate(-2deg);margin-right:8%}
+.two .pol:nth-child(2){transform:rotate(1.6deg);margin-left:10%}
+.one{flex:1;display:flex;align-items:center;justify-content:center}
+.one .pol{width:90%;position:relative;transform:rotate(-1deg)}
+.one .ph{aspect-ratio:4/5}
+.react{font-size:clamp(10px,2.6cqw,13px);color:#8a7b65;font-family:var(--body)}
+/* chapter opener */
+.opener .in{justify-content:center;text-align:center}
+.opener .big{font-family:var(--display);font-size:clamp(26px,8cqw,52px);color:var(--rust);line-height:1.05;margin:4% 0}
+.opener .lead{font-family:var(--hand);font-size:clamp(18px,5cqw,30px);color:var(--ink-2);line-height:1.15;max-width:85%;margin:0 auto}
+.opener .n{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#a8977c;margin-top:6%}
+/* then & now */
+.tn-name,.tn-br{padding-right:24%}.tn-name{font-family:var(--display);font-size:clamp(20px,6.2cqw,36px);line-height:1.05;margin:0 0 1%}
+.tn-br{font-size:clamp(10px,2.7cqw,13px);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-bottom:3%}
+.tn-yr{font-family:var(--display);color:var(--gold);font-size:clamp(22px,7cqw,40px);position:absolute;right:7%;top:4.5%}
+.tn .one .pol{width:82%}
+.tn-txt{font-size:clamp(11px,3cqw,14.5px);line-height:1.35;color:#3b332b;margin-top:3%}
+.tn-txt b{color:var(--rust)}
+.tn-mem{font-family:var(--hand);font-size:clamp(16px,4.6cqw,24px);line-height:1.1;color:#7a5410;margin-top:3%}
+.noph{display:grid;place-items:center;height:100%;font-family:var(--display);font-size:clamp(30px,10cqw,60px);color:#c9b897}
+/* contents */
+.toc{list-style:none;margin:4% 0 6%;padding:0;display:grid;gap:8px}
+.toc li{display:flex;align-items:baseline;gap:8px;font-size:clamp(13px,3.6cqw,18px)}
+.toc a{color:var(--ink);text-decoration:none;font-weight:700;cursor:pointer}
+.toc a:hover{color:var(--rust)}
+.toc .dots{flex:1;border-bottom:2px dotted #cdbd9f;transform:translateY(-4px)}
+.toc .pg{color:var(--rust);font-weight:800}
+.toc-t{font-family:var(--display);font-size:clamp(26px,8cqw,46px);color:var(--rust);margin:0}
+.back .cover-t{font-size:clamp(24px,7cqw,48px)}
+.back a{color:var(--gold)}
+/* lightbox */
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:rgba(0,0,0,.86)}
+dialog img{max-width:96vw;max-height:84vh;display:block;margin:auto;border-radius:6px}
+dialog p{color:#f7ecd6;text-align:center;font-family:var(--hand);font-size:24px;margin:8px 0 0}
+dialog button{position:fixed;top:12px;right:14px;font-size:30px;background:none;border:0;color:#fff;cursor:pointer}
+@media (max-width:600px){.head{padding-top:12px}.tools{width:100%}.tools input{flex:1;max-width:none}}
+[hidden]{display:none!important}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1A1613"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="MBM '01"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+</head><body>
+<nav id="mbm-nav"><div class="wrap"><a class="brand" href="index.html">MBM <b>'01</b></a></div></nav>
+<div class="head">
+  <div><h1>The '01 Photo Book</h1><p>Flip through 25 years. Swipe, tap the page corners, or use your arrow keys.</p></div>
+  <div class="tools">
+    <select id="jump" aria-label="Go to chapter"><option value="">Chapters…</option></select>
+    <input id="find" list="names" placeholder="Find a batchmate" aria-label="Find a batchmate"><datalist id="names"></datalist>
+    <a class="btn ghost" href="wall.html">+ Add photos</a>
+  </div>
+</div>
+<div class="stage"><div id="book"><p class="loading">Opening the album…</p></div></div>
+<div class="bar" id="bar" hidden>
+  <button class="btn ghost" id="prev" type="button" aria-label="Previous page">◀</button>
+  <span class="count" id="count"></span>
+  <button class="btn ghost" id="next" type="button" aria-label="Next page">▶</button>
+  <button class="btn ghost" id="fs" type="button" aria-label="Full screen">⛶</button>
+</div>
+<dialog id="lb"><button type="button" id="lbX" aria-label="Close">×</button><img id="lbImg" alt=""><p id="lbCap"></p></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+<script src="nav.js" defer></script>
+<script src="app.js" defer></script>
+<script>
+(function(){
+  var API="https://script.google.com/macros/s/AKfycby7EIHjCJ053khkkMHN4-gx1mttPKGnQrIkiNw7YXcTFotYF1it1OUQYgCQzlJSMfd9Ng/exec";
+  var $=function(id){return document.getElementById(id);};
+  function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
+  function thumb(id,w){ return "https://drive.google.com/thumbnail?id="+encodeURIComponent(id)+"&sz=w"+(w||800); }
+  function j(u){ return fetch(u,{cache:"no-store"}).then(function(r){return r.json();}).catch(function(){return {};}); }
+  function ts(x){ var t=Date.parse(x||""); return isNaN(t)?0:t; }
+  function norm(s){ return String(s||"").toLowerCase().replace(/[^a-z ]/g," ").replace(/\s+/g," ").trim(); }
+  function first(s){ return String(s||"").split(" ")[0]; }
+
+  var CAMPUS=/hostel|campus|college|class|lab|canteen|farewell|fresher|exam|department|auditorium|competition|mbm|woh din|nostalg|annual|fest|convocation|mess|library|workshop/i;
+  var TRIP=/trip|tour|picnic|outing|manali|mysore|abu|udaipur|jaisalmer|goa|shimla|trek|nathdwara|excursion|visit to|journey/i;
+  var TODAY=/reunion|get ?together|present|family|revisit|meet|now|202[0-9]|new jersey|jaipur|party at/i;
+  var BR=["Computer Science","Electronics & Comm.","Electrical","Mechanical","Civil","Production","Chemical","Mining","Architecture"];
+
+  Promise.all([j(API+"?action=wall"), j(API), j(API+"?action=creations")]).then(function(r){ build(r[0].photos||[], r[1].entries||[], (r[2].items||[])); });
+
+  function build(photos, entries, cre){
+    var pages=[], chapters=[], people={};
+    function page(cls){ var p=el("div","page"+(cls?" "+cls:"")); var i=el("div","in"); p.appendChild(i); pages.push(p); return i; }
+    function chapterStart(name, lead, n){ chapters.push({name:name, at:pages.length}); var i=page("opener"); i.appendChild(el("div","chap","Chapter "+chapters.length));
+      i.appendChild(el("div","big",name)); i.appendChild(el("div","lead",lead)); i.appendChild(el("div","n",n)); }
+    function img(id, rot){ var w=el("div","ph"), im=new Image(); im.alt=""; im.referrerPolicy="no-referrer"; im.dataset.src=thumb(id, 900);
+      im.onload=function(){ im.classList.add("on"); }; im.onerror=function(){ im.remove(); };
+      rot=Number(rot)||0; if(rot){ im.style.transform="rotate("+rot+"deg)"+((rot===90||rot===270)?" scale(.75)":""); if(rot===90||rot===270) im.className="r"+rot; }
+      w.appendChild(im); w.onclick=function(){ zoom(id, rot, w.parentNode.querySelector(".cap")); }; w.style.cursor="zoom-in"; return w; }
+    function pol(p, opts){ var d=el("div","pol"); if(opts&&opts.tape) d.appendChild(el("div","tape"));
+      d.appendChild(img(p.photo, p.rot)); var c=el("div","cap",p.caption||"");
+      var meta=(p.uploader?"shared by "+p.uploader:""); var rx=p.react? Object.keys(p.react).reduce(function(a,k){return a+(Number(p.react[k])||0);},0) : 0;
+      if(rx) meta+=(meta?" · ":"")+"♥ "+rx; c.appendChild(el("small",null,meta)); d.appendChild(c);
+      if(p.uploader){ var k=norm(p.uploader); if(!(k in people)) people[k]={name:p.uploader, at:pages.length-1}; }
+      return d; }
+    function photoPages(list, chap){ for(var i=0;i<list.length;i+=2){ var pg=page(), b=el("div","two"); pg.appendChild(el("div","chap",chap));
+      pg.appendChild(b); b.appendChild(pol(list[i],{tape:true})); if(list[i+1]) b.appendChild(pol(list[i+1])); } }
+
+    // cover
+    var cv=page("hard"); cv.appendChild(el("div","cover-m","MBM Engineering College · Jodhpur"));
+    cv.appendChild(el("div","cover-t","Batch of 2001")); cv.appendChild(el("div","cover-s","25 years. One album. Everyone's photos."));
+    var col=el("div","collage"), pick=photos.filter(function(p){return p.photo;}).slice(0,60).sort(function(){return Math.random()-.5;}).slice(0,3);
+    pick.forEach(function(p,i){ var d=el("div","pol"); d.style.cssText=["left:2%;top:6%;transform:rotate(-7deg)","right:2%;top:0;transform:rotate(6deg)","left:27%;top:40%;transform:rotate(-1deg)"][i]; d.appendChild(img(p.photo,p.rot)); d.appendChild(el("div","cap","")); col.appendChild(d); });
+    cv.appendChild(col); cv.appendChild(el("div","cover-m","Silver Jubilee · 25–27 Dec 2026 · Jodhpur"));
+
+    // contents (filled after)
+    var tocPage=page(); tocPage.appendChild(el("h2","toc-t","Contents")); var toc=el("ul","toc"); tocPage.appendChild(toc);
+    tocPage.appendChild(el("p","tn-mem","Tap a chapter to jump there. Photos keep coming in, so this book grows every day."));
+
+    // sort wall photos: dedupe ids, group by album (uploader+caption)
+    var seen={}, wall=photos.filter(function(p){ if(!p.photo||seen[p.photo]) return false; seen[p.photo]=1; return true; });
+    function score(p){ return p.react? Object.keys(p.react).reduce(function(a,k){return a+(Number(p.react[k])||0);},0):0; }
+    function albumSort(list){ var g={}, order=[]; list.forEach(function(p){ var k=norm(p.uploader)+"|"+norm(p.caption); if(!g[k]){ g[k]=[]; order.push(k);} g[k].push(p); });
+      order.sort(function(a,b){ return ts(g[a][0].ts)-ts(g[b][0].ts); }); return order.reduce(function(a,k){ return a.concat(g[k]); },[]); }
+
+    // 1. Then & Now
+    var tn=entries.filter(function(e){return e.then||e.now;}).sort(function(a,b){ var x=BR.indexOf(a.branch), y=BR.indexOf(b.branch); return (x<0?99:x)-(y<0?99:y) || String(a.name).localeCompare(b.name); });
+    if(tn.length){ chapterStart("Then & Now","Same faces, 25 years apart. Left page: 2001. Right page: today.", tn.length+" batchmates");
+      if(pages.length%2===0) page(); // make each person start on a left page (spread)
+      tn.forEach(function(e){ people[norm(e.name)]={name:e.name, at:pages.length};
+        [["then","2001"],["now","Today"]].forEach(function(s,ix){ var i=page("tn"); i.appendChild(el("div","tn-yr",s[1]));
+          if(ix===0){ i.appendChild(el("div","tn-name",e.name)); i.appendChild(el("div","tn-br",e.branch||"")); }
+          else { i.appendChild(el("div","tn-name",first(e.name)+" today")); i.appendChild(el("div","tn-br",[e.city,e.work].filter(Boolean).join(" · "))); }
+          var o=el("div","one"), d=el("div","pol");
+          if(e[s[0]]) d.appendChild(img(e[s[0]],0)); else { var ph=el("div","ph"); ph.appendChild(el("div","noph","?")); d.appendChild(ph); }
+          d.appendChild(el("div","cap", !e[s[0]] ? (ix===0?"2001 photo coming soon…":"Today's photo coming soon…") : ix===0 ? "Class of 2001" : (e.city?"Now in "+e.city:"Now"))); o.appendChild(d); i.appendChild(o);
+          if(ix===1 && e.memory) i.appendChild(el("div","tn-mem","“"+String(e.memory).slice(0,140)+(String(e.memory).length>140?"…":"")+"”")); }); }); }
+
+    // 2. Favourites
+    var fav=wall.filter(function(p){return score(p)>0;}).sort(function(a,b){return score(b)-score(a);}).slice(0,12);
+    var used={}; fav.forEach(function(p){used[p.photo]=1;});
+    if(fav.length){ chapterStart("Batch favourites","The photos everyone kept reacting to on the Photo Wall.", fav.length+" photos"); photoPages(fav,"Batch favourites"); }
+
+    // 3-5 themed chapters, 6 the rest
+    var rest=wall.filter(function(p){return !used[p.photo];}), campus=[], trips=[], today=[], more=[];
+    rest.forEach(function(p){ var c=p.caption||""; if(TRIP.test(c)) trips.push(p); else if(CAMPUS.test(c)) campus.push(p); else if(TODAY.test(c)) today.push(p); else more.push(p); });
+    [[campus,"Campus days","Hostels, classrooms, chai thadis and the farewell we thought was the end."],
+     [trips,"Trips & outings","Final-year trips, train journeys and everywhere we went together."],
+     [today,"Get-togethers & today","Families, revisits and the mini-reunions along the way."],
+     [more,"More memories","Everything else you shared. Keep them coming!"]].forEach(function(c){ if(!c[0].length) return;
+      chapterStart(c[1], c[2], c[0].length+" photos"); photoPages(albumSort(c[0]), c[1]); });
+
+    // 7. Posters & dares
+    if(cre.length){ chapterStart("Posters & dares","Made on mbm01.life by the batch, for the batch.", cre.length+" made so far");
+      cre.forEach(function(c){ var i=page(); i.appendChild(el("div","chap","Posters & dares")); var o=el("div","one"), d=el("div","pol"); var w=img(c.photo,0); w.style.aspectRatio="4/5"; d.appendChild(w);
+        d.appendChild(el("div","cap",(c.kind==="dare"?"Dare":"Poster")+(c.to?" · "+c.to:"")+(c.by?" — "+first(c.by):""))); o.appendChild(d); i.appendChild(o); }); }
+
+    // back cover (keep even total so it closes as a hard cover)
+    if(pages.length%2===1) page();
+    var bk=page("hard back"); bk.appendChild(el("div","cover-t","See you in Jodhpur")); bk.appendChild(el("div","cover-s","25–27 Dec 2026 · Garh Govind"));
+    var add=el("p","cover-m"); add.innerHTML='Got more photos? <a href="wall.html">Add them to the Photo Wall</a> and they appear in this book.'; bk.appendChild(add);
+
+    // contents entries + chapter dropdown
+    chapters.forEach(function(c){ var li=el("li"), a=el("a",null,c.name); a.onclick=function(){ go(c.at); }; li.appendChild(a); li.appendChild(el("span","dots")); li.appendChild(el("span","pg",String(c.at+1))); toc.appendChild(li);
+      var o=el("option",null,c.name); o.value=c.at; $("jump").appendChild(o); });
+    Object.keys(people).sort().forEach(function(k){ var o=el("option"); o.value=people[k].name; $("names").appendChild(o); });
+    pages.forEach(function(p,i){ if(i>0 && i<pages.length-1) p.appendChild(el("div","pno",String(i+1))); });
+
+    mount(pages, people);
+  }
+
+  var flip=null;
+  function size(){ var w=Math.min(window.innerWidth-32, 1100), h=window.innerHeight-210; var portrait=window.innerWidth<820;
+    var pw = portrait ? Math.min(w, (h)*0.72) : Math.min(w/2, h*0.72); pw=Math.max(260, Math.floor(pw)); return {w:pw, h:Math.round(pw/0.72), portrait:portrait}; }
+  function loadAround(i){ var ps=document.querySelectorAll("#book .page"); for(var k=Math.max(0,i-2);k<Math.min(ps.length,i+6);k++){ [].forEach.call(ps[k].querySelectorAll("img[data-src]"),function(im){ im.src=im.dataset.src; im.removeAttribute("data-src"); }); } }
+  function mount(pages, people){
+    var host=$("book"); host.textContent=""; pages.forEach(function(p){ host.appendChild(p); });
+    var s=size();
+    pages[0].dataset.density="hard"; pages[pages.length-1].dataset.density="hard";
+    flip=new St.PageFlip(host,{width:s.w,height:s.h,size:"fixed",showCover:true,usePortrait:true,mobileScrollSupport:true,maxShadowOpacity:.5,flippingTime:700,drawShadow:true});
+    flip.loadFromHTML(pages);
+    loadAround(0); upd();
+    flip.on("flip",function(e){ loadAround(e.data); upd(); try{ history.replaceState(null,"","#p"+(e.data+1)); }catch(x){} });
+    $("bar").hidden=false;
+    var m=location.hash.match(/^#p(\d+)$/); if(m) go(Number(m[1])-1);
+    $("find").onchange=function(){ var k=norm(this.value), hit=people[k] || people[Object.keys(people).filter(function(x){ return x.indexOf(k)===0 || x.split(" ")[0]===k.split(" ")[0]; })[0]]; if(hit) go(hit.at); };
+  }
+  function go(i){ if(!flip) return; i=Math.max(0,Math.min(flip.getPageCount()-1,Number(i)||0)); loadAround(i); flip.turnToPage(i); loadAround(i); upd(); }
+  function upd(){ if(!flip) return; $("count").textContent="Page "+(flip.getCurrentPageIndex()+1)+" of "+flip.getPageCount(); }
+  $("prev").onclick=function(){ flip&&flip.flipPrev(); };
+  $("next").onclick=function(){ flip&&flip.flipNext(); };
+  $("jump").onchange=function(){ if(this.value!=="") go(this.value); this.value=""; };
+  document.addEventListener("keydown",function(e){ if(!flip||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; if(e.key==="ArrowRight") flip.flipNext(); if(e.key==="ArrowLeft") flip.flipPrev(); });
+  $("fs").onclick=function(){ var d=document.documentElement; if(document.fullscreenElement) document.exitFullscreen(); else if(d.requestFullscreen) d.requestFullscreen(); };
+
+  function zoom(id, rot, cap){ var im=$("lbImg"); im.src=thumb(id,1600); im.referrerPolicy="no-referrer"; im.style.transform=rot?"rotate("+rot+"deg)":""; $("lbCap").textContent=cap?cap.firstChild&&cap.firstChild.nodeType===3?cap.firstChild.textContent:cap.textContent:""; $("lb").showModal(); }
+  $("lbX").onclick=function(){ $("lb").close(); }; $("lb").onclick=function(e){ if(e.target===this) this.close(); };
+})();
+</script>
+</body></html>
