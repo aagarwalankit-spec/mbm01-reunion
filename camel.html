@@ -1,0 +1,184 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Camel Dash · MBM '01</title>
+<meta name="description" content="Camel Dash: a Jodhpur running game for MBM '01 kids and families. Jump the cacti, grab the laddoos, top the family leaderboard.">
+<meta property="og:title" content="Camel Dash · MBM '01 family game">
+<meta property="og:description" content="Run your camel through the blue city! Kids and families, climb the leaderboard before the reunion.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Figtree:wght@500;700;800&family=Permanent+Marker&display=swap">
+<style>
+:root{--night:#0f0d0b;--night-2:#1a1613;--gold:#d9a63a;--rust:#c2491d;--paper:#fffaf0;--ink:#1a1613;--ink-2:#5c5248;--line:#ded0b8;--blue:#3b6fb6;
+  --display:"Permanent Marker",cursive;--hand:"Caveat",cursive;--body:"Figtree",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--night);color:#f7ecd6;font:16px/1.5 var(--body)}
+nav{border-bottom:1px solid #2b241e}nav .wrap{display:flex;align-items:center;height:56px;max-width:1100px;margin:0 auto;padding:0 16px}
+.brand{font-family:var(--display);font-size:22px;color:#f7ecd6;text-decoration:none}.brand b{color:var(--gold);font-weight:400}
+main{max-width:1000px;margin:0 auto;padding:14px 16px 40px}
+h1{margin:0;font-family:var(--display);font-weight:400;color:var(--gold);font-size:clamp(28px,6vw,42px);line-height:1.05}
+.sub{margin:2px 0 12px;color:#cbbda4}
+.game{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5);touch-action:manipulation;user-select:none;-webkit-user-select:none;background:#f6d9a8}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}
+@media (max-width:640px){canvas{aspect-ratio:1/1}.ov{position:fixed;z-index:60}}
+.hud{position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;font-weight:800;font-size:clamp(15px,3.4vw,22px);color:#1a1613;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.hud .r{display:flex;gap:10px;align-items:center}
+.mute{pointer-events:auto;background:rgba(255,255,255,.7);border:0;border-radius:999px;width:38px;height:38px;font-size:18px;cursor:pointer}
+.ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(15,13,11,.55);padding:14px}
+.card{background:var(--paper);color:var(--ink);border-radius:18px;padding:18px 20px;max-width:440px;width:100%;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.4);max-height:100%;overflow:auto}
+.card h2{font-family:var(--display);font-weight:400;color:var(--rust);margin:0 0 6px;font-size:clamp(26px,6vw,36px);line-height:1}
+.card p{margin:6px 0;color:var(--ink-2);font-size:15px}
+.legend{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:14px;margin:8px 0;color:var(--ink)}
+.btn{font:800 18px/1 var(--body);padding:14px 22px;border-radius:14px;border:0;background:var(--gold);color:var(--ink);cursor:pointer;display:inline-flex;gap:8px;align-items:center;justify-content:center}
+.btn.ghost{background:transparent;border:2px solid var(--line);font-size:15px;padding:10px 16px}
+.inp{width:100%;font:16px var(--body);padding:11px 12px;border-radius:11px;border:1px solid var(--line);background:#fff;color:var(--ink);margin-top:6px}
+label{display:block;text-align:left;font-weight:700;font-size:14px;margin-top:10px}
+.big{font-family:var(--display);font-size:clamp(40px,10vw,64px);color:var(--ink);line-height:1;margin:4px 0}
+.msg{font-weight:700;min-height:1.3em;font-size:14px;margin-top:8px}.msg.err{color:#b03a2e}.msg.ok{color:#2e7d4f}
+.board{margin-top:22px;background:var(--night-2);border:1px solid #2b241e;border-radius:16px;padding:16px 18px}
+.board h2{margin:0 0 8px;font-family:var(--display);font-weight:400;color:var(--gold);font-size:26px}
+.board ol{margin:0;padding-left:26px}.board li{padding:5px 0;border-bottom:1px dashed #2b241e;display:list-item}
+.board li span{color:#cbbda4;font-size:14px}.board li b{color:var(--gold);float:right}
+.tips{color:#cbbda4;font-size:14px;margin-top:14px}
+[hidden]{display:none!important}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1A1613"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="MBM '01"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+</head><body>
+<nav id="mbm-nav"><div class="wrap"><a class="brand" href="index.html">MBM <b>'01</b></a></div></nav>
+<main>
+  <h1>🐪 Camel Dash</h1>
+  <p class="sub">A game for MBM '01 kids and families. Run through the blue city, jump the cacti, grab the laddoos!</p>
+  <div class="game" id="game">
+    <canvas id="c" width="1280" height="720" aria-label="Camel Dash game"></canvas>
+    <div class="hud"><div id="score">0</div><div class="r"><span id="hearts">❤️❤️❤️</span><button class="mute" id="mute" type="button" aria-label="Sound on or off">🔊</button></div></div>
+    <div class="ov" id="start"><div class="card">
+      <h2>Camel Dash</h2>
+      <p><b>Tap the screen</b> (or press <b>space</b>) to jump. Tap again in the air for a <b>double jump</b>!</p>
+      <div class="legend"><span>🟠 Laddoo +10</span><span>🌶️ Mirchi vada +15</span><span>🪁 Kite +25</span><span>⭐ Shield</span></div>
+      <div class="legend"><span>Avoid: 🌵 cactus</span><span>🏺 matka</span><span>🐄 sleepy cow</span></div>
+      <p>You have 3 hearts. The camel gets faster the further you go!</p>
+      <button class="btn" id="play" type="button">▶ Play</button>
+    </div></div>
+    <div class="ov" id="over" hidden><div class="card">
+      <h2 id="oTitle">Shabash!</h2>
+      <div class="big" id="oScore">0</div>
+      <p id="oBest"></p>
+      <form id="f">
+        <label>Your name or nickname<input class="inp" id="nm" maxlength="16" placeholder="e.g. Chintu" autocomplete="off"></label>
+        <label>Family of which batchmate? <span style="font-weight:500;color:#8a7b65">(optional)</span><input class="inp" id="fam" list="bm" maxlength="40" placeholder="Start typing a name"></label>
+        <datalist id="bm"></datalist>
+        <div style="display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap">
+          <button class="btn" id="save" type="submit">🏆 Save score</button>
+          <button class="btn ghost" id="again" type="button">Play again</button>
+        </div>
+        <p class="msg" id="fMsg" role="status"></p>
+        <p style="font-size:12.5px;color:#8a7b65;margin:4px 0 0">Kids: use a nickname. Names show on the public leaderboard.</p>
+      </form>
+    </div></div>
+  </div>
+  <section class="board" aria-labelledby="lbh">
+    <h2 id="lbh">🏆 Family leaderboard</h2>
+    <ol id="top"><li><span>Loading…</span></li></ol>
+    <p class="tips" id="plays"></p>
+  </section>
+  <p class="tips">Top Camel Dash players get a shout-out at the reunion, 25–27 Dec at Garh Govind, Jodhpur. More games: <a href="index.html#play" style="color:var(--gold)">'01 arcade</a> · <a href="dare.html" style="color:var(--gold)">Dare Card</a></p>
+</main>
+<script src="nav.js" defer></script>
+<script src="app.js" defer></script>
+<script>
+(function(){
+  var API="https://script.google.com/macros/s/AKfycby7EIHjCJ053khkkMHN4-gx1mttPKGnQrIkiNw7YXcTFotYF1it1OUQYgCQzlJSMfd9Ng/exec";
+  var $=function(id){return document.getElementById(id);}, cv=$("c"), x=cv.getContext("2d");
+  function store(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){ return null; } }
+  var W=1280,H=720, GROUND, dpr=Math.min(2,window.devicePixelRatio||1);
+  function fit(){ var r=cv.getBoundingClientRect(); W=1280; H=Math.round(W*r.height/Math.max(1,r.width)); cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); x.setTransform(dpr*1,0,0,dpr*1,0,0); GROUND=H-Math.round(H*0.16); }
+  fit(); window.addEventListener("resize",function(){ fit(); if(!running) draw(0); });
+
+  // sound
+  var muted=store("dashMute")==="1", ac=null; $("mute").textContent=muted?"🔇":"🔊";
+  $("mute").onclick=function(e){ e.stopPropagation(); muted=!muted; store("dashMute",muted?"1":"0"); this.textContent=muted?"🔇":"🔊"; };
+  function beep(f,d,t){ if(muted) return; try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); var o=ac.createOscillator(), g=ac.createGain(); o.type=t||"square"; o.frequency.value=f; g.gain.value=.06; o.connect(g); g.connect(ac.destination); var n=ac.currentTime; g.gain.exponentialRampToValueAtTime(.0001,n+d); o.start(n); o.stop(n+d); }catch(e){} }
+
+  // game state
+  var bonus=0, running=false, camel, things, speed, dist, score, hearts, inv, shield, t0, last, spawnT, best=Number(store("dashBest")||0), parts=[], scroll=0;
+  function reset(){ camel={x:170,y:0,vy:0,jumps:0}; things=[]; speed=430; dist=0; score=0; bonus=0; hearts=3; inv=0; shield=0; spawnT=0.9; parts=[]; updHud(); }
+  function updHud(){ $("score").textContent="⭐ "+score; $("hearts").textContent="❤️".repeat(hearts)+"🤍".repeat(Math.max(0,3-hearts)); }
+  function jump(){ if(!running) return; if(camel.jumps<2){ camel.vy= camel.jumps===0? -1050 : -900; camel.jumps++; beep(camel.jumps===1?520:700,.12); } }
+  function input(e){ if(e.target.closest&&e.target.closest("button,input,form,a")) return; if(running){ e.preventDefault(); jump(); } }
+  $("game").addEventListener("pointerdown",input);
+  document.addEventListener("keydown",function(e){ if(e.code==="Space"||e.code==="ArrowUp"){ if(running){ e.preventDefault(); jump(); } else if(!$("start").hidden){ e.preventDefault(); start(); } } });
+
+  var OB=[{e:"🌵",w:70,h:86},{e:"🏺",w:62,h:66},{e:"🐄",w:118,h:84,wide:1}], GOOD=[{e:"🟠",v:10,s:44},{e:"🌶️",v:15,s:48},{e:"🪁",v:25,s:56},{e:"⭐",v:0,s:52,shield:1}];
+  function spawn(){
+    var r=Math.random(), lvl=Math.min(1,dist/9000);
+    if(r<0.62){ var o=OB[Math.random()<0.18+lvl*0.2?2:(Math.random()<.5?0:1)]; things.push({k:"bad",e:o.e,x:W+40,w:o.w,h:o.h,y:GROUND-o.h});
+      if(lvl>.45 && Math.random()<.25){ var o2=OB[Math.random()<.5?0:1]; things.push({k:"bad",e:o2.e,x:W+40+o.w+12,w:o2.w,h:o2.h,y:GROUND-o2.h}); } }
+    var n=1+Math.floor(Math.random()*3), high=Math.random()<.5, g=GOOD[Math.random()<.06?3:(Math.random()<.12?2:(Math.random()<.4?1:0))];
+    for(var i=0;i<(g.shield||g.v===25?1:n);i++) things.push({k:"good",e:g.e,v:g.v,shield:g.shield,x:W+260+i*70,w:g.s,h:g.s,y:GROUND-(high?250:120)-g.s/2});
+  }
+  function hit(a,b){ return a.x<b.x+b.w-14 && a.x+a.w-14>b.x && a.y<b.y+b.h-10 && a.y+a.h-6>b.y; }
+
+  function start(){ reset(); $("start").hidden=true; $("over").hidden=true; running=true; last=performance.now(); requestAnimationFrame(loop); beep(440,.1); }
+  $("play").onclick=start; $("again").onclick=start;
+
+  function loop(now){ if(!running) return; var dt=Math.min(.033,(now-last)/1000); last=now; step(dt); draw(dt); requestAnimationFrame(loop); }
+  function step(dt){
+    speed=Math.min(980,430+dist/22); dist+=speed*dt; scroll+=speed*dt;
+    camel.vy+=2600*dt; camel.y+=camel.vy*dt; if(camel.y>0){ camel.y=0; camel.vy=0; camel.jumps=0; }
+    spawnT-=dt; if(spawnT<=0){ spawn(); spawnT=Math.max(.75,1.55-dist/12000)+Math.random()*.7; }
+    var cb={x:camel.x,y:GROUND-96+camel.y,w:104,h:96};
+    for(var i=things.length-1;i>=0;i--){ var t=things[i]; t.x-=speed*dt; if(t.x<-160){ things.splice(i,1); continue; }
+      if(hit(cb,t)){ if(t.k==="good"){ bonus+=t.v; if(t.shield){ shield=6; beep(880,.25,"triangle"); } else beep(980,.08,"triangle"); pop(t.x+t.w/2,t.y+t.h/2,"+"+(t.v||"🛡")); things.splice(i,1); updHud(); }
+        else if(inv<=0){ if(shield>0){ shield=0; inv=1; things.splice(i,1); beep(300,.15); } else { hearts--; inv=1.4; beep(160,.3,"sawtooth"); updHud(); if(navigator.vibrate) try{navigator.vibrate(80);}catch(e){} if(hearts<=0){ end(); return; } } } } }
+    if(inv>0) inv-=dt; if(shield>0) shield-=dt;
+    score=Math.floor(dist/40)+bonus; $("score").textContent="⭐ "+score;
+    for(var p=parts.length-1;p>=0;p--){ parts[p].t-=dt; parts[p].y-=60*dt; if(parts[p].t<=0) parts.splice(p,1); }
+  }
+  function pop(px,py,txt){ parts.push({x:px,y:py,t:.8,txt:txt}); }
+
+  // drawing
+  function draw(){
+    var k=Math.min(1,dist/20000), sky=x.createLinearGradient(0,0,0,H);
+    sky.addColorStop(0, mix("#7cc4f2","#2b3f7a",k)); sky.addColorStop(.7, mix("#fde6b8","#f29a5a",k)); x.fillStyle=sky; x.fillRect(0,0,W,H);
+    // sun
+    x.fillStyle=mix("#ffd34d","#ff8a3d",k); x.beginPath(); x.arc(W*.8,H*.2+k*H*.18,56,0,7); x.fill();
+    // fort on the hill (far parallax)
+    var f=-(scroll*.05)%(W*1.4); for(var r=0;r<2;r++){ var fx=f+r*W*1.4; x.fillStyle="#b8784a";
+      x.beginPath(); x.moveTo(fx+80,GROUND-120); x.quadraticCurveTo(fx+420,GROUND-330,fx+760,GROUND-120); x.fill();
+      x.fillStyle="#9c5f36"; x.fillRect(fx+300,GROUND-330,260,70); for(var b=0;b<6;b++) x.fillRect(fx+300+b*46,GROUND-350,22,22); x.fillRect(fx+260,GROUND-300,40,60); x.fillRect(fx+560,GROUND-300,40,60); }
+    // blue city houses (mid parallax)
+    var hx=-(scroll*.25)%180; for(var i=-1;i<W/180+2;i++){ var bx=hx+i*180, seed=Math.abs(Math.sin((i+Math.floor(scroll*.25/180))*12.9898))*1000, hh=70+seed%70;
+      x.fillStyle=["#3b6fb6","#5b8fd1","#2f5d9e","#6fa0dc"][Math.floor(seed)%4]; x.fillRect(bx,GROUND-hh-18,150,hh);
+      x.fillStyle="rgba(255,255,255,.55)"; x.fillRect(bx+22,GROUND-hh+6,20,26); x.fillRect(bx+70,GROUND-hh+6,20,26); x.fillRect(bx+110,GROUND-hh+6,20,26); }
+    // ground
+    x.fillStyle="#e7b56d"; x.fillRect(0,GROUND,W,H-GROUND); x.fillStyle="#d79f55"; var gx=-(scroll)%60; for(var g=0;g<W/60+2;g++) x.fillRect(gx+g*60,GROUND+18,30,6);
+    x.fillStyle="#c98d45"; x.fillRect(0,GROUND,W,6);
+    // things
+    x.textAlign="center"; x.textBaseline="middle";
+    things.forEach(function(t){ x.font=Math.round(t.h)+"px serif"; if(t.k==="good"){ x.save(); x.translate(t.x+t.w/2,t.y+t.h/2+Math.sin((performance.now()/200)+t.x/60)*6); x.fillText(t.e,0,0); x.restore(); } else { if(t.e==="🐄"){ x.save(); x.translate(t.x+t.w/2,t.y+t.h/2); x.scale(1,1); x.font="86px serif"; x.fillText(t.e,0,4); x.restore(); } else x.fillText(t.e,t.x+t.w/2,t.y+t.h/2+4); } });
+    // camel (emoji faces left on most phones, so flip it to run right)
+    var cy=GROUND-50+camel.y, blink=inv>0 && Math.floor(inv*12)%2===0;
+    if(!blink){ x.save(); x.translate(camel.x+52,cy); x.scale(-1,1); var bob=camel.y===0?Math.sin(scroll/30)*3:0; x.font="104px serif"; x.fillText("🐪",0,bob); x.restore(); }
+    if(shield>0){ x.strokeStyle="rgba(255,215,64,"+(.5+.4*Math.sin(performance.now()/120))+")"; x.lineWidth=6; x.beginPath(); x.arc(camel.x+52,cy,70,0,7); x.stroke(); }
+    // popups
+    x.font="bold 34px Figtree, sans-serif"; parts.forEach(function(p){ x.fillStyle="rgba(26,22,19,"+Math.min(1,p.t*1.5)+")"; x.fillText(p.txt,p.x,p.y); });
+  }
+  function mix(a,b,t){ var pa=parseInt(a.slice(1),16), pb=parseInt(b.slice(1),16); var r=Math.round(((pa>>16)&255)*(1-t)+((pb>>16)&255)*t), g=Math.round(((pa>>8)&255)*(1-t)+((pb>>8)&255)*t), bl=Math.round((pa&255)*(1-t)+(pb&255)*t); return "rgb("+r+","+g+","+bl+")"; }
+  reset(); draw(0);
+
+  function end(){ running=false; beep(200,.5,"triangle"); var nb=score>best; if(nb){ best=score; store("dashBest",best); }
+    $("oScore").textContent=score; $("oTitle").textContent= score>=1000?"Wah! Champion!": score>=400?"Shabash!":"Good try!";
+    $("oBest").textContent= nb ? "🎉 New personal best!" : "Your best: "+best;
+    $("nm").value=store("dashName")||""; $("fam").value=store("dashFam")||""; $("fMsg").textContent=""; $("save").disabled=false; $("over").hidden=false; }
+
+  $("f").addEventListener("submit",function(e){ e.preventDefault(); var nm=$("nm").value.trim(), fam=$("fam").value.trim();
+    if(nm.length<2){ $("fMsg").className="msg err"; $("fMsg").textContent="Type a name or nickname."; return; }
+    store("dashName",nm); store("dashFam",fam); $("save").disabled=true; $("fMsg").className="msg"; $("fMsg").textContent="Saving…";
+    fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({code:"MBM2001",action:"game_score",g:"camel",name:nm,family:fam,score:score})}).then(function(r){return r.json();})
+      .then(function(d){ if(d.ok){ $("fMsg").className="msg ok"; $("fMsg").textContent="Saved! Check the leaderboard below."; board(d.top); } else { $("save").disabled=false; $("fMsg").className="msg err"; $("fMsg").textContent={name:"Use letters only for the name.",limit:"Lots of tries! Take a break and try again later."}[d.error]||"Couldn't save. Try again."; } })
+      .catch(function(){ $("save").disabled=false; $("fMsg").className="msg err"; $("fMsg").textContent="No connection. Try again."; }); });
+
+  function board(top){ var ol=$("top"); ol.textContent=""; if(!top||!top.length){ var li=document.createElement("li"); li.innerHTML="<span>No scores yet. Be the first!</span>"; ol.appendChild(li); return; }
+    top.forEach(function(t,i){ var li=document.createElement("li"), b=document.createElement("b"), s=document.createElement("span"); li.appendChild(document.createTextNode((i<3?["🥇 ","🥈 ","🥉 "][i]:"")+t.name+" ")); if(t.family){ s.textContent="· family of "+t.family; li.appendChild(s); } b.textContent=t.score; li.appendChild(b); ol.appendChild(li); }); }
+  fetch(API+"?action=game_top&g=camel",{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){ board(d.top); if(d.plays) $("plays").textContent=d.plays+" games played so far."; }).catch(function(){ $("top").innerHTML="<li><span>Couldn't load the leaderboard.</span></li>"; });
+  fetch(API+"?action=roster",{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){ (d.roster||[]).forEach(function(p){ var o=document.createElement("option"); o.value=p.n; $("bm").appendChild(o); }); }).catch(function(){});
+})();
+</script>
+</body></html>

@@ -12,7 +12,7 @@
     { t: "Batchmates", items: [
       ["Batch list", H("#batch"), "✅"], ["Then & Now", "batchmates.html", "📸"], ["Slam Book", "slam.html", "📖"], ["Professional Wall", "work.html", "🏢"], ["Memories", H("#memories"), "🎞️"] ] },
     { t: "Photos", items: [ ["Photo Wall", "wall.html", "🖼️"], ["Photo Booth", "booth.html", "🤳"], ["Poster Maker", "poster.html", "🎨"], ["Post to Instagram", "insta.html", "📸"], ["Photo Book", "book.html", "📖"] ] },
-    { t: "Games", items: [ ["Play & challenges", H("#play"), "🎲"], ["Canteen Catch", "game.html", "🥟"], ["Dare Card", "dare.html", "🎯"] ] }
+    { t: "Games", items: [ ["Play & challenges", H("#play"), "🎲"], ["Canteen Catch", "game.html", "🥟"], ["Dare Card", "dare.html", "🎯"], ["Camel Dash (kids)", "camel.html", "🐪"] ] }
   ];
 
   var css =
