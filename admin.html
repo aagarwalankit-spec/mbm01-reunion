@@ -102,7 +102,7 @@ textarea.inp{min-height:130px;resize:vertical;line-height:1.45}
     </section>
     <section style="margin:0 0 40px" id="igSec">
       <div class="row" style="justify-content:space-between"><h2 style="margin:0">📸 Instagram submissions <span class="tag" id="igCount" hidden></span></h2><button class="btn ghost sm" id="igRefresh" type="button">Refresh</button></div>
-      <p class="small" style="margin:6px 0 12px">Batchmates send these from <a href="insta.html">Post to Instagram</a>. Approved posts go out on @mbm01forever automatically (checked every 2 hours, 9 AM–9 PM, max 3 a day). You can edit the caption before approving.</p>
+      <p class="small" style="margin:6px 0 12px">Batchmates send these from <a href="insta.html">Post to Instagram</a>. Submissions now go out on @mbm01forever automatically, without approval (checked every 2 hours, 9 AM–9 PM, max 3 a day, oldest first). To stop one before it posts, press Reject. You can also fix the caption and press Save caption.</p>
       <div id="igItems" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px"></div>
     </section>
   </div>
@@ -147,7 +147,7 @@ textarea.inp{min-height:130px;resize:vertical;line-height:1.45}
       c.appendChild(k); box.appendChild(c); }); }).catch(function(){}); }
   $("cRefresh").onclick=cList;
 
-  var IGST={pending:"⏳ Waiting for review",approved:"✅ Approved · in the queue",posted:"📤 Posted",rejected:"✖ Not approved",failed:"⚠ Posting failed"};
+  var IGST={pending:"⏳ Waiting for review",approved:"✅ In the queue",posted:"📤 Posted",rejected:"✖ Not approved",failed:"⚠ Posting failed"};
   function igMedia(m){ var w=el("div"); w.style.cssText="display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory";
     (m||[]).forEach(function(x){ var e;
       if(x.type==="video"){ e=document.createElement("iframe"); e.src="https://drive.google.com/file/d/"+encodeURIComponent(x.id)+"/preview"; e.allow="autoplay"; e.style.cssText="border:0;width:100%;aspect-ratio:9/16;max-height:420px;border-radius:8px;background:#000;flex:0 0 100%"; }

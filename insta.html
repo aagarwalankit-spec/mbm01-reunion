@@ -44,7 +44,7 @@ label.f{display:grid;gap:6px;font-weight:700;font-size:15px;margin:12px 0}
 <nav id="mbm-nav"><div class="wrap"><a class="brand" href="index.html">MBM <b>'01</b></a></div></nav>
 <main class="wrap">
   <h1 style="margin-top:28px">Post to Instagram 📸</h1>
-  <p class="lead">Send your photos, posters, dares or a short video to <a href="https://www.instagram.com/mbm01forever/" target="_blank" rel="noopener">@mbm01forever</a>. The committee takes a quick look, and approved posts go up automatically, usually within a few hours.</p>
+  <p class="lead">Send your photos, posters, dares or a short video to <a href="https://www.instagram.com/mbm01forever/" target="_blank" rel="noopener">@mbm01forever</a>. Your post goes up automatically, usually within a few hours (we post up to 3 a day, in the order they come in).</p>
 
   <div class="card" id="gate">
     <h2>Registered batchmates only</h2>
@@ -74,9 +74,9 @@ label.f{display:grid;gap:6px;font-weight:700;font-size:15px;margin:12px 0}
       <div class="thumbs" id="vdT"></div>
     </div>
     <label class="f">Caption<textarea class="inp" id="cap" maxlength="1500" placeholder="e.g. Hostel 6 gang, final year. Who remembers this night? 😄"></textarea></label>
-    <p class="small">We add “📸 Shared by <span id="meName">you</span> · mbm01.life” and the batch hashtags automatically. The committee may tidy the caption.</p>
+    <p class="small">We add “📸 Shared by <span id="meName">you</span> · mbm01.life” and the batch hashtags automatically. </p>
     <label class="consent"><input type="checkbox" id="ok"> <span>These are my photos/video, and everyone clearly visible is OK with being posted publicly on Instagram.</span></label>
-    <button class="btn" id="go" type="submit">Send for review</button>
+    <button class="btn" id="go" type="submit">Send to Instagram</button>
     <p class="msg" id="fMsg" role="status" aria-live="polite"></p>
   </form>
 
@@ -99,7 +99,7 @@ label.f{display:grid;gap:6px;font-weight:700;font-size:15px;margin:12px 0}
   function post(body){ var a=MBMAuth.get(); if(!a) return Promise.reject("auth"); body.code="MBM2001"; body.me=a.me; body.pin=a.pin;
     return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).then(function(r){ return r.json(); }); }
   var ERR={auth:"Please sign in again.",locked:"Too many tries. Wait 30 minutes.",limit:"You've sent a lot today. Try again tomorrow.",photo:"A photo couldn't be saved. Try smaller ones.",video:"The video couldn't be saved. Try a shorter one (under 30 MB).",caption:"Add a caption.",consent:"Tick the box to confirm.",owner:"You can only send posters and dares you made.",dup:"That one is already sent.",id:"Couldn't find that poster. Refresh and try again."};
-  var ST={pending:["⏳ Waiting for review",""],approved:["✅ Approved, going up soon","ok"],posted:["📤 On Instagram","ok"],rejected:["✖ Not approved",""],failed:["⚠ Couldn't post, the committee will check",""]};
+  var ST={pending:["⏳ Waiting for review",""],approved:["✅ In the queue, going up soon","ok"],posted:["📤 On Instagram","ok"],rejected:["✖ Not approved",""],failed:["⚠ Couldn't post, the committee will check",""],removed:["✖ Removed",""]};
 
   function start(){ msg("gMsg","");
     MBMAuth.ensure().then(function(a){ $("gate").hidden=true; $("f").hidden=false; $("mineSec").hidden=false; $("meName").textContent=a.me; mine(); loadCreations(a.me); if(creation) tab("creation"); })
@@ -153,7 +153,7 @@ label.f{display:grid;gap:6px;font-weight:700;font-size:15px;margin:12px 0}
     if(!body.consent) return msg("fMsg","Tick the box to confirm.","err");
     $("go").disabled=true; msg("fMsg", kind==="photos"&&photos.length>1||kind==="video" ? "Uploading… this can take a minute." : "Sending…");
     var tries=0; (function send(){ post(body).then(function(d){ $("go").disabled=false;
-      if(d.ok){ msg("fMsg","Sent! The committee will review it. You'll see the status below.","ok"); photos=[]; video=""; $("phT").textContent=""; $("vdT").textContent=""; $("ph").value=""; $("vd").value=""; $("cap").value=""; $("ok").checked=false; mine(); }
+      if(d.ok){ msg("fMsg","Sent! It's in the queue and will go up on @mbm01forever within a few hours.","ok"); photos=[]; video=""; $("phT").textContent=""; $("vdT").textContent=""; $("ph").value=""; $("vd").value=""; $("cap").value=""; $("ok").checked=false; mine(); }
       else { if(d.error==="auth") MBMAuth.clear(); msg("fMsg",ERR[d.error]||("Couldn't send: "+(d.error||"error")),"err"); } })
       .catch(function(){ if(++tries<3){ msg("fMsg","Slow connection, retrying…"); setTimeout(send, tries*2500); } else { $("go").disabled=false; msg("fMsg","Couldn't reach the server. Check your connection and try again.","err"); } }); })();
   });
