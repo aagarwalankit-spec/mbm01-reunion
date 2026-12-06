@@ -400,6 +400,31 @@ footer p{margin:6px auto 0;color:var(--ink-2);font-size:14.5px}
 </div>
 
 <div class="wrap">
+    <section class="teasers" id="teasers" aria-labelledby="tzT">
+      <style>
+        .teasers{margin:46px 0 10px}
+        .teasers .tz-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
+        @media (max-width:760px){.teasers .tz-grid{grid-template-columns:repeat(3,minmax(200px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.teasers .tz{scroll-snap-align:start}}
+        .teasers .tz{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#1a1613;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.25);cursor:pointer;padding:0;color:#fff;font:inherit;text-align:left}
+        .teasers .tz img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+        .teasers .tz .pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:66px;height:66px;border-radius:50%;background:rgba(217,166,58,.95);display:grid;place-items:center;font-size:26px;color:#1a1613;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+        .teasers .tz .lb{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 12px;background:linear-gradient(transparent,rgba(0,0,0,.8));font-weight:800;font-size:15px}
+        .teasers .tz .lb small{display:block;font-weight:500;opacity:.85;font-size:13px}
+        .teasers .tz iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+      </style>
+      <div class="label">Watch &amp; share</div>
+      <h2 id="tzT">The teasers</h2>
+      <p class="note" style="margin-top:4px">Tap to play. Share them on your family WhatsApp groups!</p>
+      <div class="tz-grid">
+        <button class="tz" type="button" data-v="1zCXgktPRCyqzi36CSp6q--SqMaKm92oq"><img src="https://drive.google.com/thumbnail?id=1pHj8AYu2qYiG8iYIekYfWE9rA7G9J6vp&amp;sz=w500" alt="" referrerpolicy="no-referrer" loading="lazy"><span class="pl">▶</span><span class="lb">The gang is back<small>Countdown teaser · 26 s</small></span></button>
+        <button class="tz" type="button" data-v="1d_9oePAAwdT6fELCL58TfggE8-gGTK88"><img src="https://drive.google.com/thumbnail?id=1d_9oePAAwdT6fELCL58TfggE8-gGTK88&amp;sz=w500" alt="" referrerpolicy="no-referrer" loading="lazy"><span class="pl">▶</span><span class="lb">25 years of yaari<small>For the friends · 29 s</small></span></button>
+        <button class="tz" type="button" data-v="1BqCwT9cI9TN4wGUs3vVxaHlvbmLkduVk"><img src="https://drive.google.com/thumbnail?id=1BqCwT9cI9TN4wGUs3vVxaHlvbmLkduVk&amp;sz=w500" alt="" referrerpolicy="no-referrer" loading="lazy"><span class="pl">▶</span><span class="lb">Show them where it all began<small>For the families · 30 s</small></span></button>
+      </div>
+      <script>
+        [].forEach.call(document.querySelectorAll('#teasers .tz'),function(b){ b.addEventListener('click',function(){ if(b.querySelector('iframe')) return; var f=document.createElement('iframe'); f.src='https://drive.google.com/file/d/'+b.dataset.v+'/preview'; f.allow='autoplay; fullscreen'; f.setAttribute('allowfullscreen',''); f.title=b.querySelector('.lb').firstChild.textContent; b.textContent=''; b.appendChild(f); b.style.cursor='default'; }); });
+      </script>
+    </section>
+
     <section class="hwall" id="photos" aria-labelledby="hwallT">
       <style>
       .hwall{margin:30px 0 0;padding:0}

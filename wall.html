@@ -102,6 +102,10 @@ dialog::backdrop{background:rgba(10,14,26,.72)}
 .drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .thumbs{display:flex;gap:8px;flex-wrap:wrap}
 .thumbs img{width:72px;height:72px;object-fit:cover;border-radius:8px}
+.thumbs .vt{position:relative}.thumbs .vt::after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:22px;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+.tile{position:relative}.tile .vb{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.65);color:#fff;font-size:12.5px;font-weight:700;padding:4px 9px;border-radius:999px;pointer-events:none}
+.pic iframe{display:block;border:0;width:min(92vw,720px);aspect-ratio:16/9;max-height:72vh;background:#000}
+.pic iframe.tall{width:min(92vw,46vh);aspect-ratio:9/16}
 label.f{display:grid;gap:5px;font-size:14.5px;font-weight:600}
 label.f span{font-weight:500;color:var(--ink-2)}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:14.5px}
@@ -120,7 +124,7 @@ footer .hand{font-family:var(--hand);font-size:30px;font-weight:700;color:var(--
   <div class="label">Tag · laugh · repeat</div>
   <h1>Photo <span class="hand">Wall</span></h1>
   <p class="lead">Post your old and new photos, tag your batchmates and give them the title they earned in 2001. Tap any photo to tag, react or see who's who.</p>
-  <div class="acts"><button class="btn" id="openUp" type="button">Upload photos</button><a class="btn ghost" href="booth.html">Open the Photo Booth</a></div>
+  <div class="acts"><button class="btn" id="openUp" type="button">Upload photos / videos</button><a class="btn ghost" href="booth.html">Open the Photo Booth</a></div>
 </header>
 
 <section class="board" id="board" aria-label="Leaderboard"></section>
@@ -158,13 +162,13 @@ footer .hand{font-family:var(--hand);font-size:30px;font-weight:700;color:var(--
 
 <!-- upload -->
 <dialog id="up" aria-labelledby="uTitle" style="max-width:560px">
-  <div class="dhead"><h2 id="uTitle">Upload photos</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+  <div class="dhead"><h2 id="uTitle">Upload photos &amp; videos</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
   <form class="upd" id="upForm" novalidate>
-    <label class="drop"><input type="file" id="files" accept="image/*" multiple><b>Choose photos</b>Up to 6 at a time. Old college pics, reunion selfies, anything.</label>
+    <label class="drop"><input type="file" id="files" accept="image/*,video/*" multiple><b>Choose photos or videos</b>Up to 10 at a time. Videos up to 25 MB (about 1–2 minutes from a phone).</label>
     <div class="thumbs" id="thumbs"></div>
     <label class="f">Caption <span>(optional)</span><input class="inp" id="cap" maxlength="120" placeholder="e.g. Final year trip, Mount Abu"></label>
     <label class="f">Your name<input class="inp" id="me" list="names" maxlength="60" placeholder="Type your name"></label>
-    <label class="consent"><input type="checkbox" id="ok"> These photos can be shown on this website, and batchmates can tag them.</label>
+    <label class="consent"><input type="checkbox" id="ok"> These photos/videos can be shown on this website, and batchmates can tag them.</label>
     <p class="msg" id="uMsg" role="status" aria-live="polite"></p>
     <button class="btn" type="submit" id="uGo">Upload</button>
   </form>
@@ -216,7 +220,7 @@ footer .hand{font-family:var(--hand);font-size:30px;font-weight:700;color:var(--
     if(sort==="new"){ var pos={}; photos.forEach(function(p,i){ pos[p.id]=i; }); var tm=function(p){ var s=String(p.ts||""), m=s.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/); return m? Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5])-19800000 : (Date.parse(s)||0); }; list.sort(function(a,b){ return (tm(b)-tm(a)) || (pos[b.id]-pos[a.id]); }); }
     if(sort==="love") list.sort(function(a,b){ return love(b)-love(a); });
     if(sort==="tags") list.sort(function(a,b){ return tagsOf(b.id).length-tagsOf(a.id).length; });
-    $("stat").textContent = photos.length+" photos · "+tags.length+" tags";
+    var nv=photos.filter(function(p){return p.video;}).length; $("stat").textContent = (photos.length-nv)+" photos"+(nv?" · "+nv+" videos":"")+" · "+tags.length+" tags";
     var chip=$("filterChip"); chip.textContent="";
     if(filter){ var c=el("span","chip","Showing: "+filter+" ("+list.length+")"); var x=el("button",null,"×"); x.type="button"; x.setAttribute("aria-label","Clear filter"); x.onclick=function(){ filter=""; $("findme").value=""; render(); }; c.appendChild(x); chip.appendChild(c); }
     if(!list.length){ var n=el("div","none"); n.appendChild(el("span","hand", filter? "No photos of "+filter+" yet." : "The wall is empty. Be the first!")); n.appendChild(document.createTextNode(filter? "Upload one and tag them!" : "Upload an old photo and tag your gang.")); out.appendChild(n); return; }
@@ -225,7 +229,7 @@ footer .hand{font-family:var(--hand);font-size:30px;font-weight:700;color:var(--
       var t=el("button","tile"); t.type="button"; t.onclick=function(){ open(p.id); };
       var i=document.createElement("img"); i.referrerPolicy="no-referrer"; i.loading="lazy"; i.alt=p.caption||"Photo by "+p.uploader;
       i.onload=function(){ var d=rotOf(p,i.naturalWidth,i.naturalHeight); if(d){ var cv=document.createElement("canvas"); drawTo(cv,i,d); cv.setAttribute("role","img"); cv.setAttribute("aria-label",i.alt); if(i.parentNode) i.replaceWith(cv); } };
-      i.src=img(p.photo,600); t.appendChild(i);
+      i.src=img(p.photo,600); t.appendChild(i); if(p.video) t.appendChild(el("span","vb","▶ Video"));
       var c=el("div","cap"); if(p.caption) c.appendChild(el("p",null,p.caption));
       c.appendChild(el("p","by",(p.source==="booth"?"📸 Booth · ":"")+"by "+p.uploader));
       var tg=tagsOf(p.id), row=el("div","row");
@@ -272,14 +276,18 @@ footer .hand{font-family:var(--hand);font-size:30px;font-weight:700;color:var(--
   // ---------- lightbox ----------
   var cur=null, tagging=false, pop=null, view=$("view"), pic=$("pic");
   var curDeg=0;
-  function paint(p){ var cv=$("vImg"), im=new Image(); im.referrerPolicy="no-referrer"; im.onload=function(){ if(cur!==p) return; curDeg=rotOf(p,im.naturalWidth,im.naturalHeight); drawTo(cv,im,curDeg); }; im.src=img(p.photo,1600); cv.setAttribute("aria-label",p.caption||"Photo by "+p.uploader); }
+  function vidId(p){ var m=String(p.video||"").match(/^drive:([A-Za-z0-9_-]+)$/); return m?m[1]:""; }
+  function paint(p){ var old=pic.querySelector("iframe"); if(old) old.remove(); var vid=vidId(p), cv0=$("vImg"); cv0.style.display=vid?"none":""; $("rotBtn").hidden=!!vid; $("tagBtn").hidden=!!vid;
+    if(vid){ var f=document.createElement("iframe"); f.src="https://drive.google.com/file/d/"+vid+"/preview"; f.allow="autoplay; fullscreen"; f.setAttribute("allowfullscreen",""); f.title=p.caption||"Video"; if(p.tall) f.className="tall";
+      var pi=new Image(); pi.referrerPolicy="no-referrer"; pi.onload=function(){ if(pi.naturalHeight>pi.naturalWidth) f.className="tall"; }; pi.src=img(p.photo,300); pic.appendChild(f); return; }
+    var cv=$("vImg"), im=new Image(); im.referrerPolicy="no-referrer"; im.onload=function(){ if(cur!==p) return; curDeg=rotOf(p,im.naturalWidth,im.naturalHeight); drawTo(cv,im,curDeg); }; im.src=img(p.photo,1600); cv.setAttribute("aria-label",p.caption||"Photo by "+p.uploader); }
   function open(id){
     cur=photos.filter(function(p){return p.id===id;})[0]; if(!cur) return;
     history.replaceState(null,"","#p="+id);
     $("vTitle").textContent = cur.caption || "Photo by "+cur.uploader;
     $("vCap").textContent = cur.caption || ""; $("vBy").textContent = "Posted by "+cur.uploader+(cur.ts?" · "+cur.ts.slice(0,10):"");
     paint(cur);
-    $("dl").href="https://drive.google.com/uc?id="+encodeURIComponent(cur.photo);
+    $("dl").href= vidId(cur) ? "https://drive.google.com/file/d/"+vidId(cur)+"/view" : "https://drive.google.com/uc?id="+encodeURIComponent(cur.photo);
     setTagging(false); pins(); reacts();
     if(view.showModal && !view.open) view.showModal();
   }
@@ -360,7 +368,7 @@ footer .hand{font-family:var(--hand);font-size:30px;font-weight:700;color:var(--
     }).catch(function(e){ if(tries > 1) return wait(tries === 3 ? 2000 : 5000).then(function(){ return postRetry(body, tries - 1); }); throw e; });
   }
   function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
-  var UPERR = { limit: "upload limit reached for now (try again in an hour)", photo: "photo couldn't be saved (try a smaller one)", consent: "consent box not ticked" };
+  var UPERR = { video: "video couldn't be saved (try a shorter clip under 25 MB)", limit: "upload limit reached for now (try again in an hour)", photo: "photo couldn't be saved (try a smaller one)", consent: "consent box not ticked" };
   function msg(t,c){ var m=$("uMsg"); m.textContent=t; m.className="msg"+(c?" "+c:""); }
   function shrink(file, cb){
     var url=URL.createObjectURL(file), im=new Image();
@@ -368,10 +376,25 @@ footer .hand{font-family:var(--hand);font-size:30px;font-weight:700;color:var(--
       c.getContext("2d").drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(url); cb(c.toDataURL("image/jpeg",0.85)); };
     im.onerror=function(){ URL.revokeObjectURL(url); cb(""); }; im.src=url;
   }
+  // videos: make a poster frame (shown on the wall) + read the file to upload
+  var VMAX=25*1024*1024;
+  function prepVideo(file, cb){
+    if(file.size>VMAX) return cb(null,"big");
+    var url=URL.createObjectURL(file), v=document.createElement("video"), done=false; v.muted=true; v.playsInline=true; v.preload="auto"; v.src=url;
+    function fail(){ if(done) return; done=true; URL.revokeObjectURL(url); cb(null,"bad"); }
+    v.onerror=fail; setTimeout(fail,20000);
+    v.onloadedmetadata=function(){ var at=Math.min(1.5,(v.duration||2)/3); try{ v.currentTime=at; }catch(e){ fail(); } };
+    v.onseeked=function(){ if(done) return; var w=v.videoWidth, h=v.videoHeight; if(!w||!h) return fail();
+      var s=Math.min(1,1280/Math.max(w,h)), c=document.createElement("canvas"); c.width=Math.round(w*s); c.height=Math.round(h*s); c.getContext("2d").drawImage(v,0,0,c.width,c.height);
+      var poster=c.toDataURL("image/jpeg",0.82), r=new FileReader();
+      r.onload=function(){ done=true; URL.revokeObjectURL(url); cb({photo:poster, video:r.result, tall:h>w}); }; r.onerror=fail; r.readAsDataURL(file); };
+  }
   $("files").onchange=function(){
     var all=[].slice.call(this.files||[]), fs=all.slice(0,10), extra=all.length-fs.length, bad=0; picked=[]; $("thumbs").textContent=""; if(!fs.length) return; msg("Preparing photos…");
-    var left=fs.length; fs.forEach(function(f,i){ shrink(f,function(d){ if(d){ picked[i]=d; var t=document.createElement("img"); t.src=d; t.alt=""; $("thumbs").appendChild(t);} else bad++;
+    var left=fs.length, big=0; fs.forEach(function(f,i){ var isV=/^video\//.test(f.type)||/\.(mp4|mov|m4v|3gp|webm)$/i.test(f.name);
+      (isV? function(cb){ prepVideo(f,function(o,why){ if(why==="big") big++; cb(o); }); } : function(cb){ shrink(f,cb); })(function(d){ if(d){ picked[i]=d; var t=document.createElement("img"); t.src=d.photo||d; t.alt=""; if(d.video){ var w=document.createElement("span"); w.className="vt"; w.appendChild(t); t=w; } $("thumbs").appendChild(t);} else if(!isV || !big) bad++;
       if(--left===0){ var n=picked.filter(Boolean).length, t=n+" ready";
+        if(big) t+=" · "+big+" video"+(big>1?"s are":" is")+" over 25 MB (trim it, or send a shorter clip)";
         if(bad) t+=" · "+bad+" couldn't be opened (iPhone HEIC? open it in Photos and share/save as JPG, or take a screenshot)";
         if(extra>0) t+=" · max 10 at a time, "+extra+" left out";
         msg(t, bad||extra>0 ? "err" : ""); } }); });
@@ -379,18 +402,20 @@ footer .hand{font-family:var(--hand);font-size:30px;font-weight:700;color:var(--
   $("upForm").addEventListener("submit", function(ev){
     ev.preventDefault();
     var list=picked.filter(Boolean), me=canon($("me").value);
-    if(!list.length) return msg("Choose at least one photo.","err");
+    if(!list.length) return msg("Choose at least one photo or video.","err");
     if(!me) return msg("Type your name.","err");
     if(!$("ok").checked) return msg("Tick the box to allow showing the photos.","err");
     store("mbm01me", me); $("uGo").disabled=true;
     var i=0, added=[], failed=[];
     (function next(){
-      if(i>=list.length){ var t="Done! "+added.length+" photo"+(added.length!==1?"s":"")+" added."+(window.skipped?" "+window.skipped+" already on the wall, skipped.":"");
+      if(i>=list.length){ var nV=added.filter(function(x){return x&&x.video;}).length, nP=added.length-nV, t="Done! "+[nP?nP+" photo"+(nP!==1?"s":""):"", nV?nV+" video"+(nV!==1?"s":""):""].filter(Boolean).join(" + ")+(added.length?" added.":"Nothing added.")+(window.skipped?" "+window.skipped+" already on the wall, skipped.":"");
         if(failed.length) t+=" "+failed.length+" failed: "+failed.filter(function(v,k,a){return a.indexOf(v)===k;}).join("; ")+".";
         msg(t, failed.length && !added.length ? "err" : "ok"); window.skipped=0; $("uGo").disabled=false;
         if(failed.length && !added.length) return; photos=photos.concat(added); render(); board(); if(!failed.length) setTimeout(function(){ up.close(); if(added[0]) open(added[0].id); }, 900); return; }
-      msg("Uploading "+(i+1)+" of "+list.length+"…");
-      postRetry({action:"wall_upload",photo:list[i],caption:$("cap").value,uploader:me,consent:true,source:"upload"}).then(function(d){
+      var it=list[i], body={action:"wall_upload",photo:it.photo||it,caption:$("cap").value,uploader:me,consent:true,source:"upload"};
+      if(it.video) body.video=it.video;
+      msg("Uploading "+(i+1)+" of "+list.length+(it.video?" (video, this can take a minute)…":"…"));
+      postRetry(body).then(function(d){
         if(d.ok) added.push(d.photo); else if(d.error==="dup"){ window.skipped=(window.skipped||0)+1; } else if(d.error==="auth"||d.error==="locked"){ MBMAuth.clear(); msg(d.error==="locked"?"Too many tries. Please wait 30 minutes.":"We couldn't confirm your registration. Close and tap Upload photos to verify again.","err"); $("uGo").disabled=false; return; }
         else failed.push(UPERR[d.error]||("error "+(d.error||"unknown")));
         i++; next();
