@@ -177,7 +177,32 @@ footer .hand{font-family:var(--hand);font-size:30px;font-weight:700;color:var(--
   function load(){
     if(!API_URL) return;
     fetch(API_URL,{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
-      (d.entries||[]).forEach(function(e){ entries[norm(e.name)]=e; }); render();
+      (d.entries||[]).forEach(function(e){ entries[norm(e.name)]=e; }); mergeEntries(); render();
+    }).catch(function(){});
+  }
+  // the full batch list comes live from the registration sheet (names and branches only),
+  // so everyone who registers shows up here; the list above is only a fallback
+  var BR = { "CSE":"Computer Science", "ECE":"Electronics & Comm.", "EE":"Electrical", "Mech":"Mechanical", "Civil":"Civil", "P&I":"Production & Industrial", "Mining":"Mining" };
+  var ORDER = ["Electronics & Comm.","Civil","Mechanical","Electrical","Computer Science","Production & Industrial","Mining","Branch not listed"];
+  function tidy(n){ n=String(n||"").replace(/\s+/g," ").trim(); return n.replace(/\b([a-z])([a-z]*)/g,function(m,a,b){ return a.toUpperCase()+b; }); }
+  function mergeEntries(){ // make sure everyone who shared a Then & Now card has a spot in their branch
+    Object.keys(entries).forEach(function(k){ var e=entries[k], b=ROSTER[e.branch]? e.branch : null; if(!b) return;
+      var has=Object.keys(ROSTER).some(function(x){ return ROSTER[x].some(function(n){ return norm(n.split("|")[0])===k; }); });
+      if(!has){ ROSTER[b].push(e.name); ROSTER[b].sort(function(p,q){ return p.localeCompare(q); }); } });
+  }
+  function loadRoster(){
+    if(!API_URL) return;
+    fetch(API_URL+"?action=roster",{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
+      var list=d&&d.roster; if(!list||list.length<50) return;
+      var R={}; ORDER.forEach(function(b){ R[b]=[]; });
+      var seen={};
+      list.forEach(function(p){ var name=tidy(p.n); if(!name) return; var b=BR[p.b]||"Branch not listed"; var key=b+"|"+norm(name); if(seen[key]) return; seen[key]=1;
+        R[b].push(name+(p.m?"|memory":"")); });
+      Object.keys(R).forEach(function(b){ if(!R[b].length) delete R[b]; else R[b].sort(function(p,q){ return p.localeCompare(q); }); });
+      ROSTER=R; mergeEntries();
+      if(!ROSTER[active]) active=Object.keys(ROSTER)[0];
+      fBranch.textContent=""; Object.keys(ROSTER).forEach(function(b){ var o=document.createElement("option"); o.textContent=b; fBranch.appendChild(o); });
+      renderTabs(); render();
     }).catch(function(){});
   }
 
@@ -243,7 +268,7 @@ footer .hand{font-family:var(--hand);font-size:30px;font-weight:700;color:var(--
   });
 
   q.addEventListener("input", render);
-  renderTabs(); render(); load();
+  renderTabs(); render(); load(); loadRoster();
 })();
 </script>
 <script src="nav.js" defer></script>
