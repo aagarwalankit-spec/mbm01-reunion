@@ -1,0 +1,251 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Chai Break · MBM '01</title>
+<meta name="description" content="Chai Break: run the MBM canteen! Serve cutting chai and bread pakoras to the gang before the bell rings.">
+<meta property="og:title" content="Chai Break · the MBM canteen game">
+<meta property="og:description" content="Ek cutting, do bread pakora! Serve the gang before they get grumpy. Family leaderboard inside.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Figtree:wght@500;700;800&family=Permanent+Marker&display=swap">
+<style>
+:root{--night:#0f0d0b;--night-2:#1a1613;--gold:#d9a63a;--rust:#c2491d;--paper:#fffaf0;--ink:#1a1613;--ink-2:#5c5248;--line:#ded0b8;
+  --display:"Permanent Marker",cursive;--hand:"Caveat",cursive;--body:"Figtree",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--night);color:#f7ecd6;font:16px/1.5 var(--body)}
+nav{border-bottom:1px solid #2b241e}nav .wrap{display:flex;align-items:center;height:56px;max-width:1100px;margin:0 auto;padding:0 16px}
+.brand{font-family:var(--display);font-size:22px;color:#f7ecd6;text-decoration:none}.brand b{color:var(--gold);font-weight:400}
+main{max-width:760px;margin:0 auto;padding:14px 16px 40px}
+h1{margin:0;font-family:var(--display);font-weight:400;color:var(--gold);font-size:clamp(28px,6vw,42px);line-height:1.05}
+.sub{margin:2px 0 12px;color:#cbbda4}
+.game{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5);touch-action:manipulation;user-select:none;-webkit-user-select:none;background:#f3e3c3;max-width:min(100%,78vh);margin:0 auto}
+canvas{display:block;width:100%;height:auto;aspect-ratio:1/1;cursor:pointer}
+.ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(15,13,11,.6);padding:14px}
+@media (max-width:640px){.ov{position:fixed;z-index:60}}
+.card{background:var(--paper);color:var(--ink);border-radius:18px;padding:18px 20px;max-width:440px;width:100%;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.4);max-height:100%;overflow:auto}
+.card h2{font-family:var(--display);font-weight:400;color:var(--rust);margin:0 0 6px;font-size:clamp(26px,6vw,36px);line-height:1}
+.card p{margin:6px 0;color:var(--ink-2);font-size:15px}
+.card ol{text-align:left;margin:8px 0;padding-left:22px;color:var(--ink);font-size:15px}
+.btn{font:800 18px/1 var(--body);padding:14px 22px;border-radius:14px;border:0;background:var(--gold);color:var(--ink);cursor:pointer;display:inline-flex;gap:8px;align-items:center;justify-content:center}
+.btn.ghost{background:transparent;border:2px solid var(--line);font-size:15px;padding:10px 16px}
+.inp{width:100%;font:16px var(--body);padding:11px 12px;border-radius:11px;border:1px solid var(--line);background:#fff;color:var(--ink);margin-top:6px}
+label{display:block;text-align:left;font-weight:700;font-size:14px;margin-top:10px}
+.big{font-family:var(--display);font-size:clamp(40px,10vw,64px);color:var(--ink);line-height:1;margin:4px 0}
+.msg{font-weight:700;min-height:1.3em;font-size:14px;margin-top:8px}.msg.err{color:#b03a2e}.msg.ok{color:#2e7d4f}
+.board{margin-top:22px;background:var(--night-2);border:1px solid #2b241e;border-radius:16px;padding:16px 18px}
+.board h2{margin:0 0 8px;font-family:var(--display);font-weight:400;color:var(--gold);font-size:26px}
+.board ol{margin:0;padding-left:26px}.board li{padding:5px 0;border-bottom:1px dashed #2b241e}
+.board li span{color:#cbbda4;font-size:14px}.board li b{color:var(--gold);float:right}
+.tips{color:#cbbda4;font-size:14px;margin-top:14px}
+.mute{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.75);border:0;border-radius:999px;width:38px;height:38px;font-size:18px;cursor:pointer;z-index:2}
+[hidden]{display:none!important}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1A1613"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="MBM '01"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+</head><body>
+<nav id="mbm-nav"><div class="wrap"><a class="brand" href="index.html">MBM <b>'01</b></a></div></nav>
+<main>
+  <h1>☕ Chai Break</h1>
+  <p class="sub">You're running the MBM canteen between lectures. "Ek cutting! Do bread pakora!" Serve the gang before the bell rings.</p>
+  <div class="game" id="game">
+    <canvas id="c" width="1000" height="1000" aria-label="Chai Break game"></canvas>
+    <button class="mute" id="mute" type="button" aria-label="Sound on or off">🔊</button>
+    <div class="ov" id="start"><div class="card">
+      <h2>Chai Break</h2>
+      <ol>
+        <li>Tap the <b>chai kettle</b> or the <b>pakora kadhai</b> to put a cutting chai or a bread pakora on your tray (3 fit).</li>
+        <li>Tap a batchmate to serve what they asked for in their bubble.</li>
+        <li>Be quick: the faster you serve, the bigger the tip. Let 3 people walk off grumpy and the canteen shuts!</li>
+      </ol>
+      <p>The lunch break lasts <b>90 seconds</b>. It gets busier as the bell gets closer.</p>
+      <button class="btn" id="play" type="button">▶ Open the canteen</button>
+    </div></div>
+    <div class="ov" id="over" hidden><div class="card">
+      <h2 id="oTitle">Bell rang!</h2>
+      <div class="big" id="oScore">₹0</div>
+      <p id="oStats"></p><p id="oBest"></p>
+      <form id="f">
+        <label>Your name or nickname<input class="inp" id="nm" maxlength="16" placeholder="e.g. Canteen King" autocomplete="off"></label>
+        <label>Family of which batchmate? <span style="font-weight:500;color:#8a7b65">(optional)</span><input class="inp" id="fam" list="bm" maxlength="40" placeholder="Start typing a name"></label>
+        <datalist id="bm"></datalist>
+        <div style="display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap">
+          <button class="btn" id="save" type="submit">🏆 Save score</button>
+          <button class="btn ghost" id="again" type="button">Play again</button>
+        </div>
+        <p class="msg" id="fMsg" role="status"></p>
+        <p style="font-size:12.5px;color:#8a7b65;margin:4px 0 0">Kids: use a nickname. Names show on the public leaderboard.</p>
+      </form>
+    </div></div>
+  </div>
+  <section class="board" aria-labelledby="lbh">
+    <h2 id="lbh">🏆 Canteen leaderboard</h2>
+    <ol id="top"><li><span>Loading…</span></li></ol>
+    <p class="tips" id="plays"></p>
+  </section>
+  <p class="tips">Rates are from 1999: chai ₹2, bread pakora ₹5. More games: <a href="camel.html" style="color:var(--gold)">Camel Dash</a> · <a href="game.html" style="color:var(--gold)">Canteen Catch</a> · <a href="index.html#play" style="color:var(--gold)">'01 arcade</a></p>
+</main>
+<script src="nav.js" defer></script>
+<script src="app.js" defer></script>
+<script>
+(function(){
+  var API="https://script.google.com/macros/s/AKfycby7EIHjCJ053khkkMHN4-gx1mttPKGnQrIkiNw7YXcTFotYF1it1OUQYgCQzlJSMfd9Ng/exec";
+  var $=function(id){return document.getElementById(id);}, cv=$("c"), x=cv.getContext("2d"), S=1000;
+  var dpr=Math.min(2,window.devicePixelRatio||1); cv.width=S*dpr; cv.height=S*dpr; x.setTransform(dpr,0,0,dpr,0,0);
+  function store(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){ return null; } }
+  var muted=store("chaiMute")==="1", ac=null; $("mute").textContent=muted?"🔇":"🔊";
+  $("mute").onclick=function(e){ e.stopPropagation(); muted=!muted; store("chaiMute",muted?"1":"0"); this.textContent=muted?"🔇":"🔊"; };
+  function beep(f,d,t,v){ if(muted) return; try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); var o=ac.createOscillator(), g=ac.createGain(); o.type=t||"sine"; o.frequency.value=f; g.gain.value=v||.07; o.connect(g); g.connect(ac.destination); var n=ac.currentTime; g.gain.exponentialRampToValueAtTime(.0001,n+d); o.start(n); o.stop(n+d); }catch(e){} }
+
+  // ---------- layout ----------
+  var SEATS=[]; [[170,470],[500,470],[830,470],[170,700],[500,700],[830,700]].forEach(function(p){ SEATS.push({x:p[0],y:p[1],c:null}); });
+  var KETTLE={x:60,y:850,w:250,h:130}, KADHAI={x:690,y:850,w:250,h:130}, TRAY={x:340,y:860,w:320,h:110};
+  var SKIN=["#f1c7a0","#e0ac7e","#c68b5f","#a8704a","#8a5a3b"], HAIR=["#1c1410","#2b1d14","#3a2a1d","#4a3628","#151515"], SHIRT=["#3b6fb6","#c2491d","#2e7d4f","#7a4fa0","#d9a63a","#e8e2d6","#5b8fd1","#8c2f39","#3d3d3d"];
+  var SAYS=["Ek cutting!","Jaldi bhai!","Bread pakora, extra chutney","Class hai!","Do chai, quick!","Udhaar likh do 😅","Same as always","Kadak chai!"];
+
+  var running=false, t0, last, money, served, grumpy, hearts, tray, spawnT, elapsed, pops, best=Number(store("chaiBest")||0), prep=null, TOTAL=90;
+  function reset(){ SEATS.forEach(function(s){ s.c=null; }); money=0; served=0; grumpy=0; hearts=3; tray=[]; spawnT=.6; elapsed=0; pops=[]; prep=null; }
+
+  function newCust(){
+    var r=Math.random(), want = r<.45? {chai:1,pak:0} : r<.7? {chai:0,pak:1} : r<.9? {chai:1,pak:1} : {chai:2,pak:0};
+    if(elapsed>45 && Math.random()<.35) want = {chai:1+(Math.random()<.4?1:0), pak:1};
+    var pat=Math.max(9, 17-elapsed/9);
+    return { skin:SKIN[Math.floor(Math.random()*SKIN.length)], hair:HAIR[Math.floor(Math.random()*HAIR.length)], shirt:SHIRT[Math.floor(Math.random()*SHIRT.length)],
+      style:Math.floor(Math.random()*4), specs:Math.random()<.3, stache:Math.random()<.35, want:want, pat:pat, left:pat, state:"in", t:0, say:SAYS[Math.floor(Math.random()*SAYS.length)], sayT:2.2 };
+  }
+  function need(c){ return c.want.chai+c.want.pak; }
+
+  // ---------- input ----------
+  function at(e){ var r=cv.getBoundingClientRect(); return { x:(e.clientX-r.left)*S/r.width, y:(e.clientY-r.top)*S/r.height }; }
+  function inR(p,b){ return p.x>=b.x && p.x<=b.x+b.w && p.y>=b.y && p.y<=b.y+b.h; }
+  cv.addEventListener("pointerdown",function(e){ if(!running) return; e.preventDefault(); var p=at(e);
+    if(inR(p,KETTLE)) return add("chai"); if(inR(p,KADHAI)) return add("pak");
+    for(var i=0;i<SEATS.length;i++){ var s=SEATS[i]; if(s.c && s.c.state==="wait" && Math.abs(p.x-s.x)<150 && p.y>s.y-230 && p.y<s.y+90) return serve(s); }
+  });
+  document.addEventListener("keydown",function(e){ if(!running) return; if(e.key==="c"||e.key==="1") add("chai"); if(e.key==="p"||e.key==="2") add("pak"); var n=parseInt(e.key,10); });
+  function add(k){ if(tray.length>=3){ pop(500,830,"Tray full!","#b03a2e"); beep(180,.12,"square",.05); return; } if(prep) return;
+    prep={k:k,t:0,d:k==="chai"?.35:.45}; beep(k==="chai"?620:480,.08,"triangle"); }
+  function serve(s){ var c=s.c, gave=0;
+    ["chai","pak"].forEach(function(k){ while(c.want[k]>0){ var i=tray.indexOf(k); if(i<0) break; tray.splice(i,1); c.want[k]--; gave++; } });
+    if(!gave){ pop(s.x,s.y-250,"Not that!","#b03a2e"); beep(200,.15,"square",.05); return; }
+    beep(880,.1,"triangle"); if(need(c)===0){ var base=c.bill, tip=Math.round(10*c.left/c.pat); money+=base+tip; served++; c.state="eat"; c.t=0; pop(s.x,s.y-260,"+₹"+base+(tip?" +₹"+tip+" tip":""),"#2e7d4f"); beep(1040,.15,"triangle"); }
+  }
+  function pop(px,py,t,col){ pops.push({x:px,y:py,t:t,c:col||"#1a1613",life:1.1}); }
+
+  // ---------- loop ----------
+  function start(){ reset(); $("start").hidden=true; $("over").hidden=true; running=true; last=performance.now(); requestAnimationFrame(loop); beep(523,.12); setTimeout(function(){beep(659,.12);},120); }
+  $("play").onclick=start; $("again").onclick=start;
+  function loop(now){ if(!running) return; var dt=Math.min(.05,(now-last)/1000); last=now; step(dt); draw(); requestAnimationFrame(loop); }
+  function step(dt){
+    elapsed+=dt; if(elapsed>=TOTAL) return end(true);
+    if(prep){ prep.t+=dt; if(prep.t>=prep.d){ tray.push(prep.k); prep=null; } }
+    spawnT-=dt; var free=SEATS.filter(function(s){return !s.c;});
+    if(spawnT<=0 && free.length){ var s=free[Math.floor(Math.random()*free.length)]; s.c=newCust(); s.c.bill=s.c.want.chai*2+s.c.want.pak*5; spawnT=Math.max(1.1,3.2-elapsed/30)+Math.random()*1.2; }
+    SEATS.forEach(function(s){ var c=s.c; if(!c) return; c.t+=dt; if(c.sayT>0) c.sayT-=dt;
+      if(c.state==="in" && c.t>.45){ c.state="wait"; c.t=0; }
+      else if(c.state==="wait"){ c.left-=dt; if(c.left<=0){ c.state="angry"; c.t=0; grumpy++; hearts--; pop(s.x,s.y-260,"Bina chai ke chala gaya 😤","#b03a2e"); beep(150,.4,"sawtooth",.05); if(navigator.vibrate) try{navigator.vibrate(60);}catch(e){} if(hearts<=0) return end(false); } }
+      else if(c.state==="eat" && c.t>2.4){ s.c=null; }
+      else if(c.state==="angry" && c.t>.8){ s.c=null; } });
+    for(var i=pops.length-1;i>=0;i--){ pops[i].life-=dt; pops[i].y-=40*dt; if(pops[i].life<=0) pops.splice(i,1); }
+  }
+
+  // ---------- drawing ----------
+  function rr(px,py,w,h,r,fill){ x.beginPath(); x.moveTo(px+r,py); x.arcTo(px+w,py,px+w,py+h,r); x.arcTo(px+w,py+h,px,py+h,r); x.arcTo(px,py+h,px,py,r); x.arcTo(px,py,px+w,py,r); x.closePath(); if(fill){ x.fillStyle=fill; x.fill(); } }
+  function glass(cx,cy,sc,steam){ x.save(); x.translate(cx,cy); x.scale(sc,sc);
+    x.beginPath(); x.moveTo(-16,-24); x.lineTo(16,-24); x.lineTo(12,22); x.lineTo(-12,22); x.closePath(); x.fillStyle="rgba(255,255,255,.55)"; x.fill(); x.strokeStyle="rgba(120,100,80,.6)"; x.lineWidth=2; x.stroke();
+    x.beginPath(); x.moveTo(-14,-12); x.lineTo(14,-12); x.lineTo(12,20); x.lineTo(-12,20); x.closePath(); x.fillStyle="#b86b2a"; x.fill();
+    x.fillStyle="rgba(255,255,255,.35)"; x.fillRect(-11,-8,4,24);
+    if(steam){ var tt=performance.now()/400; x.strokeStyle="rgba(255,255,255,.75)"; x.lineWidth=3; for(var k=-1;k<=1;k+=2){ x.beginPath(); x.moveTo(k*6,-30); x.bezierCurveTo(k*6+8*Math.sin(tt+k),-42,k*6-8*Math.sin(tt+k),-52,k*6,-64); x.stroke(); } }
+    x.restore(); }
+  function pakora(cx,cy,sc){ x.save(); x.translate(cx,cy); x.scale(sc,sc);
+    x.beginPath(); x.moveTo(-28,18); x.lineTo(28,18); x.lineTo(0,-26); x.closePath(); x.fillStyle="#d99a3a"; x.fill(); x.strokeStyle="#a8661f"; x.lineWidth=3; x.stroke();
+    x.fillStyle="#f3d9a3"; x.beginPath(); x.moveTo(-14,10); x.lineTo(14,10); x.lineTo(0,-12); x.closePath(); x.fill();
+    x.fillStyle="#8a4f12"; [[-12,12],[8,4],[-2,-8],[16,14],[-20,15]].forEach(function(d){ x.beginPath(); x.arc(d[0],d[1],2.2,0,7); x.fill(); });
+    x.restore(); }
+  function person(s){ var c=s.c, px=s.x, py=s.y, k=1;
+    var bob = c.state==="eat" ? Math.sin(c.t*6)*3 : 0, slide = c.state==="in" ? (1-c.t/.45)*60 : c.state==="angry" ? -c.t*80 : 0;
+    x.save(); x.translate(px, py+bob+Math.abs(slide)*.3); x.globalAlpha = c.state==="angry"? Math.max(0,1-c.t/.8) : c.state==="in"? Math.min(1,c.t/.3) : 1;
+    // body
+    rr(-70,-70,140,120,46,c.shirt); x.fillStyle="rgba(0,0,0,.08)"; x.fillRect(-70,10,140,40);
+    x.fillStyle=c.shirt; x.beginPath(); x.moveTo(-14,-70); x.lineTo(0,-46); x.lineTo(14,-70); x.fillStyle="rgba(255,255,255,.5)"; x.fill();
+    // neck + head
+    x.fillStyle=c.skin; x.fillRect(-12,-92,24,26); x.beginPath(); x.ellipse(0,-130,44,50,0,0,7); x.fill();
+    // hair
+    x.fillStyle=c.hair; x.beginPath();
+    if(c.style===0){ x.ellipse(0,-160,46,26,0,Math.PI,0); x.fill(); }
+    else if(c.style===1){ x.ellipse(0,-158,48,30,0,Math.PI*1.05,-.05); x.fill(); x.fillRect(-46,-165,14,40); x.fillRect(32,-165,14,40); }
+    else if(c.style===2){ x.ellipse(0,-162,46,22,0,Math.PI,0); x.fill(); x.beginPath(); x.ellipse(-30,-150,16,22,0,0,7); x.fill(); x.beginPath(); x.ellipse(30,-150,16,22,0,0,7); x.fill(); }
+    else { x.fillStyle="#2e5597"; x.beginPath(); x.ellipse(0,-164,48,20,0,Math.PI,0); x.fill(); x.fillRect(-4,-168,70,10); }
+    // face
+    x.fillStyle="#1a1613"; var blink = (Math.floor(performance.now()/1700+px)%5===0) ? 1 : 5;
+    x.beginPath(); x.ellipse(-16,-132,5,blink,0,0,7); x.fill(); x.beginPath(); x.ellipse(16,-132,5,blink,0,0,7); x.fill();
+    if(c.specs){ x.strokeStyle="#1a1613"; x.lineWidth=3; x.beginPath(); x.arc(-16,-132,12,0,7); x.stroke(); x.beginPath(); x.arc(16,-132,12,0,7); x.stroke(); x.beginPath(); x.moveTo(-4,-132); x.lineTo(4,-132); x.stroke(); }
+    if(c.stache){ x.fillStyle=c.hair; x.beginPath(); x.ellipse(0,-108,16,5,0,0,7); x.fill(); }
+    x.strokeStyle="#6b2f1a"; x.lineWidth=3; x.beginPath();
+    var mood = c.state==="eat"? 1 : c.state==="angry"? -1 : (c.left/c.pat>.4? .3 : -.6);
+    x.moveTo(-12,-100); x.quadraticCurveTo(0,-100+mood*10,12,-100); x.stroke();
+    // eating: chai in hand / pakora
+    if(c.state==="eat"){ glass(46,-60-(Math.sin(c.t*3)>.3?18:0),1,true); if(c.bill>=5) pakora(-48,-48,.8); }
+    x.restore();
+    // table edge in front
+  }
+  function bubble(s){ var c=s.c; if(c.state!=="wait") return; var bx=s.x+40, by=s.y-270, items=[]; for(var i=0;i<c.want.chai;i++) items.push("c"); for(var j=0;j<c.want.pak;j++) items.push("p");
+    var w=Math.max(96, items.length*62+28); rr(bx-w/2,by-48,w,92,22,"#fff"); x.beginPath(); x.moveTo(bx-18,by+42); x.lineTo(bx-40,by+64); x.lineTo(bx+2,by+42); x.fillStyle="#fff"; x.fill();
+    items.forEach(function(it,i){ var ix=bx-(items.length-1)*31+i*62; if(it==="c") glass(ix,by-2,1.05,false); else pakora(ix,by,1); });
+    // patience bar
+    var f=Math.max(0,c.left/c.pat); rr(bx-w/2+12,by+30,w-24,9,4,"#eee"); rr(bx-w/2+12,by+30,(w-24)*f,9,4, f>.5?"#2e7d4f":f>.25?"#d9a63a":"#c2491d");
+    if(c.sayT>0){ x.font="italic 700 24px Figtree, sans-serif"; x.textAlign="center"; x.fillStyle="rgba(26,22,19,"+Math.min(1,c.sayT)+")"; x.fillText(c.say,s.x,s.y-345); }
+  }
+  function draw(){
+    // wall
+    var g=x.createLinearGradient(0,0,0,400); g.addColorStop(0,"#f6e7c8"); g.addColorStop(1,"#ecd7ae"); x.fillStyle=g; x.fillRect(0,0,S,420);
+    x.fillStyle="#c98d45"; x.fillRect(0,400,S,14);
+    // sign + menu board + clock
+    rr(250,26,500,84,14,"#1a5a3a"); x.strokeStyle="#d9a63a"; x.lineWidth=5; x.stroke(); x.font="54px 'Permanent Marker', cursive"; x.textAlign="center"; x.textBaseline="middle"; x.fillStyle="#fff7e0"; x.fillText("MBM CANTEEN",500,70);
+    rr(40,40,180,150,10,"#2a2420"); x.font="700 24px Figtree, sans-serif"; x.fillStyle="#f7ecd6"; x.fillText("MENU · 1999",130,70); x.font="26px Caveat, cursive"; x.fillText("Cutting chai ₹2",130,110); x.fillText("Bread pakora ₹5",130,145); x.fillText("Udhaar: NO",130,178);
+    var left=Math.max(0,TOTAL-elapsed); x.fillStyle="#fff"; x.beginPath(); x.arc(880,110,62,0,7); x.fill(); x.strokeStyle="#1a1613"; x.lineWidth=6; x.stroke();
+    var a=-Math.PI/2+(elapsed/TOTAL)*Math.PI*2; x.strokeStyle="#c2491d"; x.lineWidth=6; x.beginPath(); x.moveTo(880,110); x.lineTo(880+46*Math.cos(a),110+46*Math.sin(a)); x.stroke();
+    x.font="800 22px Figtree, sans-serif"; x.fillStyle="#1a1613"; x.fillText(Math.ceil(left)+"s",880,200);
+    // floor
+    x.fillStyle="#cfa97a"; x.fillRect(0,414,S,420); x.fillStyle="rgba(0,0,0,.05)"; for(var i=0;i<12;i++) x.fillRect(i*90,414,4,420);
+    // HUD
+    x.textAlign="left"; x.font="800 34px Figtree, sans-serif"; x.fillStyle="#1a1613"; x.fillText("₹"+money,260,150); x.font="700 22px Figtree, sans-serif"; x.fillText(served+" served",262,184);
+    x.textAlign="right"; x.font="30px serif"; x.fillText("❤️".repeat(Math.max(0,hearts))+"🤍".repeat(Math.max(0,3-hearts)),770,150);
+    // people (back row first) + tables
+    [0,1,2].forEach(function(i){ if(SEATS[i].c) person(SEATS[i]); }); table(530);
+    [3,4,5].forEach(function(i){ if(SEATS[i].c) person(SEATS[i]); }); table(760);
+    SEATS.forEach(function(s){ if(s.c) bubble(s); });
+    // counter
+    x.fillStyle="#7a4a24"; x.fillRect(0,820,S,180); x.fillStyle="#9c6232"; x.fillRect(0,820,S,18);
+    station(KETTLE,"chai"); station(KADHAI,"pak");
+    rr(TRAY.x,TRAY.y,TRAY.w,TRAY.h,18,"#c9ccd1"); rr(TRAY.x+10,TRAY.y+10,TRAY.w-20,TRAY.h-20,12,"#dde0e4");
+    x.textAlign="center"; x.font="700 20px Figtree, sans-serif"; x.fillStyle="#5c5248"; if(!tray.length && !prep) x.fillText("your tray",500,915);
+    tray.forEach(function(k,i){ var ix=TRAY.x+60+i*100; if(k==="chai") glass(ix,915,1.3,true); else pakora(ix,918,1.3); });
+    if(prep){ var px=TRAY.x+60+tray.length*100; x.globalAlpha=.35+.65*(prep.t/prep.d); if(prep.k==="chai") glass(px,915,1.3,false); else pakora(px,918,1.3); x.globalAlpha=1; }
+    // pops
+    x.textAlign="center"; x.font="800 30px Figtree, sans-serif"; pops.forEach(function(p){ x.globalAlpha=Math.min(1,p.life*1.6); x.fillStyle=p.c; x.fillText(p.t,p.x,p.y); }); x.globalAlpha=1;
+  }
+  function table(y){ x.fillStyle="#8a5a33"; x.fillRect(30,y-10,S-60,40); x.fillStyle="#6e4625"; x.fillRect(30,y+30,S-60,10); x.fillStyle="#5a3a1f"; [80,S-90].forEach(function(lx){ x.fillRect(lx,y+40,14,60); }); }
+  function station(b,k){ rr(b.x,b.y,b.w,b.h,18,"#f7ecd6"); x.strokeStyle="#d9a63a"; x.lineWidth=4; x.stroke();
+    x.textAlign="center"; x.font="800 24px Figtree, sans-serif"; x.fillStyle="#1a1613";
+    if(k==="chai"){ x.fillStyle="#9aa3ad"; x.beginPath(); x.ellipse(b.x+70,b.y+70,40,34,0,0,7); x.fill(); x.fillRect(b.x+100,b.y+50,40,10); x.fillStyle="#6c757d"; x.fillRect(b.x+56,b.y+26,28,10); x.fillStyle="#1a1613"; x.fillText("CHAI",b.x+180,b.y+60); x.font="600 18px Figtree, sans-serif"; x.fillText("tap",b.x+180,b.y+90); }
+    else { x.fillStyle="#3d3d3d"; x.beginPath(); x.ellipse(b.x+75,b.y+80,56,26,0,0,Math.PI); x.fill(); x.fillStyle="#e3b04b"; x.beginPath(); x.ellipse(b.x+75,b.y+80,50,12,0,0,7); x.fill(); pakora(b.x+60,b.y+66,.6); pakora(b.x+92,b.y+70,.6); x.fillStyle="#1a1613"; x.fillText("PAKORA",b.x+180,b.y+60); x.font="600 18px Figtree, sans-serif"; x.fillText("tap",b.x+180,b.y+90); }
+  }
+  reset(); draw();
+
+  function end(timeUp){ running=false; var nb=money>best; if(nb){ best=money; store("chaiBest",best); }
+    beep(timeUp?784:200,.4,"triangle"); setTimeout(function(){ beep(timeUp?988:160,.5,"triangle"); },200);
+    $("oTitle").textContent = timeUp ? "🔔 Bell rang!" : "Canteen shut! 😅";
+    $("oScore").textContent="₹"+money; $("oStats").textContent=served+" served · "+grumpy+" left grumpy";
+    $("oBest").textContent = nb ? "🎉 New personal best!" : "Your best: ₹"+best;
+    $("nm").value=store("dashName")||""; $("fam").value=store("dashFam")||""; $("fMsg").textContent=""; $("save").disabled=false; $("over").hidden=false; }
+
+  $("f").addEventListener("submit",function(e){ e.preventDefault(); var nm=$("nm").value.trim(), fam=$("fam").value.trim();
+    if(nm.length<2){ $("fMsg").className="msg err"; $("fMsg").textContent="Type a name or nickname."; return; }
+    if(money<1){ $("fMsg").className="msg err"; $("fMsg").textContent="Serve at least one person to get on the board!"; return; }
+    store("dashName",nm); store("dashFam",fam); $("save").disabled=true; $("fMsg").className="msg"; $("fMsg").textContent="Saving…";
+    fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({code:"MBM2001",action:"game_score",g:"chai",name:nm,family:fam,score:money})}).then(function(r){return r.json();})
+      .then(function(d){ if(d.ok){ $("fMsg").className="msg ok"; $("fMsg").textContent="Saved! Check the leaderboard below."; board(d.top); } else { $("save").disabled=false; $("fMsg").className="msg err"; $("fMsg").textContent={name:"Use letters only for the name.",limit:"Lots of tries! Take a break and try again later."}[d.error]||"Couldn't save. Try again."; } })
+      .catch(function(){ $("save").disabled=false; $("fMsg").className="msg err"; $("fMsg").textContent="No connection. Try again."; }); });
+  function board(top){ var ol=$("top"); ol.textContent=""; if(!top||!top.length){ var li=document.createElement("li"); li.innerHTML="<span>No scores yet. Be the first!</span>"; ol.appendChild(li); return; }
+    top.forEach(function(t,i){ var li=document.createElement("li"), b=document.createElement("b"), s=document.createElement("span"); li.appendChild(document.createTextNode((i<3?["🥇 ","🥈 ","🥉 "][i]:"")+t.name+" ")); if(t.family){ s.textContent="· family of "+t.family; li.appendChild(s); } b.textContent="₹"+t.score; li.appendChild(b); ol.appendChild(li); }); }
+  fetch(API+"?action=game_top&g=chai",{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){ board(d.top); if(d.plays) $("plays").textContent=d.plays+" games played so far."; }).catch(function(){ $("top").innerHTML="<li><span>Couldn't load the leaderboard.</span></li>"; });
+  fetch(API+"?action=roster",{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){ (d.roster||[]).forEach(function(p){ var o=document.createElement("option"); o.value=p.n; $("bm").appendChild(o); }); }).catch(function(){});
+})();
+</script>
+</body></html>
