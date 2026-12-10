@@ -3,7 +3,7 @@
   if (window.__mbmNews) return; window.__mbmNews = 1;
   var API = "https://script.google.com/macros/s/AKfycby7EIHjCJ053khkkMHN4-gx1mttPKGnQrIkiNw7YXcTFotYF1it1OUQYgCQzlJSMfd9Ng/exec";
   var SEEN = "mbm01seen";
-  var noPopup = /admin\.html$/.test(location.pathname);
+  var noPopup = /(admin\.html|index\.html|\/)$/.test(location.pathname); // no popups on admin or the homepage
 
   var css =
     ".mbn-bar{display:flex;align-items:center;gap:10px;background:#1C2A44;color:#F5EFE4;font:600 14.5px/1.3 var(--body,system-ui,sans-serif);padding:8px 16px;cursor:pointer;border:0;width:100%;text-align:left}" +
