@@ -1,0 +1,32 @@
+// Shared card list for the homepage concepts. kind: photo | game | info
+window.MBMCARDS = [
+  { k:"photo", id:"ai", t:"AI Looks", d:"Your photo, a new avatar: 2001, royal, cartoon or Bollywood.", href:"looks.html", ba:["https://drive.google.com/thumbnail?id=1J_gHDAaGpvtk6Sx_yCfrxg12SLiArXA-&sz=w900","https://drive.google.com/thumbnail?id=1wB5Z50sSN4p6Ife2sMLAjIxGiBARhdLO&sz=w900"], badge:"NEW · AI", size:"xl" },
+  { k:"photo", id:"wall", t:"Photo Wall", d:"403 photos from 28 batchmates.", href:"wall.html", mos:["https://drive.google.com/thumbnail?id=1yLHxpoenHBb541fGw1MnG-imhIidGWyC&sz=w400","https://drive.google.com/thumbnail?id=18HabRb9b27n7Bv8gLT5JoMUizSZ_Dkpz&sz=w400","https://drive.google.com/thumbnail?id=1tuXEwXtmbc8_jxlDVA_iRsNv-UuFQ9mT&sz=w400","https://drive.google.com/thumbnail?id=1GsR3HQsfj3WR-HP38wEEzx2y_bJRCbIS&sz=w400"], size:"l" },
+  { k:"photo", t:"Then & Now", d:"2001 you vs 2026 you.", href:"batchmates.html", img:"https://drive.google.com/thumbnail?id=1AxwfC4O_7sf69ifCImL16ELCDgmCV-aB&sz=w600", size:"m" },
+  { k:"photo", t:"Farewell 2001", d:"Most-loved this week", href:"wall.html", img:"https://drive.google.com/thumbnail?id=1GsR3HQsfj3WR-HP38wEEzx2y_bJRCbIS&sz=w400", polaroid:"College Farewell Party", size:"s" },
+  { k:"photo", t:"Photo Booth", d:"Safa, shades & a 2001 frame.", href:"booth.html", e:"🤳", c:"#3BB2A6,#2E7D73", size:"s" },
+  { k:"photo", t:"Poster Maker", d:"6 photos → 1 poster.", href:"poster.html", e:"🎨", c:"#F28A3C,#D9472B", size:"s" },
+  { k:"photo", t:"Photo Book", d:"Flip the batch album.", href:"book.html", e:"📖", c:"#8B6BD9,#5A43A8", size:"m" },
+  { k:"photo", t:"Slam Book", d:"Fill your page like final year.", href:"slam.html", e:"✍️", c:"#F2B8C6,#D86A8B", size:"s" },
+  { k:"photo", t:"Best Friends Forever", d:"From the wall", href:"wall.html", img:"https://drive.google.com/thumbnail?id=1tuXEwXtmbc8_jxlDVA_iRsNv-UuFQ9mT&sz=w400", polaroid:"Best Friend Forever", size:"s" },
+  { k:"photo", t:"The teasers", d:"Watch & share", href:"info.html#teasers", img:"teaser-h-poster.jpg", play:true, size:"m" },
+  { k:"game", t:"Camel Dash", d:"Jump the cacti, grab the laddoos.", href:"camel.html", e:"🐪", c:"#F6C76A,#E08A2E", badge:"KIDS", size:"l" },
+  { k:"game", t:"Chai Break", d:"Run the canteen for 90 seconds.", href:"chai.html", e:"☕", c:"#B97A4E,#7A4A2A", size:"l" },
+  { k:"game", t:"Canteen Catch", d:"Catch kachoris, dodge backlogs.", href:"game.html", e:"🥟", c:"#F06A4A,#B8441A", size:"s" },
+  { k:"game", t:"Whose album is it?", d:"Guess who posted it.", href:"play.html#quiz", e:"🖼️", c:"#5F8FE0,#2E5597", size:"s" },
+  { k:"game", t:"Memory Match", d:"Flip Jodhpur pairs.", href:"play.html#mem", e:"🧠", c:"#46B97B,#2B7A50", size:"s" },
+  { k:"game", t:"Which MBMite are you?", d:"8 quick picks.", href:"play.html#tot", e:"🌶️", c:"#E9C64A,#C49A16", size:"m" },
+  { k:"game", t:"Reunion Bingo", d:"Bring it to Jodhpur.", href:"play.html#bingo", e:"🎯", c:"#E06AA8,#9C3D78", size:"s" },
+  { k:"game", t:"Dare Card", d:"Dare the one who hasn't said yes.", href:"dare.html", e:"🎲", c:"#2B2622,#4A3F37", size:"s" },
+  { k:"info", id:"today", t:"Today's challenge", d:"Tell the group your canteen order from back then", href:"play.html#challenge", size:"m" },
+  { k:"info", id:"count", t:"Countdown", href:"info.html#schedule", size:"s" },
+  { k:"info", t:"Schedule", d:"3 days, hour by hour", href:"info.html#schedule", e:"🗓️", size:"s" },
+  { k:"info", t:"Garh Govind", d:"The venue", href:"info.html#venues", img:"img/gg-2.jpg", size:"s" },
+  { k:"info", t:"Food menu", d:"3 days of feasting", href:"menu.html", e:"🍛", size:"s" },
+  { k:"info", t:"Travel & stay", d:"Getting to Jodhpur", href:"info.html#travel", e:"🚆", size:"s" },
+  { k:"info", t:"Announcements", d:"Latest updates", href:"news.html", e:"📣", size:"s" },
+  { k:"info", t:"Batch list", d:"Who's coming", href:"info.html#batch", e:"✅", size:"s" },
+  { k:"info", t:"Where we work", d:"The Professional Wall", href:"work.html", e:"🏢", size:"s" },
+  { k:"info", t:"FAQ", d:"Quick answers", href:"info.html#faq", e:"❓", size:"s" }
+];
+window.MBMQuote = ["Same campus.", "Same friends.", "New stories."];

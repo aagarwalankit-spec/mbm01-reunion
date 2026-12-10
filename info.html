@@ -1,0 +1,927 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Reunion info · MBM '01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Figtree:wght@400;500;600;700;800&family=Permanent+Marker&display=swap">
+<style>
+:root{color-scheme:light;
+  --ground:#F3EAD9; --paper:#FFFAF0; --ink:#1A1613; --ink-2:#5C5248; --line:#DED0B8;
+  --sand:#B8441A; --blue:#7A5410; --mustard:#D9A63A; --mustard-ink:#1A1613;
+  --band:#1A1613; --band-ink:#F7ECD6; --band-2:#D8C9AD;
+  --shadow:0 1px 2px rgba(40,30,15,.08),0 8px 24px rgba(40,30,15,.10);
+  --tbc-bg:#FBE7B8; --tbc-ink:#6B4A06;
+  --display:"Permanent Marker","Marker Felt","Comic Sans MS",cursive;
+  --hand:"Caveat","Segoe Print","Bradley Hand",cursive;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ground:#12100E; --paper:#1E1A16; --ink:#F3EAD9; --ink-2:#C2B49B; --line:#3A3129;
+    --sand:#E2774A; --blue:#D9A63A; --mustard:#D9A63A; --mustard-ink:#1A1613;
+    --band:#0F0D0B; --band-ink:#F3EAD9; --band-2:#C2B49B;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.45);
+    --tbc-bg:#3A3016; --tbc-ink:#F1CF7C;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ground:#12100E; --paper:#1E1A16; --ink:#F3EAD9; --ink-2:#C2B49B; --line:#3A3129;
+  --sand:#E2774A; --blue:#D9A63A; --mustard:#D9A63A; --mustard-ink:#1A1613;
+  --band:#0F0D0B; --band-ink:#F3EAD9; --band-2:#C2B49B;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.45);
+  --tbc-bg:#3A3016; --tbc-ink:#F1CF7C;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{background:var(--ground);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--mustard);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1080px;margin-inline:auto;padding-inline:20px}
+.label{font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sand)}
+h2{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:.2em 0 .5em;font-family:var(--display);font-weight:400;letter-spacing:-.01em;text-wrap:balance}
+h3{font-size:20px;margin:0 0 .3em;line-height:1.25}
+p{margin:0 0 .8em;max-width:65ch}
+.hand{font-family:var(--hand);font-weight:700}
+.tbc{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.1em;padding:2px 8px;border-radius:999px;background:var(--tbc-bg);color:var(--tbc-ink);vertical-align:2px;margin-left:6px;white-space:nowrap}
+
+/* nav */
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--ground) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:18px;height:56px}
+nav.top .brand{font-family:var(--display);font-size:22px;color:var(--ink);text-decoration:none;white-space:nowrap}
+nav.top .brand b{color:var(--sand);font-weight:400}
+nav.top ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0;overflow-x:auto;scrollbar-width:none}
+nav.top ul::-webkit-scrollbar{display:none}
+nav.top li a{display:block;padding:6px 10px;border-radius:8px;color:var(--ink-2);text-decoration:none;font-weight:600;font-size:14.5px;white-space:nowrap}
+nav.top li a:hover{color:var(--ink);background:var(--paper)}
+nav.top li a.cta{background:var(--ink);color:var(--ground)}
+@media (max-width:640px){nav.top li:not(.keep){display:none}}
+
+/* hero */
+.hero{position:relative}
+.hero-img{position:relative;height:clamp(240px,42vw,430px);background:url(img/campus.jpg) center 30%/cover no-repeat}
+.hero-img::after{content:"";position:absolute;inset:auto 0 -1px 0;height:46px;background:var(--ground);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 46' preserveAspectRatio='none'%3E%3Cpath d='M0 22 L40 18 L85 26 L130 15 L180 24 L230 12 L290 22 L340 16 L400 27 L455 14 L510 23 L570 17 L620 26 L680 13 L735 22 L790 16 L850 25 L905 12 L960 21 L1020 15 L1075 24 L1130 14 L1200 20 L1200 46 L0 46Z' fill='black'/%3E%3C/svg%3E") center/100% 100%;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 46' preserveAspectRatio='none'%3E%3Cpath d='M0 22 L40 18 L85 26 L130 15 L180 24 L230 12 L290 22 L340 16 L400 27 L455 14 L510 23 L570 17 L620 26 L680 13 L735 22 L790 16 L850 25 L905 12 L960 21 L1020 15 L1075 24 L1130 14 L1200 20 L1200 46 L0 46Z' fill='black'/%3E%3C/svg%3E") center/100% 100%}
+.hero-note{position:absolute;right:max(20px,calc((100% - 1040px)/2));top:22px;background:#FFFCF3;color:#1A1613;padding:12px 16px 10px;transform:rotate(3deg);box-shadow:var(--shadow);font-family:var(--hand);font-size:24px;line-height:1.05;font-weight:700;max-width:200px}
+.hero-note::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:20px;transform:translateX(-50%) rotate(-4deg);background:rgba(232,186,74,.75)}
+@media (max-width:560px){.hero-note{display:none}}
+.lockup{display:grid;grid-template-columns:1fr auto;gap:28px 40px;align-items:end;padding-block:8px 34px}
+.logo{font-family:var(--display);font-size:clamp(64px,13vw,132px);line-height:.9;margin:0;color:var(--ink);letter-spacing:.01em}
+.logo span{color:var(--sand)}
+.reunion{display:inline-block;font-family:var(--hand);font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1;margin-top:10px;padding:2px 16px 6px;color:var(--mustard-ink);
+  background:linear-gradient(transparent 12%,var(--mustard) 12%,var(--mustard) 88%,transparent 88%);transform:rotate(-1.5deg)}
+.tag{font-size:15px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;margin:22px 0 0;color:var(--ink-2)}
+.count{justify-self:end;text-align:center;border:2px dashed var(--line);border-radius:14px;padding:14px 20px;min-width:150px}
+.count .n{font-size:60px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;color:var(--blue)}
+.count .u{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--ink-2)}
+@media (max-width:720px){.lockup{grid-template-columns:1fr}.count{justify-self:start;display:flex;align-items:baseline;gap:10px;padding:10px 16px}.count .n{font-size:40px}}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:700 16px/1 var(--body);padding:14px 20px;border-radius:12px;border:2px solid var(--ink);background:var(--ink);color:var(--ground);text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{transform:translateY(-1px)}
+.btn svg{width:18px;height:18px}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);margin-block:34px 0}
+.fact{padding:18px 18px 18px 0}
+.fact+.fact{padding-left:18px;border-left:1px solid var(--line)}
+.fact .k{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
+.fact .v{font-size:19px;font-weight:700;line-height:1.3;margin-top:4px}
+.fact .s{font-size:14.5px;color:var(--ink-2)}
+@media (max-width:820px){.facts{grid-template-columns:1fr 1fr}.fact:nth-child(3){padding-left:0;border-left:0}.fact:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:420px){.facts{grid-template-columns:1fr}.fact,.fact+.fact{padding-left:0;border-left:0}.fact+.fact{border-top:1px solid var(--line)}}
+
+section{padding-block:72px 8px;scroll-margin-top:60px}
+.intro{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.intro .big{font-size:clamp(20px,2.4vw,24px);line-height:1.5}
+.checklist{list-style:none;padding:20px 24px;margin:0;background:#FFFCF3;color:#1A1613;box-shadow:var(--shadow);transform:rotate(1.5deg);font-family:var(--hand);font-size:28px;font-weight:700;line-height:1.35}
+.checklist li::before{content:"\2611";margin-right:10px;color:#B8441A}
+@media (max-width:760px){.intro{grid-template-columns:1fr}.checklist{max-width:340px}}
+
+/* schedule */
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.day{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 22px 12px;display:flex;flex-direction:column}
+.day .dt{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
+.day .dnum{font-size:52px;font-weight:800;line-height:1;color:var(--sand);font-variant-numeric:tabular-nums}
+.day .dw{font-weight:700;line-height:1.2}
+.day .dw small{display:block;font-weight:600;color:var(--ink-2);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.day .theme{font-family:var(--hand);font-size:27px;font-weight:700;color:var(--blue);margin:6px 0 10px;line-height:1.1}
+.slots{list-style:none;margin:0;padding:0;border-top:1px dashed var(--line)}
+.slots li{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15.5px;line-height:1.4}
+.slots li:last-child{border-bottom:0}
+.slots time{font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums;font-size:14px;padding-top:1px}
+@media (max-width:860px){.days{grid-template-columns:1fr}}
+.note{font-size:14.5px;color:var(--ink-2);margin-top:14px}
+
+
+/* travel */
+.travel-band{height:clamp(160px,26vw,260px);border-radius:18px;background:url(img/jodhpur.jpg) center 55%/cover;margin-bottom:26px;position:relative;overflow:hidden}
+.travel-band span{position:absolute;left:18px;bottom:14px;font-family:var(--hand);font-weight:700;font-size:30px;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.cols h3{display:flex;align-items:center;gap:10px}
+.cols h3 svg{width:22px;height:22px;color:var(--sand);flex:none}
+.cols ul{margin:0;padding-left:18px}
+.cols li{margin-bottom:6px}
+@media (max-width:860px){.cols{grid-template-columns:1fr}}
+
+/* memories */
+.video-row{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:36px;align-items:center;margin-bottom:40px}
+.video-row video{width:100%;aspect-ratio:9/16;border-radius:18px;background:#000;box-shadow:var(--shadow);display:block}
+@media (max-width:760px){.video-row{grid-template-columns:1fr}.video-row video{max-width:340px}}
+.video-row.wide{grid-template-columns:1fr;gap:18px}
+.video-row.wide video{aspect-ratio:16/9;max-width:900px}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px 22px;padding:8px 4px}
+.pola{margin:0;background:#FFFCF6;padding:10px 10px 0;box-shadow:var(--shadow);transform:rotate(var(--r,0deg));transition:transform .25s ease}
+.pola:hover{transform:rotate(0) scale(1.03);z-index:2}
+.pola img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;filter:sepia(.12) saturate(.95)}
+.pola figcaption{font-family:var(--hand);font-weight:700;font-size:23px;color:#1A1613;text-align:center;padding:6px 0 8px}
+.ask{margin-top:30px;padding:16px 20px;border:2px dashed var(--line);border-radius:14px;font-size:16px}
+
+/* faq */
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:24px;line-height:1;color:var(--sand);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:10px 0 2px;color:var(--ink-2)}
+
+footer{margin-top:0;border-top:1px solid var(--line);padding-block:36px 48px;text-align:center}
+footer .hand{font-size:34px;color:var(--ink)}
+footer p{margin:6px auto 0;color:var(--ink-2);font-size:14.5px}
+.venues{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.venue{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:6px}
+.venue .tagv{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sand)}
+.venue h3{font-size:24px;margin:0}
+.venue .addr{color:var(--ink-2);font-size:15.5px;margin:0}
+.venue .for{font-family:var(--hand);font-weight:700;font-size:24px;color:var(--blue);line-height:1.15;margin:4px 0 8px}
+.venue .btn{align-self:flex-start;margin-top:auto;padding:11px 16px;font-size:15px}
+@media (max-width:760px){.venues{grid-template-columns:1fr}}
+.slots li{grid-template-columns:92px 1fr}
+.at{display:inline-block;font-style:normal;font-size:12px;font-weight:700;letter-spacing:.04em;padding:1px 8px;border-radius:999px;margin-top:3px;white-space:nowrap}
+.at.gg{background:color-mix(in srgb,var(--sand) 16%,transparent);color:var(--sand)}
+.at.hk{background:color-mix(in srgb,var(--blue) 16%,transparent);color:var(--blue)}
+.at.ot{background:color-mix(in srgb,var(--ink-2) 14%,transparent);color:var(--ink-2)}
+.slots b{font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:-6px 0 18px;font-size:14.5px;color:var(--ink-2)}
+.optbl{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:15.5px}
+.optbl th,.optbl td{text-align:left;padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.14);vertical-align:top}
+.optbl th{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--band-2);font-weight:700}
+.optbl td:last-child,.optbl th:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+.optbl td:first-child{color:var(--mustard);font-weight:800;width:28px}
+.stat{display:flex;gap:26px;flex-wrap:wrap;margin:6px 0 4px}
+.stat div{font-size:14px;color:var(--band-2)}
+.stat b{display:block;font-size:40px;line-height:1;color:var(--band-ink);font-variant-numeric:tabular-nums}
+.feature{margin:0 0 34px;background:#FFFCF6;padding:12px 12px 0;box-shadow:var(--shadow);transform:rotate(-.6deg)}
+.feature img{display:block;width:100%;height:auto}
+.feature figcaption{font-family:var(--hand);font-weight:700;font-size:24px;color:#1A1613;text-align:center;padding:8px 0 10px}
+.batch-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 22px}
+.chip{font:600 14px/1 var(--body);padding:9px 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink-2);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+.chip span{opacity:.7;margin-left:4px;font-variant-numeric:tabular-nums}
+.batch-search{flex:1 1 220px;max-width:320px;font:500 15px var(--body);padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
+.bgroups{columns:3 260px;column-gap:28px}
+.bgroup{break-inside:avoid;margin:0 0 22px}
+.bgroup h3{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--sand);margin:0 0 6px;display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:6px}
+.bgroup h3 span{color:var(--ink-2);font-variant-numeric:tabular-nums}
+.bgroup ul{list-style:none;margin:0;padding:0;font-size:15.5px;line-height:1.75}
+.bempty{color:var(--ink-2)}
+.bgroup li.mem{color:var(--ink-2);font-style:italic}
+.bgroup li.mem::after{content:" · in memory";font-size:13px}
+.blegend{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:-8px 0 20px;font-size:14.5px;color:var(--ink-2)}
+.blegend b{color:var(--ink)}
+.mascot-wrap{justify-self:end;display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:-150px;position:relative}
+.mascot{width:200px;height:auto;display:block;filter:drop-shadow(0 6px 10px rgba(40,30,15,.18));transform-origin:50% 100%;animation:mama 3.5s ease-in-out infinite}
+@keyframes mama{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.bubble{position:relative;background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:8px 14px;font-family:var(--hand);font-weight:700;font-size:22px;line-height:1.1;color:var(--ink);max-width:210px;text-align:center;box-shadow:var(--shadow)}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-11px;width:18px;height:18px;background:var(--paper);border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateX(-50%) rotate(45deg)}
+.mname{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--sand)}
+.mascot-wrap .count{justify-self:auto}
+@media (max-width:720px){.mascot-wrap{justify-self:start;margin-top:0;display:grid;grid-template-columns:120px 1fr;grid-template-areas:"m b" "m c" "m n";align-items:center;gap:8px 16px}.mascot{width:120px;grid-area:m}.bubble{grid-area:b;font-size:19px;justify-self:start}.bubble::after{left:-9px;bottom:auto;top:50%;transform:translateY(-50%) rotate(135deg)}.mascot-wrap .count{grid-area:c;justify-self:start}.mname{grid-area:n}}
+@media (prefers-reduced-motion:reduce){.mascot{animation:none}}
+/* MASCOT HIDDEN FOR NOW: delete the next line to bring Mirchi Mama back */
+.mascot-wrap .bubble,.mascot-wrap .mascot,.mascot-wrap .mname{display:none!important}.mascot-wrap{margin-top:0!important;display:block!important}
+.gg-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:26px;align-items:start}
+.gg-info{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.gg-info h3{font-size:26px;margin:0}
+.gg-info .addr{color:var(--ink-2);font-size:15.5px;margin:0}
+.gg-info .for{margin:4px 0 8px}
+.gg-info .btn{align-self:flex-start;padding:11px 16px;font-size:15px}
+.gg-gal{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.gg-gal figure{margin:0;position:relative;border-radius:12px;overflow:hidden;aspect-ratio:1;background:var(--line)}
+.gg-gal figure.g1{grid-column:span 2;grid-row:span 2}
+.gg-gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gg-gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;font-size:13px;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+@media (max-width:820px){.gg-wrap{grid-template-columns:1fr}.gg-gal{grid-template-columns:repeat(2,1fr)}}
+
+/* ===== games & countdown (merged from play.html) ===== */
+.pz{--green:#2e9a52;--blue:#1a1613;--hi:#3a2c1e;--deep:#0f0d0b;--deep2:#1e1a16;--deep3:#3a3027;--deepline:#3a3129;--mus:#d9a63a;--musd:#8d6a1c;--red:#c2491d;--redd:#7a2c10;--paper:#fffaf0;--dink:#1a1613;--dink2:#5c5248;--onhero:#f7ecd6;--onhero2:#d8c9ad;--ondeep2:#c2b49b;--bgL:#f3ead9;--bgD:#12100e;--inkD:#f3ead9;--lineL:#ded0b8;--softL:#ebdfc9;
+--bg:light-dark(var(--bgL),var(--bgD));--ink:light-dark(var(--dink),var(--inkD));--ink2:light-dark(var(--dink2),var(--ondeep2));--card:light-dark(var(--paper),var(--deep2));--line:light-dark(var(--lineL),var(--deepline));--soft:light-dark(var(--softL),var(--deepline));}
+.pz *{box-sizing:border-box;min-width:0}
+.pz{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.pz a{color:inherit}
+.pz .band{padding-block:clamp(40px,6vw,84px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.pz .in{max-width:1180px;margin-inline:auto}
+.pz h1,.pz h2,.pz h3,.pz .mk{font-family:"Permanent Marker",cursive;font-weight:400;letter-spacing:-.01em;line-height:1.05;margin:0}
+.pz h2{font-size:clamp(32px,5vw,52px);margin-bottom:.35em;text-wrap:balance}
+.pz .hand{font-family:Caveat,cursive;font-weight:700}
+.pz p{margin:0 0 .8em;max-width:62ch}
+.pz .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .15s}
+.pz .btn:hover{transform:translateY(-2px) rotate(-1deg)}
+.pz .b-red{background:var(--red);color:#fff;box-shadow:0 4px 0 var(--redd)}
+.pz .b-mus{background:var(--mus);color:var(--dink);box-shadow:0 4px 0 var(--musd)}
+.pz .b-ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.pz .tick{position:sticky;top:0;z-index:20;background:var(--red);color:#fff;font-weight:800;font-size:14px;overflow:hidden;white-space:nowrap;padding-block:9px}
+.pz .tick div{display:inline-block;animation:run 40s linear infinite}
+.pz .tick span{margin-right:42px}
+@keyframes run{to{transform:translateX(-50%)}}
+.pz .hero{background:radial-gradient(circle at 80% 20%,var(--hi) 0,var(--blue) 40%,var(--deep) 100%);color:var(--onhero);overflow:hidden}
+.pz .hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.pz .kick{font-size:clamp(26px,3vw,34px);color:var(--mus);transform:rotate(-2deg);display:inline-block}
+.pz .hero h1{font-size:clamp(46px,7.2vw,92px);margin:.08em 0 .15em}
+.pz .hero h1 em{font-style:normal;color:var(--mus)}
+.pz .sub{font-size:19px;color:var(--onhero2);max-width:40ch}
+.pz .cd{display:flex;gap:10px;margin:26px 0 28px;flex-wrap:wrap}
+.pz .cd>div{background:var(--paper);color:var(--dink);border-radius:14px;padding:10px 6px 8px;width:clamp(74px,9vw,104px);text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.pz .cd b{display:block;font:900 clamp(38px,5vw,60px)/1 Figtree;font-variant-numeric:tabular-nums}
+.pz .cd small{font-size:13px;font-weight:700;color:var(--dink2)}
+.pz .cd>div.dd{background:var(--mus)}
+.pz .ctas{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.pz .stack{position:relative;height:min(520px,46vw);min-height:360px}
+.pz .pol{position:absolute;background:var(--paper);padding:10px 10px 34px;width:62%;box-shadow:0 14px 30px rgba(0,0,0,.35);margin:0}
+.pz .pol img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#ccc}
+.pz .pol span{position:absolute;left:12px;right:12px;bottom:6px;font:700 20px/1 Caveat,cursive;color:var(--dink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pz .pin{position:absolute;top:-8px;left:50%;width:16px;height:16px;border-radius:50%;background:var(--red);box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.pz .stamp{position:absolute;right:0;bottom:2%;width:150px;height:150px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;text-align:center;transform:rotate(12deg);font:400 22px/1.05 "Permanent Marker";box-shadow:0 8px 0 var(--redd);z-index:5;padding:14px}
+.pz .arcade .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.pz .pts{background:var(--deep);color:var(--mus);border-radius:16px;padding:10px 18px;font-weight:800;white-space:nowrap}
+.pz .pts b{font:900 30px/1 Figtree;color:#fff;margin-right:6px}
+.pz .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.pz .game{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.pz .game h3{font-size:30px}
+.pz .tag{display:inline-block;font:800 13px Figtree;background:var(--red);color:#fff;border-radius:99px;padding:3px 10px;margin-bottom:6px}
+.pz .tag.y{background:var(--mus);color:var(--dink)}
+.pz .tag.b{background:var(--blue);color:#fff}
+.pz .tag.g{background:var(--green);color:#fff}
+.pz .muted{color:var(--ink2);font-size:15px;margin:0}
+.pz .qimg{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:var(--soft);display:block}
+.pz .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pz .opts button,.pz .tot button{font:700 16px Figtree;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;padding:6px 10px}
+.pz .opts button:hover,.pz .tot button:hover{border-color:var(--blue)}
+.pz .opts button.ok{background:var(--green);border-color:var(--green);color:#fff}
+.pz .opts button.no{background:var(--red);border-color:var(--red);color:#fff}
+.pz .qbar{display:flex;justify-content:space-between;font-weight:700;font-size:15px;color:var(--ink2)}
+.pz .bingo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.pz .bingo button{aspect-ratio:1;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 12.5px/1.2 Figtree;padding:5px;cursor:pointer;overflow-wrap:anywhere}
+.pz .bingo button[aria-pressed=true]{background:var(--mus);border-color:var(--musd);color:var(--dink);position:relative}
+.pz .bingo button[aria-pressed=true]::after{content:"";position:absolute;inset:18%;border:3px solid var(--red);border-radius:50%;transform:rotate(-12deg);opacity:.75}
+.pz .bingo button.win{background:var(--red);color:#fff;border-color:var(--red)}
+.pz .bmsg{font:400 24px "Permanent Marker";color:var(--red);min-height:30px}
+.pz .tot{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}
+.pz .tot button{min-height:84px;font-size:18px}
+.pz .tot i{font:400 22px "Permanent Marker";font-style:normal;color:var(--red)}
+.pz .prog{height:8px;border-radius:9px;background:var(--soft);overflow:hidden}
+.pz .prog i{display:block;height:100%;background:var(--mus);transition:width .3s}
+.pz .persona{background:var(--deep);color:var(--onhero);border-radius:16px;padding:18px}
+.pz .persona .mk{color:var(--mus);font-size:28px;margin-bottom:6px}
+.pz .ch{background:var(--deep);color:#f3ead8}
+.pz .ch .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:start}
+.pz .ch p{color:var(--ondeep2)}
+.pz .today{background:var(--mus);color:var(--dink);border-radius:22px;padding:26px;transform:rotate(-1deg);box-shadow:0 8px 0 var(--musd)}
+.pz .today .mk{font-size:clamp(26px,3vw,36px);margin:6px 0 10px}
+.pz .cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin-top:22px}
+.pz .cal button{border-radius:12px;border:2px solid var(--deepline);background:var(--deep2);color:var(--ondeep2);min-height:64px;font:800 13px Figtree;cursor:pointer;padding:4px}
+.pz .cal button b{display:block;font:900 22px/1 Figtree;color:#fff}
+.pz .cal button.done{background:var(--green);border-color:var(--green);color:#fff}
+.pz .cal button.now{border-color:var(--mus);box-shadow:0 0 0 3px var(--mus)}
+.pz .cal button:disabled{opacity:.4;cursor:default}
+.pz .cal button[aria-current=true]{background:var(--deep3)}
+.pz .more{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pz .tile{display:block;text-decoration:none;border-radius:18px;padding:20px;min-height:150px;color:var(--dink);transition:transform .15s}
+.pz .tile:hover{transform:translateY(-3px) rotate(-1deg)}
+.pz .tile h3{font-size:24px;margin-bottom:6px}
+.pz .tile p{font-size:15px;margin:0}
+.pz .reel{background:var(--mus);color:var(--dink)}
+.pz .reel .top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.pz .strip{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 4px 26px}
+.pz .strip .pol{position:relative;flex:0 0 clamp(220px,26vw,300px);width:auto;scroll-snap-align:start;box-shadow:0 10px 20px rgba(0,0,0,.2)}
+.pz .strip .pol:nth-child(odd){transform:rotate(-2deg)}
+.pz .strip .pol:nth-child(even){transform:rotate(2deg)}
+.pz .strip .by{position:absolute;right:10px;top:-10px;background:var(--red);color:#fff;font:800 12px Figtree;padding:3px 9px;border-radius:99px}
+.pz .arr{display:flex;gap:8px}
+.pz .arr button{width:48px;height:48px;border-radius:50%;border:2px solid var(--dink);background:transparent;font:800 20px Figtree;cursor:pointer;color:var(--dink)}
+.pz .days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:18px}
+.pz .day{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:24px}
+.pz .day .d{font:400 64px/1 "Permanent Marker";color:var(--blue)}
+.pz .day .w{font-weight:800;color:var(--red);font-size:15px}
+.pz .day h3{margin:8px 0 10px;font:800 22px Figtree}
+.pz .day ul{margin:0;padding-left:18px;color:var(--ink2)}
+.pz .last{background:var(--red);color:#fff}
+.pz .last .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:30px;align-items:center}
+.pz .last h2{font-size:clamp(40px,6.5vw,84px)}
+.pz .foot{background:var(--deep);color:var(--ondeep2);font-size:14px}
+.pz .toast{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:0 10px 24px rgba(0,0,0,.18);font-size:15px;max-width:330px;display:flex;gap:10px;align-items:center;transform:translateY(160%);transition:transform .45s}
+.pz .toast.show{transform:none}
+.pz .toast i{width:10px;height:10px;border-radius:50%;background:var(--green);flex:none}
+@media(max-width:900px){.pz .more{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.pz .hero .in,.pz .ch .in,.pz .last .in,.pz .grid2{grid-template-columns:minmax(0,1fr)}
+.pz .stack{height:340px;min-height:0}
+.pz .days{grid-template-columns:minmax(0,1fr)}
+.pz .stamp{width:118px;height:118px;font-size:18px}}
+@media(max-width:520px){.pz .cd>div{width:calc(25% - 8px)}
+.pz .cd{gap:8px}
+.pz .toast{right:16px;max-width:none}
+.pz .bingo button{font-size:11px}
+.pz .more{grid-template-columns:minmax(0,1fr)}
+.pz .tile{min-height:0}}
+@media(prefers-reduced-motion:reduce){.pz *{animation:none!important;transition:none!important}}
+/* homepage merge fixes */
+.pz .tick{position:relative;z-index:1}
+.pz .tag{text-transform:none;letter-spacing:0;margin-top:0}
+.pz .btn{line-height:1.1;border:0}
+.pz .kick{text-decoration:none}
+.pz .hero{position:relative}
+.pz section.band{scroll-margin-top:60px}
+.pz .in{max-width:1040px}
+.pz .tag.b,.pz .pts{box-shadow:inset 0 0 0 1.5px var(--mus)}
+
+</style>
+<link rel="stylesheet" href="theme.css?v=2">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1A1613"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="MBM '01"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+</head><body>
+
+<nav class="top" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top">MBM <b>'01</b></a>
+    <ul>
+      <li><a href="#schedule">Schedule</a></li>
+      <li><a href="menu.html">Food menu</a></li>
+      <li><a href="game.html">Game</a></li>
+      <li><a href="dare.html">Dare Card</a></li>
+      <li><a href="#play">Games</a></li>
+      <li><a href="#venues">Venues</a></li>
+      <li><a href="#travel">Travel &amp; stay</a></li>
+      <li><a href="#memories">Memories</a></li>
+      <li><a href="#batch">Batch</a></li>
+      <li><a href="batchmates.html">Then &amp; Now</a></li>
+      <li><a href="slam.html">Slam Book</a></li>
+      <li><a href="wall.html">Photo Wall</a></li>
+      <li><a href="booth.html">Photo Booth</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="pz">
+<div class="tick" aria-label="Updates"><div id="tk"></div></div>
+<header class="hero band" id="top">
+ <div class="in">
+  <div>
+   <span class="kick hand">MBM '01 · Silver Jubilee · 25 years later</span>
+   <h1>Chai pe milte hain, <em>Jodhpur</em> mein!</h1>
+   <p class="sub">MBM Silver Jubilee · 25–27 Dec 2026 · Garh Govind Resort. Every branch, every gang, one last roll call.</p>
+   <div class="cd" aria-live="off">
+    <div class="dd"><b id="cdD">23</b><small>days</small></div>
+    <div><b id="cdH">00</b><small>hours</small></div>
+    <div><b id="cdM">00</b><small>mins</small></div>
+    <div><b id="cdS">00</b><small>secs</small></div>
+   </div>
+   <div class="ctas">
+    <a class="btn b-red" href="#play">Play while you wait →</a>
+    <a class="btn b-ghost" style="color:var(--onhero)" href="#schedule">See the schedule</a>
+   </div>
+  </div>
+  <div class="stack" id="stack" aria-label="Photos from the batch">
+   <div class="stamp">Don't be the empty chair</div>
+  </div>
+ </div>
+</header>
+</div>
+
+<div class="wrap">
+    <section class="teasers" id="teasers" aria-labelledby="tzT">
+      <style>
+        .teasers{margin:46px 0 10px}
+        .teasers .tz-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
+        @media (max-width:760px){.teasers .tz-grid{grid-template-columns:repeat(3,minmax(200px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.teasers .tz{scroll-snap-align:start}}
+        .teasers .tz{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#1a1613;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.25);cursor:pointer;padding:0;color:#fff;font:inherit;text-align:left}
+        .teasers .tz img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+        .teasers .tz .pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:66px;height:66px;border-radius:50%;background:rgba(217,166,58,.95);display:grid;place-items:center;font-size:26px;color:#1a1613;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+        .teasers .tz .lb{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 12px;background:linear-gradient(transparent,rgba(0,0,0,.8));font-weight:800;font-size:15px}
+        .teasers .tz .lb small{display:block;font-weight:500;opacity:.85;font-size:13px}
+        .teasers .tz iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+      </style>
+      <div class="label">Watch &amp; share</div>
+      <h2 id="tzT">The teasers</h2>
+      <p class="note" style="margin-top:4px">Tap to play. Share them on your family WhatsApp groups!</p>
+      <div class="tz-grid">
+        <button class="tz" type="button" data-v="1zCXgktPRCyqzi36CSp6q--SqMaKm92oq"><img src="https://drive.google.com/thumbnail?id=1pHj8AYu2qYiG8iYIekYfWE9rA7G9J6vp&amp;sz=w500" alt="" referrerpolicy="no-referrer" loading="lazy"><span class="pl">▶</span><span class="lb">The gang is back<small>Countdown teaser · 26 s</small></span></button>
+        <button class="tz" type="button" data-v="1d_9oePAAwdT6fELCL58TfggE8-gGTK88"><img src="https://drive.google.com/thumbnail?id=1V0wrI32Eq6xaUE_4tfLB4896mORbRS9U&amp;sz=w600" style="filter:sepia(.6)" alt="" referrerpolicy="no-referrer" loading="lazy"><span class="pl">▶</span><span class="lb">25 years of yaari<small>For the friends · 29 s</small></span></button>
+        <button class="tz" type="button" data-v="1BqCwT9cI9TN4wGUs3vVxaHlvbmLkduVk"><img src="https://drive.google.com/thumbnail?id=1JNtDylK8TExHYyRKve-bE1qERbVGtNIT&amp;sz=w600" style="filter:sepia(.7)" alt="" referrerpolicy="no-referrer" loading="lazy"><span class="pl">▶</span><span class="lb">Show them where it all began<small>For the families · 30 s</small></span></button>
+      </div>
+      <script>
+        [].forEach.call(document.querySelectorAll('#teasers .tz'),function(b){ b.addEventListener('click',function(){ if(b.querySelector('iframe')) return; var f=document.createElement('iframe'); f.src='https://drive.google.com/file/d/'+b.dataset.v+'/preview'; f.allow='autoplay; fullscreen'; f.setAttribute('allowfullscreen',''); f.title=b.querySelector('.lb').firstChild.textContent; b.textContent=''; b.appendChild(f); b.style.cursor='default'; }); });
+      </script>
+    </section>
+
+    <section class="hwall" id="photos" aria-labelledby="hwallT">
+      <style>
+      .hwall{margin:30px 0 0;padding:0}
+      .hwall .hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin-bottom:14px}
+      .hwall h2{margin:0;font-family:var(--hand);font-weight:700;font-size:clamp(30px,5vw,42px);color:var(--blue);line-height:1}
+      .hwall .hd p{margin:0;color:var(--ink-2);font-size:15px}
+      .hwall .hd a.btn{margin-left:auto;padding:10px 14px;font-size:15px}
+      .hgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+      @media (max-width:760px){.hgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+      .hph{display:block;position:relative;background:#FFFCF6;padding:8px 8px 34px;border-radius:4px;box-shadow:0 1px 2px rgba(40,30,15,.1),0 8px 22px rgba(40,30,15,.14);text-decoration:none;color:#1A1613;transform:rotate(var(--r,0deg));transition:transform .2s}
+      .hph:hover{transform:rotate(0) scale(1.03);z-index:2}
+      .hph img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#E8E1D3}
+      .hph span{position:absolute;left:8px;right:8px;bottom:6px;font-family:var(--hand);font-weight:700;font-size:19px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+      .hph b{position:absolute;top:14px;left:14px;font:700 11px/1 var(--body);letter-spacing:.08em;background:rgba(26,22,19,.85);color:#F5EFE4;padding:4px 7px;border-radius:5px}
+      </style>
+      <div class="hd">
+        <h2 id="hwallT">Latest on the Photo Wall</h2>
+        <p id="hwallSub">The newest photos from the batch, updated as they are posted.</p>
+        <a class="btn" href="wall.html">See all &amp; upload yours →</a>
+      </div>
+      <div class="hgrid" id="hgrid"></div>
+      <script>
+      (function(){
+        var API="https://script.google.com/macros/s/AKfycby7EIHjCJ053khkkMHN4-gx1mttPKGnQrIkiNw7YXcTFotYF1it1OUQYgCQzlJSMfd9Ng/exec";
+        var g=document.getElementById("hgrid"), N=8, rot=[-2.5,1.8,-1.2,2.4,1.4,-2,2.2,-1.6];
+        function th(id){ return "https://drive.google.com/thumbnail?id="+encodeURIComponent(id)+"&sz=w500"; }
+        function tile(src, cap, href, badge, k, deg0, auto){
+          var a=document.createElement("a"); a.className="hph"; a.href=href; a.style.setProperty("--r", rot[k%rot.length]+"deg");
+          var im=document.createElement("img"); im.referrerPolicy="no-referrer"; im.decoding="async"; im.alt=cap||"Batch photo";
+          if(auto) im.onload=function(){ var d=(deg0!=null && !isNaN(deg0)) ? deg0 : (im.naturalHeight>im.naturalWidth*1.05 ? 90 : 0); if(d) im.style.transform="rotate("+d+"deg)"; };
+          im.src=src; im.onerror=function(){ a.remove(); };
+          a.appendChild(im); if(badge){ var b=document.createElement("b"); b.textContent=badge; a.appendChild(b); }
+          var s=document.createElement("span"); s.textContent=cap||""; a.appendChild(s); g.appendChild(a);
+        }
+        function fallback(have){ for(var i=1;i<=12 && g.children.length<N;i++){ tile("img/m"+(i<10?"0":"")+i+".jpg","Memories '01","#memories","",g.children.length); } }
+        Promise.all([
+          fetch(API+"?action=wall",{cache:"no-store"}).then(function(r){return r.json();}).catch(function(){return {};}),
+          fetch(API,{cache:"no-store"}).then(function(r){return r.json();}).catch(function(){return {};})
+        ]).then(function(res){
+          var items=[];
+          (res[0].photos||[]).forEach(function(p){ items.push({ts:p.ts||"", src:th(p.photo), cap:(p.caption? p.caption+" · " : "by ")+String(p.uploader||"").split(" ")[0], wall:1, href:"wall.html#p="+p.id, badge:p.source==="booth"?"BOOTH":"", rot:p.rot, auto:true}); });
+          (res[1].entries||[]).forEach(function(e){ var id=e.now||e.then; if(id) items.push({ts:"", src:th(id), cap:e.name, href:"batchmates.html", badge:e.now?"2026":"2001"}); });
+          items.forEach(function(it){ var s=String(it.ts||""), m=s.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/); it.tm = m ? Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5])-19800000 : (Date.parse(s)||0); if(it.wall && !it.badge && Date.now()-it.tm<2592e5) it.badge="NEW"; }); items.sort(function(a,b){ return b.tm-a.tm; });
+          items.slice(0,N).forEach(function(it,k){ tile(it.src,it.cap,it.href,it.badge,k,it.rot,it.auto); });
+          if(!items.length) document.getElementById("hwallSub").textContent="Be the first to post! Until then, a few from the old album.";
+          if(g.children.length<N) fallback();
+        });
+      })();
+      </script>
+    </section>
+
+    <div class="facts">
+      <div class="fact"><div class="k">When</div><div class="v">25 – 27 Dec 2026</div><div class="s">Fri to Sun · Christmas weekend</div></div>
+      <div class="fact"><div class="k">Where</div><div class="v">Jodhpur, Rajasthan</div><div class="s">Garh Govind Resort · <a href="#venues">venue</a></div></div>
+      <div class="fact"><div class="k">Who</div><div class="v">Batch of 2001</div><div class="s">All branches · families welcome</div></div>
+      <div class="fact"><div class="k">What</div><div class="v">3 days together</div><div class="s"><a href="#schedule">See the schedule</a></div></div>
+    </div>
+</div>
+
+<div class="pz">
+<section class="arcade band" id="play">
+ <div class="in">
+  <div class="head">
+   <div><span class="kick hand" style="color:var(--red)">The '01 arcade</span><h2 style="margin:0">Warm up before Jodhpur</h2></div>
+   <div class="pts"><b id="xp">0</b>MBMite points</div>
+  </div>
+  <div class="grid2">
+   <div class="game" id="quiz">
+    <div><span class="tag">Photo quiz</span><h3>Whose album is it?</h3><p class="muted">Real photos from the Photo Wall. Guess who posted each one.</p></div>
+    <img class="qimg" id="qImg" alt="">
+    <div class="qbar"><span id="qCap">Loading photos…</span><span id="qSc">0 / 0</span></div>
+    <div class="opts" id="qOpts"></div>
+   </div>
+   <div class="game" id="tot">
+    <div><span class="tag y">This or that</span><h3>Which MBMite are you?</h3><p class="muted">Eight quick picks. No thinking allowed, just like viva.</p></div>
+    <div class="prog"><i id="tProg" style="width:0"></i></div>
+    <div id="tBody"></div>
+   </div>
+   <div class="game" id="bg">
+    <div><span class="tag b">Reunion bingo</span><h3>Bring this card to Jodhpur</h3><p class="muted">Tick a square when you do it at the reunion. A full row, column or diagonal is a bingo. Screenshot your card and post it on the Photo Wall.</p></div>
+    <div class="bingo" id="bingo"></div>
+    <div class="ctas" style="justify-content:space-between"><span class="bmsg" id="bMsg"></span><button class="btn b-ghost" id="bNew" type="button" style="min-height:40px">New card</button></div>
+   </div>
+   <div class="game" id="mem">
+    <div><span class="tag g">Memory match</span><h3>Jodhpur memory match</h3><p class="muted">Flip two cards and find the pairs. Fewer flips, more bragging rights.</p></div>
+    <div class="bingo" id="mm" style="grid-template-columns:repeat(4,minmax(0,1fr))"></div>
+    <div class="qbar"><span id="mmT">Flips: 0</span><button class="btn b-ghost" id="mmNew" type="button" style="min-height:40px">Shuffle</button></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="ch band" id="challenge">
+ <div class="in">
+  <div>
+   <span class="kick hand">One a day till we meet</span>
+   <h2>The countdown challenge</h2>
+   <p>A new challenge opens every day until 25 Dec. Do it, post the proof on the Photo Wall or the batch WhatsApp group, and tick the day off.</p>
+   <div class="today"><span class="tag" id="cTag">Today</span><div class="mk" id="cTxt"></div><div class="ctas"><button class="btn b-red" id="cDone" type="button">Done it!</button><a class="btn b-ghost" href="wall.html">Post proof</a></div></div>
+  </div>
+  <div><div class="cal" id="cal"></div><p style="margin-top:14px;font-size:14px">Future days stay locked. Missed one? You can still go back and do it.</p></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="in">
+  <h2>More games on the site</h2>
+  <div class="more">
+   <a class="tile" style="background:var(--mus)" href="game.html"><h3>Canteen Catch</h3><p>Catch the kachoris, dodge the backlogs.</p></a>
+   <a class="tile" style="background:#ffc9b8" href="dare.html"><h3>Dare Card</h3><p>Make a dare and send it to a batchmate.</p></a>
+   <a class="tile" style="background:#c9d6ff" href="slam.html"><h3>Slam Book</h3><p>Fill your page like it's final year again.</p></a>
+   <a class="tile" style="background:#c7efd3" href="booth.html"><h3>Photo Booth</h3><p>Strike a pose in a 2001 frame.</p></a>
+  </div>
+ </div>
+</section>
+</div>
+
+
+<main class="wrap">
+  <section class="intro" aria-label="About the reunion">
+    <div>
+      <div class="label">Once MBMites, always MBMites</div>
+      <h2>Same campus. Same friends. New stories.</h2>
+      <p class="big">Twenty-five years ago we walked out of MBM with degrees, backlogs, nicknames and friendships that never really ended. This December we're bringing every branch of the 2001 batch back to Jodhpur for three days of catching up.</p>
+      <p>Bring the old stories, the old photos and whoever you still owe a treat to from final year.</p>
+    </div>
+    <ul class="checklist" aria-label="What to expect">
+      <li>Same campus</li>
+      <li>Same friends</li>
+      <li>New stories</li>
+      <li>Bigger laughter</li>
+      <li>Longer conversations</li>
+    </ul>
+  </section>
+
+  <section id="schedule">
+    <div class="label">The programme</div>
+    <h2>Three days in Jodhpur</h2>
+    <div class="legend">All events at <em class="at gg">Garh Govind</em> unless noted</div>
+    <div class="days">
+      <article class="day">
+        <div class="dt"><div class="dnum">25</div><div class="dw">Friday<small>December</small></div></div>
+        <div class="theme">Arrive &amp; reconnect</div>
+        <ul class="slots">
+          <li><time>07:00–12:00</time><span>Arrival &amp; room check-in. Collect your badge and merchandise<br><em class="at gg">Garh Govind</em> <em class="at ot">Reception</em></span></li>
+          <li><time>10:00–12:00</time><span>Informal meet &amp; greet<br><em class="at gg">Garh Govind</em> <em class="at ot">Reception</em></span></li>
+          <li><time>12:30–14:00</time><span><b>Felicitation of our MBM faculty</b><br><em class="at gg">Garh Govind</em> <em class="at ot">Banquet hall</em></span></li>
+          <li><time>12:30–15:00</time><span>Lunch<br><em class="at gg">Garh Govind</em> <em class="at ot">Lawn</em></span></li>
+          <li><time>15:00–17:00</time><span>Carnival, games &amp; stalls<br><em class="at gg">Garh Govind</em> <em class="at ot">Lawn</em></span></li>
+          <li><time>16:30–17:30</time><span>High tea<br><em class="at gg">Garh Govind</em> <em class="at ot">Lawn</em></span></li>
+          <li><time>18:00–22:00</time><span><b>Cultural evening + dinner</b><br><em class="at gg">Garh Govind</em> <em class="at ot">Lawn</em></span></li>
+          <li><time>22:00–00:00</time><span>Indoor music &amp; dhamal masti (bring your own drinks)<br><em class="at gg">Garh Govind</em> <em class="at ot">Banquet hall</em></span></li>
+        </ul>
+      </article>
+      <article class="day">
+        <div class="dt"><div class="dnum">26</div><div class="dw">Saturday<small>December</small></div></div>
+        <div class="theme">Back to campus</div>
+        <ul class="slots">
+          <li><time>06:00–07:00</time><span>Group walk / joy run for early risers<br><em class="at ot">Venue TBC</em></span></li>
+          <li><time>07:30–08:30</time><span>Breakfast<br><em class="at ot">Banquet hall</em></span></li>
+          <li><time>09:00–09:30</time><span>Buses to college<br><em class="at ot">From the resort</em></span></li>
+          <li><time>10:00–13:00</time><span><b>College &amp; hostel tour</b><br><em class="at ot">MBM campus</em></span></li>
+          <li><time>13:00–13:30</time><span>Buses back to the resort<br><em class="at ot">To the resort</em></span></li>
+          <li><time>13:30–15:30</time><span>Lunch<br><em class="at gg">Garh Govind</em> <em class="at ot">Lawn</em></span></li>
+          <li><time>15:30–17:30</time><span>Rest up for the evening<br><em class="at ot">Your choice</em></span></li>
+          <li><time>17:00–18:00</time><span>High tea<br><em class="at gg">Garh Govind</em> <em class="at ot">Lawn</em></span></li>
+          <li><time>18:00–22:00</time><span><b>Cultural evening + dinner</b><br><em class="at gg">Garh Govind</em> <em class="at ot">Lawn</em></span></li>
+        </ul>
+      </article>
+      <article class="day">
+        <div class="dt"><div class="dnum">27</div><div class="dw">Sunday<small>December</small></div></div>
+        <div class="theme">Goodbyes</div>
+        <ul class="slots">
+          <li><time>07:30–08:30</time><span>Breakfast<br><em class="at ot">Banquet hall</em></span></li>
+          <li><time>By 10:00</time><span>Check-out, and a promise not to wait another 25 years<br><em class="at gg">Garh Govind</em></span></li>
+        </ul>
+      </article>
+    </div>
+    <p class="note">Programme as shared by the organising committee. Timings may shift a little; updates will be posted here and on the batch WhatsApp group.</p>
+    <p><a class="btn" href="menu.html">See the food menu →</a></p>
+  </section>
+
+  <section id="venues">
+    <div class="label">Where it happens</div>
+    <h2>The venues</h2>
+    <div class="gg-wrap">
+      <div class="gg-info">
+        <h3>Garh Govind Resort</h3>
+        <p class="addr">Chopasani Road, Gopal Bari, near Kaylana Lake, Jodhpur</p>
+        <p class="for">Our home for all three days: rooms, the big lawn for the cultural evenings, the banquet hall, and plenty of corners to catch up.</p>
+        <a class="btn ghost" href="https://www.google.com/maps/place/Garh+Govind/@26.2611909,72.9495742,17z/data=!4m6!3m5!1s0x39418ee3c6957e95:0x5d213a2bedf6ea60!8m2!3d26.2610941!4d72.9497352!16s%2Fg%2F11x9l4fm2" target="_blank" rel="noopener">Open in Google Maps</a>
+      </div>
+      <div class="gg-gal">
+        <figure class="g1"><img src="img/gg-1.jpg" alt="Garh Govind's red sandstone main building, with a few batchmates out front"><figcaption>The main building</figcaption></figure>
+        <figure><img src="img/gg-2.jpg" alt="The large lawn at Garh Govind, venue for the cultural evenings"><figcaption>The lawn: cultural evenings &amp; dinners</figcaption></figure>
+        <figure><img src="img/gg-3.jpg" alt="A guest room at Garh Govind with a king bed and window seat"><figcaption>Rooms</figcaption></figure>
+        <figure><img src="img/gg-4.jpg" alt="A heritage-style room with arched windows and a window seat"><figcaption>Heritage-style windows</figcaption></figure>
+        <figure><img src="img/gg-5.jpg" alt="Sitting area inside a room at Garh Govind"><figcaption>Room sitting area</figcaption></figure>
+      </div>
+    </div>
+    <div class="gg-wrap" style="margin-top:22px">
+      <div class="gg-info">
+        <div class="tagv" style="font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sand)">Extra rooms</div>
+        <h3>Hari Kunj Resort</h3>
+        <p class="addr">Gopalwadi, Jodhpur · about 600 m from Garh Govind, a short walk</p>
+        <p class="for">Some batchmates' rooms are here. All the events, meals and the buses are at Garh Govind, just down the road.</p>
+        <a class="btn ghost" href="https://maps.app.goo.gl/gULibevVGdVFgF9a7" target="_blank" rel="noopener">Open in Google Maps</a>
+      </div>
+      <div class="gg-gal hk-gal">
+        <figure class="hk-map" style="grid-column:1/-1;aspect-ratio:16/9"><iframe title="Map: Hari Kunj Resort and Garh Govind" src="https://maps.google.com/maps?q=Hari+Kunj+Resort,+Gopalwadi,+Jodhpur&amp;ll=26.2585,72.9491&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="border:0;width:100%;height:100%;display:block"></iframe><figcaption>Hari Kunj ↔ Garh Govind: about 600 m</figcaption></figure>
+      </div>
+    </div>
+    <p class="note">Rooms are at Garh Govind, with some batchmates at Hari Kunj Resort next door. All events are at Garh Govind, and buses to college on 26 Dec leave from there.</p>
+  </section>
+
+  <section id="travel">
+    <div class="label">Getting there</div>
+    <h2>Travel &amp; stay in Jodhpur</h2>
+    <div class="travel-band"><span>The blue city awaits</span></div>
+    <div class="cols">
+      <div>
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16l20-6-3-3-7 3-5-5-2 1 3 6-4 2-2-1-1 1z"/><path d="M3 21h18"/></svg>Reaching Jodhpur</h3>
+        <ul>
+          <li><b>By air:</b> Jodhpur Airport (JDH) is right in the city, a short drive from campus. Check current schedules for flights from your city. December is peak season, so book early.</li>
+          <li><b>By train:</b> Jodhpur Junction has direct trains from Delhi, Jaipur, Ahmedabad, Mumbai and more.</li>
+          <li><b>By road:</b> Good highways from Jaipur, Udaipur and Ahmedabad.</li>
+          <li>Airport &amp; station pick-ups <span class="tbc">TBC</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6"/></svg>Where to stay</h3>
+        <ul>
+          <li>Booked a room option? Your stay is at <b>Garh Govind</b> or <b>Hari Kunj Resort</b> next door (the committee will confirm which), so there's nothing more to book.</li>
+          <li>Staying on your own? Pick somewhere along Chopasani Road to stay close to the resort.</li>
+          <li>For a heritage-haveli stay, look near the Clock Tower in the old city.</li>
+          <li>Christmas week fills up fast, so hold a refundable booking now.</li>
+        </ul>
+      </div>
+      <div>
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Good to know</h3>
+        <ul>
+          <li><b>Weather:</b> sunny, pleasant days and cold nights (often near 10°C). Pack a proper jacket for the evening events.</li>
+          <li><b>Stay an extra day?</b> Umaid Bhawan, Toorji ka Jhalra stepwell, Mandore Gardens and the Sardar Market shopping.</li>
+          <li><b>Must eat:</b> mirchi bada, pyaaz kachori and makhaniya lassi. Just like old times.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="memories">
+    <div class="label">Remember 2001?</div>
+    <h2>Memories</h2>
+    <figure class="feature"><img src="swasti2001.jpg" alt="SWASTI 2001 group photo: farewell to the Electronics &amp; Communication batch, with faculty"><figcaption>SWASTI 2001 · farewell to the E&amp;C batch</figcaption></figure>
+    <div class="board" id="board"></div>
+    <p class="ask"><b>Have old photos?</b> Especially farewell photos from other branches! Post them on the Photo Wall and tag your gang, or strike a pose in the Photo Booth.</p>
+    <p><a class="btn" href="wall.html">Open the Photo Wall →</a> &nbsp; <a class="btn" href="booth.html">Try the Photo Booth →</a></p>
+  </section>
+
+  <section id="batch">
+    <div class="label">Roll call</div>
+    <h2>The batch of 2001</h2>
+    <p><span id="bcount">287</span> of us graduated across seven branches. Find your old lab partner, or look for someone who isn't on the WhatsApp group yet and bring them in.</p>
+    <p><a class="btn" href="batchmates.html">Share your Then &amp; Now photos →</a></p>
+    <div class="batch-tools">
+      <input class="batch-search" id="batchSearch" type="search" placeholder="Search a name" aria-label="Search the batch by name">
+      <div id="chips" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+    </div>
+    
+    <div class="bgroups" id="bgroups"></div>
+    <p class="bempty" id="bempty" hidden>No one by that name. Try part of the first name or surname.</p>
+    <p class="note">From the MBM alumni association's 2001 list. Missing name or a spelling mistake? Tell the organising team.</p>
+  </section>
+
+  <section id="faq" class="faq">
+    <div class="label">Questions</div>
+    <h2>FAQ</h2>
+    <details><summary>Who can attend?</summary><p>Everyone from the MBM batch of 2001, across all branches. Spouses and kids are welcome.</p></details>
+    <details><summary>Is there a dress code?</summary><p>Casual for most of it. For the gala night there may be a theme, and there are rumours of a 90s theme. To be confirmed.</p></details>
+    <details><summary>Can I bring drinks?</summary><p>For the late-night music session on 25 Dec, yes. It's a bring-your-own-drinks night at Garh Govind.</p></details>
+    <details><summary>Can I attend only one day?</summary><p>Yes. Let the organising team know which days you'll be there so they can plan meals and seats.</p></details>
+    <details><summary>Where will updates be posted?</summary><p>On the batch WhatsApp group and on this page. Bookmark it.</p></details>
+  </section>
+</main>
+
+<div class="pz">
+<section class="last band">
+ <div class="in">
+  <div><h2><span id="dLeft">23</span> days. Once in 25 years.</h2><p style="font-size:19px">Dig out the old photos, warm up with the games, and bring the whole gang to Jodhpur.</p></div>
+  <div class="ctas" style="flex-direction:column;align-items:stretch"><a class="btn b-mus" href="#play">Play the games</a><button class="btn b-ghost" id="cp" type="button">Copy invite for your gang</button></div>
+ </div>
+</section>
+</div>
+
+<footer class="wrap">
+  <div class="hand">Once MBMites, Always MBMites ♥</div>
+  <p>MBM Engineering College, Jodhpur · Batch of 2001 · Silver Jubilee Reunion, 25–27 December 2026</p>
+</footer>
+
+<script>
+(function(){
+
+  var photos = [
+    ['m01','Suited up!'],['m02','The gang'],['m03','Hostel evenings'],['m04','Trips together'],
+    ['m05','Chai, food & gossip'],['m06','Late nights'],['m07','Steps we owned'],['m08','Room-mates for life'],
+    ['m09','All of us'],['m10','Memories forever'],['m11','Outside the canteen'],['m12','Group photo, take 7']
+  ];
+  var rot = [-2.5, 1.8, -1.2, 2.6, -2, 1.2, -1.6, 2.2, -2.8, 1.5, -1, 2.4];
+  var board = document.getElementById('board');
+  photos.forEach(function(p, i){
+    var f = document.createElement('figure'); f.className = 'pola'; f.style.setProperty('--r', rot[i] + 'deg');
+    var img = document.createElement('img'); img.src = 'img/' + p[0] + '.jpg'; img.alt = p[1]; 
+    var c = document.createElement('figcaption'); c.textContent = p[1];
+    f.appendChild(img); f.appendChild(c); board.appendChild(f);
+  });
+
+})();
+</script>
+<script>
+(function(){
+  var B = {"Civil": ["Ajay Dashora", "Ajay Kumar", "Akshay Jain", "Alok", "Amit Mathur", "Amit Thalia", "Anil Kumar Gupta", "Anil Kumar Sharma", "Anita Gupta", "Ashish Chopra", "Ashish Dhamaniya", "Ashish Gupta", "Ashok Kumar Meena", "Brijesh Angira", "Deepak Kumar Jain", "Durga Ram Arya", "Gajendra D Paliwal", "Gaurav Agarwal", "Harsh Banthia", "Jai Prakash Meena", "Kavita Sharma", "Madhur Mittal", "Mahendra Singh Choudhary", "Manish Bansiwala", "Manish Garg", "Manish Mishra", "Manoj Kumar Tanan", "Mithlesh Jain", "Mukesh Bhadoria", "Mukesh Kumawat", "Naresh Kumar Meena", "Pankaj Sharma", "Pawan Kumar", "Prakash Chandra Kachhawaha", "Prateek Dashora", "Rahul Sharma", "Rajeev Kumar", "Rajendra Kumar Shrimali", "Rajendra Singh", "Rajesh Bishnoi", "Rajesh Lakhotia", "Rajpal Singh Shiverain", "Ramesh Kumar Surana", "Ravi Dugar", "Ruchi Mathur", "Ruchi Pareek", "Sarika Mangal", "Satya Narayan Gupta", "Sharad Jain", "Shekhar Mehta", "Sunil Kumar Gupta", "Tansukh Khatri", "Tarun Kumar Saini", "Titiksh Patel", "Vijay Sharma", "Vinita Parmar", "Yogesh Kumar Gupta"], "Mechanical": ["Abhishek Gupta", "Abhishek Jain", "Abhishek Somani", "Aijaz Shaikh", "Amit Gupta", "Amit Jain", "Amit Sharma", "Anand Das", "Anurag Jain", "Anurag Singhvi", "Arun Kumar Verma", "Ashish Garg", "Ashok Kumar Sharma", "Ashutosh Lakhamara", "Bachchu Lal", "Badri Narayan", "Bharat Bharadwaj", "Gaurav Kumar", "Gaurav Sharma", "Geeteshwar Sharan Varshney", "Gulshan Singh", "Hayat Khan", "Hemant Gupta", "Hemant Kumar Gupta", "Jagdish Sharma", "Jigri Mehta", "Jinendra Kumar Jain", "Kamal Kishore Kacholya", "Kapil", "Kapil Singhvi", "Kunal Kataria", "Madan Singh Chauhan", "Manas Mehirchandani", "Maneesh Kumar Sharma", "Meenakshi Rungta", "Naresh Nawahal", "Narottam Thanvi", "Nitin B Bansal", "Nitin Gupta", "Pankaj Kumar Agarwal", "Paritosh Kalla", "Pawan Wadhwa", "Rahul Patwa", "Rajesh Jain", "Rakesh Jain", "Ram Dayal", "Ramesh Parihar", "Ratul Ghosh", "Ruchi Saxena", "Sandeep Jain", "Shailesh Jain", "Sukhdeep Pal Singh", "Surya Kiran Sharma", "Vijay Singh Parihar", "Vikas Mali", "Vinod Choudhary", "Vivek Shrimali", "Yatish Agarwal"], "Electronics & Comm.": ["Ajay Goyal", "Amit Singh", "Anjali Jain", "Ashish Kumar Jain", "Chaitanya Seth", "Chetan Narain Meena", "Chetna Jain", "Deepa Jain", "Dheeraj Kumar Tambi", "Digvijay Singh Gaur", "Dinesh Kumar Gandhi", "Gaurav Jain", "Himmat Singh Chaudhary", "Jagdish Meena", "Karuna Goyal", "Krishan Kant Soni (in memory)", "Kuldeep Sankhala", "Manish Sharma", "Manvendra Sharma", "Mukesh Gupta", "Naveen Mehta", "Neeraj Agarwal", "Nishant Khatri", "Pradeep Agarwal", "Prakash Hotwani", "Pramod Gaur", "Praveen Sharma", "Prem Chand Jangid", "Puneet Gupta", "Rajkumar Choudhary", "Rakesh Nawal", "Ramesh Saini", "Ritika Bhansali", "Rohit Kumar Gupta", "Sakil Pal Meena", "Sanjay Kumar Jaroli", "Sanjay Kumar Nolkha", "Satish Kumar Vyas", "Shallu Upadhyaya", "Shirish Bhandari", "Shishir Jain", "Shiv Karan Meghwal", "Shyam Sunder Goyal", "Sujeet Kumar Gupta", "Suresh Chandra Gupta", "Usha Choudhary", "Vikas Mathur", "Vikas Thanvi", "Vineet Shah", "Vishal Vyas"], "Electrical": ["Abha Sharma", "Amit Gupta", "Amit Kataria", "Amit Khandelwal", "Bharat Lal Meena", "Chandra Shekhar Sen", "Deepak Purohit", "Ganpat Patel", "Hari Prasad Meena", "Hariteysh Ujawal", "Kailash Jagetia", "Kapil Kothari", "Karani Singh", "Kiran Gajrani", "Krishna Kumar Vaishnav", "Kuntal Kumar Saini", "Lokesh Tiwari", "Manish Kumar Garg", "Manish Lahoti", "Nathmal", "Nishu Sharma", "Nitin Babel", "Pankaj Kumar Meena", "Pankaj Kumar Singhal", "Pankaj Singhal", "Praneet Tiwari", "Praveen Bhandari", "Preeti Choudhary", "Rakesh Vyas", "Ram Sukh Dudi", "Reena Jalani", "Sandeep Kumar Singh Chandel", "Sanjay Kumar Singhal", "Shanker Lal Juneja", "Shishupal Saini", "Surendra Singh Saini", "Tarun Jain", "Umesh Pandey", "Vikram Khatri", "Vikram Singh Shekhawat", "Vinod Kumar", "Vishal Bansal", "Yogesh Vaigoria"], "Production & Industrial": ["Ajay Kumar Gupta", "Anil John", "Arun Vagoria", "Ashish Rai", "Atul Bhardwaj", "Baljeet Kaur", "Bheem Singh Rajput", "Deepak Singhal", "Gaurav Mathur", "Hardesh Gupta", "Jitendra Kachhawa", "Karnendra Singh Tomar", "Kavita Chouhan", "Kuldeep Sharma", "Lokesh Vijayvargy", "Manish Parchani", "Manoj Kumar", "Mukesh Kumar Marothia", "Neeraj Gupta", "Nitin Bhojwani", "Pankaj Kumar Agarwal", "Pradeep Soni", "Rajendra Prasad Savariya", "Ramgopal Prajapat", "Shilpa Parakh", "Surendra Asiwal", "Surendra Kumar", "Swapan Jain", "Vikas Garg", "Vikas Soni", "Vineet Goyal", "Vinod Verma", "Yogesh Bhagat", "Yogesh Kumar Sharma"], "Computer Science": ["Abhishek Goliya", "Ajay Khandelwal", "Ajay Kumar Baloni", "Ajay Kumar Modi", "Akrosh Gandhi", "Amreek Singh", "Ankit Agarwal", "Anoop Dosi", "Anshu Jain", "Anurag Jain", "Arjun Motwani", "Ashok Kumar Garg", "Avinash Sharma", "Chirantan Bhabhra", "Hardeep Singh", "Hemant Bhanawat", "Kishor Kumar Choudhary", "Kunal", "Lakshman Singh Parihar", "Mahesh Soni", "Manish Nahar", "Narendra Kumawat", "Nitesh Chordiya", "Piyuesh Makkar", "Praveen Goyal", "Rahul Mohnot", "Rahul Surana", "Ratish R Moondra", "Romil Mittal", "Shilpi Agarwal", "Sunil Prasad Todi", "Vidula Harit", "Vishal Goyal"], "Mining": ["Brijesh Gupta", "Chhagan Lal", "Girdharee Ram Godara", "Hemant Vyas", "Rajesh Agarwal", "Sandeep Khandelwal", "Sonesh Bhatia", "Vipin Parihar"], "Other": ["Harsh Suri", "Pradeep Jain", "Sidharth Singhal", "Sunil Kumar Manodwara"]};
+  var labels = {"Other":"Branch not listed"}, PAID = {}, MEM = {};
+  var order = Object.keys(B), active = "All";
+  var chips = document.getElementById("chips"), groups = document.getElementById("bgroups"), q = document.getElementById("batchSearch"), empty = document.getElementById("bempty");
+  function chip(name, n){ var b=document.createElement("button"); b.type="button"; b.className="chip"; b.setAttribute("aria-pressed", name===active); b.textContent=labels[name]||name; var c=document.createElement("span"); c.textContent=n; b.appendChild(c);
+    b.addEventListener("click", function(){ active=name; renderChips(); render(); }); return b; }
+  function renderChips(){ chips.textContent=""; var all=0; order.forEach(function(k){all+=B[k].length;}); chips.appendChild(chip("All", all)); order.forEach(function(k){ chips.appendChild(chip(k, B[k].length)); }); }
+  function render(){ var term=(q.value||"").trim().toLowerCase(); groups.textContent=""; var shown=0;
+    order.forEach(function(k){ if(active!=="All" && active!==k) return; var names=B[k].filter(function(n){return !term || n.toLowerCase().indexOf(term)>-1;}); if(!names.length) return; shown+=names.length;
+      var g=document.createElement("div"); g.className="bgroup"; var h=document.createElement("h3"); h.textContent=labels[k]||k; var c=document.createElement("span"); c.textContent=names.length; h.appendChild(c); g.appendChild(h);
+      var ul=document.createElement("ul"); names.forEach(function(n){ var li=document.createElement("li"); li.textContent=n; if(MEM[k+"|"+n]) li.className="mem"; ul.appendChild(li); }); g.appendChild(ul); groups.appendChild(g); });
+    empty.hidden = shown>0; }
+  q.addEventListener("input", render); renderChips(); render();
+  // live batch list from the sheet (names and branches only)
+  var API = "https://script.google.com/macros/s/AKfycby7EIHjCJ053khkkMHN4-gx1mttPKGnQrIkiNw7YXcTFotYF1it1OUQYgCQzlJSMfd9Ng/exec";
+  var MAP = {"Civil":"Civil","CSE":"Computer Science","ECE":"Electronics & Comm.","EE":"Electrical","Mech":"Mechanical","Mining":"Mining","P&I":"Production & Industrial"};
+  fetch(API + "?action=roster", {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(d){
+    if(!d || !d.ok || !d.roster || !d.roster.length) return;
+    var nb = {}, paid = 0, total = 0; PAID = {}; MEM = {};
+    d.roster.forEach(function(r){ var k = MAP[r.b] || r.b; (nb[k] = nb[k] || []).push(r.n); total++; if(r.m) MEM[k+"|"+r.n]=1; });
+    Object.keys(nb).forEach(function(k){ nb[k].sort(function(a,b){ return a.localeCompare(b); }); });
+    B = nb; order = Object.keys(MAP).map(function(k){ return MAP[k]; }).filter(function(k){ return nb[k]; });
+    if(order.indexOf(active) < 0) active = "All";
+    document.getElementById("bcount").textContent = total;
+    renderChips(); render();
+  }).catch(function(){});
+})();
+</script>
+<script src="play-data.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{const v=localStorage.getItem("mbm01_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("mbm01_"+k,JSON.stringify(v))}catch(e){}}};
+const S=typeof SNAP!="undefined"?SNAP:{photos:295,top:[]};
+
+/* points */
+let XP=store.get("xp",0);const addXP=n=>{XP+=n;store.set("xp",XP);$("xp").textContent=XP};$("xp").textContent=XP;
+
+/* countdown to 25 Dec 2026, 00:00 IST */
+const T=Date.UTC(2026,11,24,18,30),pad=n=>String(n).padStart(2,"0");
+function tickCD(){const s=Math.max(0,Math.floor((T-Date.now())/1000)),d=Math.floor(s/86400);
+ $("cdD").textContent=d;$("cdH").textContent=pad(Math.floor(s%86400/3600));$("cdM").textContent=pad(Math.floor(s%3600/60));$("cdS").textContent=pad(s%60);$("dLeft").textContent=d}
+tickCD();setInterval(tickCD,1000);
+
+/* ticker */
+const msgs=["Reunion: 25–27 Dec, Garh Govind, Jodhpur","Faculty felicitation on 25 Dec","Buses to campus: 26 Dec, 9 am","New countdown challenge every day","Play Whose album? and score MBMite points",S.photos+" photos on the Photo Wall","Christmas week in Jodhpur fills up fast"];
+const tk=msgs.map(m=>`<span>★ ${esc(m)}</span>`).join("");$("tk").innerHTML=tk+tk;
+
+/* this or that */
+const Q=[["Mirchi bada","Pyaaz kachori"],["Front bench","Last bench"],["Canteen","Library"],["Night-out before exams","Slept early, topped anyway"],["Tapri chai","Makhaniya lassi"],["Freshers' party DJ","Antakshari on the hostel roof"],["Bunk the lecture","Proxy for a friend"],["Umaid Bhawan","Clock Tower market"]];
+const P=[["The Topper Who Bunked","Somehow did everything and still had time for chai. Everyone copied your assignments."],["Hostel Legend","You never studied in the library, but everyone knows your stories. You will be the loudest at the cultural night."],["Canteen Chairman","You ran the canteen table like a board meeting. You'll know every food counter in Jodhpur by 25 Dec."],["Quiet Heartthrob","Front bench, early to bed, secretly everyone's favourite. Time to tell your side of the stories."]];
+let tA=[],tI=0;
+function totRender(){const b=$("tBody");$("tProg").style.width=(tI/Q.length*100)+"%";
+ if(tI<Q.length){const [a,c]=Q[tI];b.innerHTML=`<p class="muted" style="margin-bottom:10px">${tI+1} of ${Q.length}</p><div class="tot"><button type="button" data-v="0">${esc(a)}</button><i>or</i><button type="button" data-v="1">${esc(c)}</button></div>`;return}
+ const s=tA.reduce((x,v,i)=>x+v*(i%2?2:1),0),p=P[s%P.length];
+ b.innerHTML=`<div class="persona"><div class="mk">${esc(p[0])}</div><p style="margin:0">${esc(p[1])}</p></div><div class="ctas" style="margin-top:12px"><button class="btn b-mus" type="button" id="tAgain">Play again</button><a class="btn b-ghost" href="https://mbm01.life/wall.html">Tell the batch</a></div>`;
+ $("tAgain").onclick=()=>{tA=[];tI=0;totRender()}}
+$("tBody").onclick=e=>{const t=e.target.closest("button[data-v]");if(!t)return;tA.push(+t.dataset.v);tI++;if(tI==Q.length)addXP(20);totRender()};
+totRender();
+
+/* bingo */
+const SQ=["Hug your old room-mate","Eat a mirchi bada","Selfie at the main gate","Find your old classroom","Sing a 90s song on stage","Meet someone's kids","Recall a professor's catchphrase","Dance at the cultural night","Take a photo with faculty","Find your hostel room","Join the morning joy run","Swap phone numbers with 5 people","Tell the story of your first ragging","Wear something from 2001","Drink makhaniya lassi","Get in the big group photo","Promise to meet again in 2031","Spot someone who hasn't aged","Remember a nickname","Visit the old canteen"];
+let card=store.get("bingoCard",null),marks=store.get("bingoMarks",[]);
+if(!card||card.length!=16)card=shuf(SQ).slice(0,16);
+const LINES=[];for(let i=0;i<4;i++){LINES.push([0,1,2,3].map(j=>i*4+j));LINES.push([0,1,2,3].map(j=>j*4+i))}LINES.push([0,5,10,15],[3,6,9,12]);
+let wins=0;
+function bingo(){const won=LINES.filter(l=>l.every(i=>marks.includes(i))),hot=new Set(won.flat());
+ $("bingo").innerHTML=card.map((t,i)=>`<button type="button" data-i="${i}" aria-pressed="${marks.includes(i)}" class="${hot.has(i)?"win":""}">${esc(t)}</button>`).join("");
+ $("bMsg").textContent=won.length?(won.length>1?won.length+"× BINGO!":"BINGO!"):marks.length+" / 16 done";
+ if(won.length>wins)addXP(30*(won.length-wins));wins=won.length;store.set("bingoCard",card);store.set("bingoMarks",marks)}
+$("bingo").onclick=e=>{const t=e.target.closest("button");if(!t)return;const i=+t.dataset.i;marks=marks.includes(i)?marks.filter(x=>x!=i):[...marks,i];bingo()};
+$("bNew").onclick=()=>{card=shuf(SQ).slice(0,16);marks=[];wins=0;bingo()};
+wins=LINES.filter(l=>l.every(i=>marks.includes(i))).length;bingo();
+
+/* memory match */
+const ICONS=["Kachori","Mirchi bada","Lassi","Chai","Clock Tower","Umaid Bhawan","Mehrangarh","Hostel"];
+let deck=[],open=[],got=new Set(),flips=0,lock=false;
+function mmNew(){deck=shuf([...ICONS,...ICONS]);open=[];got=new Set();flips=0;mmDraw()}
+function mmDraw(){$("mm").innerHTML=deck.map((t,i)=>{const up=open.includes(i)||got.has(t);return`<button type="button" data-i="${i}" aria-pressed="${up}" ${got.has(t)?'class="win"':''}>${up?esc(t):"?"}</button>`}).join("");
+ $("mmT").textContent=got.size==ICONS.length?`Done in ${flips} flips!`:`Flips: ${flips}`}
+$("mm").onclick=e=>{const t=e.target.closest("button");if(!t||lock)return;const i=+t.dataset.i;if(open.includes(i)||got.has(deck[i]))return;
+ open.push(i);flips++;mmDraw();
+ if(open.length==2){const [a,b]=open;if(deck[a]==deck[b]){got.add(deck[a]);open=[];mmDraw();if(got.size==ICONS.length)addXP(Math.max(10,60-flips))}else{lock=true;setTimeout(()=>{open=[];lock=false;mmDraw()},800)}}};
+$("mmNew").onclick=mmNew;mmNew();
+
+/* daily challenges: one per day from 2 Dec to 24 Dec */
+const CH=["Post your oldest MBM photo on the Photo Wall","Call a batchmate you haven't spoken to in 10 years","Share your hostel room number and wing in the group","Post a photo of your ID card or admit card from 1997–2001","Name three professors without Googling","Send a voice note singing a song from 1999","Dig out your final-year project title","Post your 2001 vs 2026 photo side by side","Tell the group your canteen order from back then","Tag your lab partner in a photo","Fill your Slam Book page","Make a Dare Card and send it to someone","Beat 200 in Canteen Catch","Share the funniest nickname from your branch","Post a photo with your family for the 'who's coming' album","Write a thank-you line for a professor","Pick your 90s outfit for the theme night","Book your train or flight to Jodhpur","Post your favourite Jodhpur food spot","Record a 10-second hello video for the batch","Pack a proper jacket. Jodhpur nights hit 10°C","Make a reunion bingo card and screenshot it","Pack your bags. See you tomorrow!"];
+const START=Date.UTC(2026,11,1,18,30);/* 2 Dec 00:00 IST */
+const todayIdx=Math.min(CH.length-1,Math.max(0,Math.floor((Date.now()-START)/86400000)));
+let doneC=store.get("chDone",[]),sel=todayIdx;
+function chDraw(){const dt=n=>2+n;
+ $("cal").innerHTML=CH.map((_,i)=>`<button type="button" data-i="${i}" ${i>todayIdx?"disabled":""} class="${doneC.includes(i)?"done":""} ${i==todayIdx?"now":""}" aria-current="${i==sel}"><b>${dt(i)}</b>Dec</button>`).join("");
+ $("cTag").textContent=sel==todayIdx?"Today · "+dt(sel)+" Dec":dt(sel)+" Dec";$("cTxt").textContent=CH[sel];
+ $("cDone").textContent=doneC.includes(sel)?"Done ✓":"Done it!"}
+$("cal").onclick=e=>{const t=e.target.closest("button");if(!t||t.disabled)return;sel=+t.dataset.i;chDraw()};
+$("cDone").onclick=()=>{if(!doneC.includes(sel)){doneC.push(sel);store.set("chDone",doneC);addXP(15)}chDraw()};
+chDraw();
+
+/* photos + quiz */
+fetch("play-photos.json").then(r=>r.json()).then(PH=>{
+ const pos=[[2,4,-7],[34,0,5],[10,40,4],[38,34,-4]];
+ $("stack").insertAdjacentHTML("afterbegin",PH.slice(0,4).map((p,i)=>`<figure class="pol" style="left:${pos[i][0]}%;top:${pos[i][1]}%;transform:rotate(${pos[i][2]}deg);z-index:${i+1}"><b class="pin"></b><img src="${p.src}" alt="${esc(p.cap||"Batch photo")}"><span>${esc(p.cap||"MBM '01")}</span></figure>`).join(""));
+ if($("strip"))$("strip").innerHTML=PH.slice(4).concat(PH.slice(0,4)).map(p=>`<figure class="pol"><b class="by">by ${esc(p.by)}</b><img src="${p.src}" alt="${esc(p.cap||"Batch photo")}" loading="lazy"><span>${esc(p.cap||"MBM '01")} ♥ ${p.r}</span></figure>`).join("");
+ const names=[...new Set([...PH.map(p=>p.by),...S.top.map(t=>t[0].split(" ")[0])])];
+ let order=shuf(PH),qi=0,sc=0,asked=0;
+ const ask=()=>{const p=order[qi%order.length];$("qImg").src=p.src;$("qImg").alt="Mystery photo";$("qCap").textContent=p.cap?"“"+p.cap+"”":"No caption, good luck";
+  const opts=shuf([p.by,...shuf(names.filter(n=>n!=p.by)).slice(0,3)]);
+  $("qOpts").innerHTML=opts.map(n=>`<button type="button" data-n="${esc(n)}">${esc(n)}</button>`).join("");
+  $("qOpts").onclick=e=>{const t=e.target.closest("button");if(!t||$("qOpts").dataset.lock)return;$("qOpts").dataset.lock=1;asked++;
+   const right=t.dataset.n==p.by;if(right){sc++;addXP(10)}
+   [...$("qOpts").children].forEach(b=>{if(b.dataset.n==p.by)b.className="ok";else if(b==t)b.className="no"});
+   $("qSc").textContent=sc+" / "+asked;setTimeout(()=>{delete $("qOpts").dataset.lock;qi++;ask()},1100)}};
+ ask();
+}).catch(()=>{$("qCap").textContent="Photos couldn't load"});
+$("cp").onclick=async()=>{const t="MBM '01 Silver Jubilee Reunion 🎓\n25–27 Dec 2026 · Jodhpur\nCountdown games and daily challenges are live. Are you in? https://mbm01.life";
+ try{await navigator.clipboard.writeText(t);$("cp").textContent="Copied! Paste it in your group"}catch(e){$("cp").textContent="mbm01.life · share it!"}};
+}
+</script>
+
+<!-- Play page pop-up: once a day, shows today's challenge -->
+<div id="mbmPop" hidden role="dialog" aria-modal="true" aria-labelledby="mbmPopT">
+<style>
+#mbmPop{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:16px;background:rgba(15,13,11,.72)}
+#mbmPop[hidden]{display:none!important}
+#mbmPop .bx{position:relative;width:min(420px,100%);background:#1a1613;color:#f7ecd6;border-radius:22px;padding:26px 22px 22px;box-shadow:0 20px 50px rgba(0,0,0,.5);border:2px solid #3a3129;font-family:Figtree,system-ui,sans-serif;animation:mbmIn .35s ease-out}
+@keyframes mbmIn{from{transform:translateY(24px) scale(.96);opacity:0}}
+#mbmPop .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;color:#c2b49b;font-size:26px;cursor:pointer}
+#mbmPop .k{font:700 22px/1 Caveat,cursive;color:#d9a63a;margin:0 0 4px}
+#mbmPop h2{font:400 clamp(28px,7vw,36px)/1.05 "Permanent Marker",cursive;margin:0 0 12px;color:#f7ecd6}
+#mbmPop .d{display:inline-block;background:#d9a63a;color:#1a1613;font-weight:900;border-radius:12px;padding:4px 12px;font-size:15px;margin-bottom:12px}
+#mbmPop .c{background:#fffaf0;color:#1a1613;border-radius:14px;padding:14px;margin:0 0 16px;transform:rotate(-1deg)}
+#mbmPop .c b{display:block;font-size:12.5px;color:#c2491d;margin-bottom:4px}
+#mbmPop .c span{font:400 19px/1.25 "Permanent Marker",cursive}
+#mbmPop .g{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding:0;list-style:none;font-size:13.5px;font-weight:700}
+#mbmPop .g li{background:#2a241e;border-radius:99px;padding:4px 10px;color:#d8c9ad}
+#mbmPop .b{display:flex;gap:10px;flex-wrap:wrap}
+#mbmPop .b a,#mbmPop .b button{flex:1 1 140px;min-height:48px;border-radius:99px;font:800 16px Figtree,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+#mbmPop .p{background:#c2491d;color:#fff;border:0;box-shadow:0 4px 0 #7a2c10}
+#mbmPop .l{background:none;color:#f7ecd6;border:2px solid #5c5248}
+@media(prefers-reduced-motion:reduce){#mbmPop .bx{animation:none}}
+</style>
+<div class="bx">
+<button class="x" type="button" aria-label="Close">×</button>
+<p class="k">Welcome to the '01 arcade</p>
+<h2 id="mbmPopT">Today's dare is open!</h2>
+<span class="d" id="mbmPopD">23 days to go</span>
+<div class="c"><b id="mbmPopL">Today's challenge</b><span id="mbmPopC"></span></div>
+<p style="margin:0 0 16px;font-size:15px;color:#d8c9ad">Do it, post the proof, tick it off. Then play the games below to earn MBMite points.</p>
+<div class="b"><a class="p" href="#challenge">Do the dare →</a><button class="l" type="button">Just play games</button></div>
+</div>
+</div>
+<script>
+(function(){
+  var CH=["Post your oldest MBM photo on the Photo Wall","Call a batchmate you haven't spoken to in 10 years","Share your hostel room number and wing in the group","Post a photo of your ID card or admit card from 1997–2001","Name three professors without Googling","Send a voice note singing a song from 1999","Dig out your final-year project title","Post your 2001 vs 2026 photo side by side","Tell the group your canteen order from back then","Tag your lab partner in a photo","Fill your Slam Book page","Make a Dare Card and send it to someone","Beat 200 in Canteen Catch","Share the funniest nickname from your branch","Post a photo with your family for the 'who's coming' album","Write a thank-you line for a professor","Pick your 90s outfit for the theme night","Book your train or flight to Jodhpur","Post your favourite Jodhpur food spot","Record a 10-second hello video for the batch","Pack a proper jacket. Jodhpur nights hit 10°C","Make a reunion bingo card and screenshot it","Pack your bags. See you tomorrow!"];
+  var now=Date.now(), START=Date.UTC(2026,11,1,18,30), END=Date.UTC(2026,11,24,18,30);
+  if(now<START||now>=END) return;
+  var key="mbm01_playpop", today=new Date(now+19800000).toISOString().slice(0,10);
+  try{ if(localStorage.getItem(key)===today) return; }catch(e){}
+  var pop=document.getElementById("mbmPop"); if(!pop) return;
+  var i=Math.min(CH.length-1,Math.floor((now-START)/86400000)), d=Math.max(1,Math.floor((END-now)/86400000));
+  document.getElementById("mbmPopC").textContent=CH[i];
+  document.getElementById("mbmPopL").textContent="Today's challenge · "+(2+i)+" Dec";
+  document.getElementById("mbmPopD").textContent=d+(d===1?" day":" days")+" to go";
+  function close(){ pop.hidden=true; try{localStorage.setItem(key,today);}catch(e){} document.removeEventListener("keydown",esc); }
+  function esc(e){ if(e.key==="Escape") close(); }
+  pop.addEventListener("click",function(e){ if(e.target===pop||e.target.closest(".x,.l")) close(); });
+  pop.querySelector(".p").addEventListener("click",function(){ close(); });
+  pop.querySelector(".l").addEventListener("click",function(){ var g=document.getElementById("play"); if(g) g.scrollIntoView({behavior:"smooth"}); });
+  setTimeout(function(){ pop.hidden=false; document.addEventListener("keydown",esc); pop.querySelector(".p").focus({preventScroll:true}); },1500);
+})();
+</script>
+
+<script src="wallboard.js" defer></script>
+<script src="creations.js" defer></script>
+<script src="workhome.js" defer></script>
+<script src="nav.js" defer></script>
+<script src="news.js" defer></script>
+<script src="app.js" defer></script>
+</body></html>

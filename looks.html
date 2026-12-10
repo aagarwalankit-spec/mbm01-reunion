@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI Looks · MBM '01</title>
+<link rel="icon" href="favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Figtree:wght@400;500;600;700;800&family=Permanent+Marker&display=swap">
+<style>
+:root{--ground:#F5EFE4;--paper:#FFFCF6;--ink:#1C2A44;--ink-2:#4A566E;--line:#DDD2BF;--sand:#B8612F;--blue:#2E5597;--mustard:#E8BA4A;--ok:#2E7D4F;--err:#B03A2E;
+--shadow:0 1px 2px rgba(40,30,15,.08),0 8px 24px rgba(40,30,15,.10);--display:"Permanent Marker",cursive;--hand:"Caveat","Segoe Print",cursive;--body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--ground:#0F1526;--paper:#18203A;--ink:#F1E9DA;--ink-2:#B5BCCB;--line:#2C3656;--sand:#E08E5B;--blue:#86A8E6;--mustard:#E4B862;--ok:#6CC08F;--err:#F08A7E;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.45)}}
+:root[data-theme="dark"]{color-scheme:dark;--ground:#0F1526;--paper:#18203A;--ink:#F1E9DA;--ink-2:#B5BCCB;--line:#2C3656;--sand:#E08E5B;--blue:#86A8E6;--mustard:#E4B862;--ok:#6CC08F;--err:#F08A7E}
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}:focus-visible{outline:3px solid var(--mustard);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1100px;margin-inline:auto;padding-inline:16px}
+header{padding-block:30px 8px}
+.label{font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sand)}
+h1{font-size:clamp(38px,7vw,62px);line-height:1;margin:.15em 0 .2em;font-weight:800;letter-spacing:-.02em}
+h1 .spark{background:linear-gradient(90deg,#B8612F,#E8BA4A,#2E5597);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--ink-2);max-width:60ch;margin:0}
+.hand{font-family:var(--hand);font-size:1.35em;color:var(--sand)}
+.steps{display:grid;gap:18px;margin:24px 0 60px}
+@media (min-width:900px){.steps{grid-template-columns:1.15fr 1fr;align-items:start}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:18px}
+.card h2{margin:0 0 10px;font-size:20px;display:flex;align-items:center;gap:10px}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--ground);font-size:14px;font-weight:800}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{font:700 14.5px var(--body);padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink-2);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--ground)}
+.search{width:100%;font:500 16px var(--body);padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--ground);color:var(--ink);margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;max-height:380px;overflow:auto;padding:2px}
+.grid button{position:relative;padding:0;border:0;border-radius:10px;overflow:hidden;aspect-ratio:1;cursor:pointer;background:var(--line)}
+.grid img{width:100%;height:100%;object-fit:cover;display:block}
+.grid button[aria-pressed=true]{outline:4px solid var(--mustard);outline-offset:-4px}
+.grid button[aria-pressed=true]:after{content:"✓";position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;background:var(--mustard);color:#1C2A44;font-weight:800;display:grid;place-items:center;font-size:14px}
+.drop{display:grid;place-items:center;text-align:center;border:2px dashed var(--line);border-radius:14px;padding:34px 16px;color:var(--ink-2);cursor:pointer}
+.drop b{color:var(--ink);font-size:18px}
+.styles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.st{position:relative;text-align:left;border:2px solid transparent;border-radius:14px;padding:14px 12px 12px;color:#fff;cursor:pointer;min-height:118px;font:inherit;overflow:hidden}
+.st b{display:block;font-size:17px;line-height:1.2}.st span{display:block;font-size:13px;opacity:.9;line-height:1.35;margin-top:4px}
+.st i{font-style:normal;font-family:var(--hand);font-size:22px;display:block;margin-bottom:2px;opacity:.95}
+.st[aria-pressed=true]{border-color:var(--mustard);box-shadow:0 0 0 3px var(--mustard)}
+.s-y2k{background:linear-gradient(135deg,#6b4a2e,#b07a46 60%,#d9a96a)}
+.s-royal{background:linear-gradient(135deg,#7f2a3a,#b8612f 55%,#e8ba4a)}
+.s-toon{background:linear-gradient(135deg,#2E5597,#5f8fe0 55%,#8cc3e8)}
+.s-poster{background:linear-gradient(135deg,#3a1d4f,#a63a5c 55%,#f28a3c)}
+.go{width:100%;margin-top:14px;font:800 17px var(--body);padding:15px;border-radius:14px;border:0;background:var(--ink);color:var(--ground);cursor:pointer}
+.go:disabled{opacity:.45;cursor:not-allowed}
+.small{font-size:13.5px;color:var(--ink-2);margin:10px 0 0}
+.res{margin-top:16px}
+.cmp{position:relative;border-radius:14px;overflow:hidden;background:var(--line);aspect-ratio:1;user-select:none;touch-action:none}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .after{clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.4);transform:translateX(-50%)}
+.cmp .bar:after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:#fff;color:#1C2A44;display:grid;place-items:center;font-weight:800}
+.tagl,.tagr{position:absolute;top:10px;font:800 11.5px var(--body);letter-spacing:.12em;padding:5px 9px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff}
+.tagl{left:10px}.tagr{right:10px;background:var(--mustard);color:#1C2A44}
+.wait{position:absolute;inset:0;display:none;place-items:center;text-align:center;color:#fff;background:linear-gradient(110deg,rgba(28,42,68,.75) 30%,rgba(46,85,151,.75) 50%,rgba(28,42,68,.75) 70%);background-size:250% 100%;animation:sh 1.6s linear infinite}
+.wait b{display:block;font-size:20px}.wait span{font-family:var(--hand);font-size:24px;color:var(--mustard)}
+@keyframes sh{to{background-position:-250% 0}}
+.cmp.busy .wait{display:grid}.cmp.nores .bar,.cmp.nores .tagr{display:none}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.acts button,.acts a{flex:1 1 auto;text-align:center;text-decoration:none;font:700 15px var(--body);padding:12px 14px;border-radius:12px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.acts .pri{background:var(--sand);border-color:var(--sand);color:#fff}
+.msg{min-height:1.4em;font-weight:600;font-size:14.5px;margin-top:8px}.msg.err{color:var(--err)}.msg.ok{color:var(--ok)}
+.empty{display:grid;place-items:center;aspect-ratio:1;border-radius:14px;border:2px dashed var(--line);color:var(--ink-2);text-align:center;padding:20px}
+.empty .hand{font-size:28px}
+.left{float:right;font-size:13px;font-weight:700;color:var(--ink-2);background:var(--ground);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.fine{font-size:13px;color:var(--ink-2);border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+</style></head><body>
+<nav></nav>
+<main class="wrap">
+<header>
+ <div class="label">New · AI Looks</div>
+ <h1>Try a <span class="spark">new look</span></h1>
+ <p class="lead">Pick a photo from the wall or upload one, choose a style, and let AI reimagine it. <span class="hand">2001 or royal, your call!</span></p>
+</header>
+
+<div class="steps">
+ <section class="card" aria-labelledby="h1s">
+  <h2 id="h1s"><span class="num">1</span>Choose a photo</h2>
+  <div class="tabs" role="tablist">
+   <button role="tab" aria-selected="true" data-t="wall">From the wall</button>
+   <button role="tab" aria-selected="false" data-t="up">Upload</button>
+  </div>
+  <div id="tWall">
+   <input class="search" id="q" placeholder="Search by name or caption" aria-label="Search wall photos">
+   <div class="grid" id="grid"></div>
+  </div>
+  <div id="tUp" hidden>
+   <label class="drop" for="file"><div><b>Tap to choose a photo</b><br>JPG or PNG · clear faces work best</div></label>
+   <input type="file" id="file" accept="image/*" hidden>
+  </div>
+ </section>
+
+ <section class="card" aria-labelledby="h2s">
+  <h2 id="h2s"><span class="num">2</span>Pick a style <span class="left" id="left"></span></h2>
+  <div class="styles" id="styles">
+   <button class="st s-y2k" data-s="y2k" aria-pressed="false"><i>throwback</i><b>Back to 2001</b><span>25 years younger, film-camera campus look</span></button>
+   <button class="st s-royal" data-s="royal" aria-pressed="false"><i>khamma ghani</i><b>Rajasthani Royal</b><span>Safa, lehenga and a Jodhpur palace</span></button>
+   <button class="st s-toon" data-s="toon" aria-pressed="false"><i>animated</i><b>Cartoon</b><span>3D animated-movie characters</span></button>
+   <button class="st s-poster" data-s="poster" aria-pressed="false"><i>filmy</i><b>Bollywood Poster</b><span>Hand-painted 70s film poster</span></button>
+  </div>
+  <button class="go" id="go" disabled>✨ Create my look</button>
+  <div class="res">
+   <div class="empty" id="empty"><div><span class="hand">Your new look shows up here</span><br>Pick a photo and a style first.</div></div>
+   <div class="cmp" id="cmp" hidden>
+    <img id="before" alt="Original photo"><img id="after" class="after" alt="AI version">
+    <div class="bar"></div><div class="tagl">BEFORE</div><div class="tagr">AI LOOK</div>
+    <div class="wait"><div><b>Creating your look…</b><span>takes about 15–30 seconds</span></div></div>
+   </div>
+   <div class="msg" id="msg" role="status" aria-live="polite"></div>
+   <div class="acts" id="acts" hidden>
+    <button class="pri" id="post">Post to wall</button>
+    <a id="dl" download="mbm01-ai-look.png" href="#">Download</a>
+    <button id="again">Try another style</button>
+   </div>
+  </div>
+  <p class="fine">Made with Google Gemini. Looks posted to the wall are marked “AI look”. If you're in a photo and don't like a look of you, tell the organisers and it comes down.</p>
+ </section>
+</div>
+</main>
+<script src="auth.js"></script>
+<script>
+(function(){
+  var API_URL="https://script.google.com/macros/s/AKfycby7EIHjCJ053khkkMHN4-gx1mttPKGnQrIkiNw7YXcTFotYF1it1OUQYgCQzlJSMfd9Ng/exec", CODE="MBM2001";
+  var DEMO=/[?&]demo/.test(location.search);
+  var NAMES={y2k:"Back to 2001",royal:"Rajasthani Royal",toon:"Cartoon",poster:"Bollywood Poster"};
+  var ERR={off:"AI Looks isn't switched on yet. Check back soon!",limit:"You've used today's looks. More tomorrow!",busy:"Lots of people are trying this today. Please try again tomorrow.",
+    photo:"That photo couldn't be used. Try another one.",ai:"The AI couldn't make this one. Try a different photo or style.",style:"Pick a style first."};
+  function $(i){ return document.getElementById(i); }
+  var DI={},dn=0;function img(id,w){ if(DEMO){ if(DI[id]==null) DI[id]=(dn++)%30; return "demo/"+DI[id]+".jpg"; } return "https://drive.google.com/thumbnail?id="+encodeURIComponent(id)+"&sz=w"+(w||400); }
+  function post(body){ body.code=CODE; var au=window.MBMAuth&&MBMAuth.get(); if(au){ body.me=au.me; body.pin=au.pin; }
+    if(DEMO) return new Promise(function(r){ setTimeout(function(){ r(body.action==="ai_left"?{ok:true,left:5}:{ok:false,error:"off"}); },300); });
+    return fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).then(function(r){return r.json();}); }
+  function msg(t,c){ $("msg").textContent=t||""; $("msg").className="msg "+(c||""); }
+
+  var photos=[], pick=null, style=null, result=null;
+  // tabs
+  document.querySelectorAll(".tabs button").forEach(function(b){ b.onclick=function(){
+    document.querySelectorAll(".tabs button").forEach(function(x){ x.setAttribute("aria-selected", x===b); });
+    $("tWall").hidden=b.dataset.t!=="wall"; $("tUp").hidden=b.dataset.t!=="up"; }; });
+  // wall photos
+  function render(){ var q=$("q").value.trim().toLowerCase(), g=$("grid"); g.innerHTML="";
+    photos.filter(function(p){ return !p.video && (!q || (p.uploader+" "+(p.caption||"")).toLowerCase().indexOf(q)>-1); }).slice(0,120).forEach(function(p){
+      var b=document.createElement("button"); b.setAttribute("aria-pressed", !!(pick&&pick.id===p.photo)); b.title=(p.caption||"")+" · "+p.uploader;
+      b.innerHTML='<img loading="lazy" alt="">'; b.firstChild.src=img(p.photo,300); b.firstChild.alt=p.caption||("Photo by "+p.uploader);
+      b.onclick=function(){ pick={id:p.photo, src:img(p.photo,1000)}; render(); ready(); };
+      g.appendChild(b); }); }
+  $("q").oninput=render;
+  fetch(DEMO?"wall.json":API_URL+"?action=wall",{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){ photos=(d.photos||[]).slice().reverse(); render(); if(DEMO&&window.DEMOPICK!=null){ var p=photos[window.DEMOPICK]; pick={id:p.photo,src:img(p.photo,1000)}; render(); ready(); } });
+  // upload: shrink to 1280px JPEG on the phone
+  $("file").onchange=function(){ var f=this.files[0]; if(!f) return; var u=URL.createObjectURL(f), im=new Image();
+    im.onload=function(){ var s=Math.min(1,1280/Math.max(im.width,im.height)), c=document.createElement("canvas"); c.width=Math.round(im.width*s); c.height=Math.round(im.height*s);
+      c.getContext("2d").drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(u); pick={data:c.toDataURL("image/jpeg",0.88)}; pick.src=pick.data; ready(); };
+    im.onerror=function(){ msg("That file couldn't be opened. Try a JPG or PNG.","err"); }; im.src=u; };
+  // styles
+  document.querySelectorAll(".st").forEach(function(b){ b.onclick=function(){ style=b.dataset.s;
+    document.querySelectorAll(".st").forEach(function(x){ x.setAttribute("aria-pressed", x===b); }); ready(); }; });
+  function ready(){ $("go").disabled=!(pick&&style);
+    if(pick){ $("empty").hidden=true; $("cmp").hidden=false; $("before").src=pick.src; $("cmp").classList.toggle("nores",!result); if(!result){ $("after").removeAttribute("src"); $("cmp").style.setProperty("--x","100%"); } } }
+  // compare slider
+  (function(){ var c=$("cmp"), on=false; function mv(e){ var r=c.getBoundingClientRect(), x=((e.clientX-r.left)/r.width)*100; c.style.setProperty("--x", Math.max(0,Math.min(100,x))+"%"); }
+    c.addEventListener("pointerdown",function(e){ if(!result) return; on=true; c.setPointerCapture(e.pointerId); mv(e); });
+    c.addEventListener("pointermove",function(e){ if(on) mv(e); }); c.addEventListener("pointerup",function(){ on=false; }); })();
+  function left(n){ if(n!=null) $("left").textContent=n+" left today"; }
+  // create
+  $("go").onclick=function(){ MBMAuth.ensure().then(function(){
+    result=null; $("acts").hidden=true; $("cmp").classList.add("busy"); $("go").disabled=true; msg("");
+    var body={action:"ai_look",style:style}; if(pick.id) body.photoId=pick.id; else body.photo=pick.data;
+    post(body).then(function(d){ $("cmp").classList.remove("busy"); $("go").disabled=false; left(d.left);
+      if(d.ok){ result=d; $("cmp").classList.remove("nores"); $("after").src=d.image; $("cmp").style.setProperty("--x","50%"); $("dl").href=d.image; $("acts").hidden=false; msg("Drag the slider to compare.","ok"); }
+      else { if(d.error==="auth"||d.error==="locked") MBMAuth.clear(); msg(ERR[d.error]||"Something went wrong. Try again.","err"); } },
+    function(){ $("cmp").classList.remove("busy"); $("go").disabled=false; msg("No connection. Try again.","err"); });
+  }, function(){}); };
+  $("again").onclick=function(){ result=null; $("acts").hidden=true; ready(); document.getElementById("styles").scrollIntoView({behavior:"smooth",block:"center"}); };
+  function jpeg(src,cb){ var im=new Image(); im.onload=function(){ var c=document.createElement("canvas"); c.width=im.width; c.height=im.height; c.getContext("2d").drawImage(im,0,0); cb(c.toDataURL("image/jpeg",0.88)); }; im.src=src; }
+  $("post").onclick=function(){ if(!result) return; $("post").disabled=true; msg("Posting…");
+    jpeg(result.image,function(j){
+    post({action:"wall_upload",photo:j,caption:"AI look: "+NAMES[style],uploader:(MBMAuth.get()||{}).name,consent:true,source:"ai"}).then(function(d){
+      $("post").disabled=false; if(d.ok){ msg("Posted! It's on the wall now.","ok"); } else msg("Couldn't post: "+(d.error||"error"),"err"); },
+      function(){ $("post").disabled=false; msg("No connection. Try again.","err"); }); }); };
+  if(DEMO) left(5);
+  if(MBMAuth.get()) post({action:"ai_left"}).then(function(d){ if(d.ok) left(d.left); });
+})();
+</script>
+<script src="nav.js" defer></script>
+</body></html>
