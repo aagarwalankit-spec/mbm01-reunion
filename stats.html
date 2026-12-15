@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Site stats · MBM '01</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800;900&family=Playfair+Display:wght@900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#FFF8EC;--card:#fff;--ink:#1D1B2E;--ink2:#5A566A;--line:#EADFCB;--a:#D63B2F;--b:#1F5FBF;--c:#F28C28}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Figtree,system-ui,sans-serif}
+.w{max-width:1080px;margin:0 auto;padding:22px 16px 40px}
+h1{font:900 clamp(30px,5vw,44px)/1 "Playfair Display",Georgia,serif;margin:0 0 4px}
+.sub{color:var(--ink2);margin:0 0 18px}.sub a{color:inherit}
+.k{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin-bottom:16px}
+.t{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.t small{display:block;font:800 11px Figtree;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.t b{display:block;font:900 32px/1.1 Figtree;margin-top:4px}.t span{color:var(--ink2);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.card h2{font:800 18px Figtree;margin:0 0 10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.leg{font:600 13px Figtree;color:var(--ink2)}.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 10px;vertical-align:-1px}
+.two{display:grid;gap:16px}@media(min-width:800px){.two{grid-template-columns:1fr 1fr}}
+.bars{list-style:none;margin:0;padding:0}.bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:5px 0}
+.bars li i{grid-column:1/-1;height:8px;border-radius:4px;background:var(--b);width:var(--w);min-width:3px}
+.bars li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#chart{width:100%;height:240px;display:block}
+.tip{font:600 13px Figtree;color:var(--ink2);min-height:20px}
+.note{color:var(--ink2);font-size:13px}
+.empty{color:var(--ink2);padding:20px 0;text-align:center}
+</style></head><body><div class="w">
+<h1>Site stats</h1>
+<p class="sub">mbm01.life visits, counted per day (India time). <span id="upd"></span> · <a href="index.html">Back to the site</a></p>
+<div class="k">
+ <div class="t"><small>Today</small><b id="tV">–</b><span id="tP">visitors</span></div>
+ <div class="t"><small>Last 7 days</small><b id="wV">–</b><span id="wP">visitors</span></div>
+ <div class="t"><small>All time</small><b id="aP">–</b><span>page views</span></div>
+ <div class="t"><small>New people</small><b id="aN">–</b><span>first-ever visits</span></div>
+ <div class="t"><small>On phones</small><b id="mob">–</b><span>of page views</span></div>
+</div>
+<div class="card"><h2>Daily visits <span class="leg"><i style="background:var(--b)"></i>Visitors<i style="background:var(--c)"></i>Page views</span></h2>
+ <svg id="chart" role="img" aria-label="Daily visitors and page views"></svg><div class="tip" id="tip">Tap a day for its numbers.</div></div>
+<div class="two">
+ <div class="card"><h2>Most-opened pages <span class="leg">page views</span></h2><ul class="bars" id="pages"></ul></div>
+ <div class="card"><h2>Where visitors came from <span class="leg">visits</span></h2><ul class="bars" id="src"></ul>
+  <p class="note">"direct" includes WhatsApp and Instagram app taps, which usually hide where they came from.</p></div>
+</div>
+<p class="note">No cookies, IP addresses or names are collected. A visitor is one browser on one day. Counting started on 15 Dec 2026.</p>
+</div>
+<script>
+{
+const API="https://script.google.com/macros/s/AKfycby7EIHjCJ053khkkMHN4-gx1mttPKGnQrIkiNw7YXcTFotYF1it1OUQYgCQzlJSMfd9Ng/exec";
+const $=id=>document.getElementById(id), E=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const N=n=>Number(n||0).toLocaleString("en-IN");
+const NAMES={"index.html":"Homepage","alumnibook.html":"Alumni Book","wall.html":"Photo Wall","info.html":"Reunion info","looks.html":"AI Looks","chai.html":"Chai Break","menu.html":"Food menu","batchmates.html":"Batchmates","play.html":"Play","slam.html":"Slam book","work.html":"Work","news.html":"News","game.html":"Game"};
+const day=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Kolkata"});
+function bars(el,rows,lab,val){ const mx=Math.max(1,...rows.map(val)); el.innerHTML=rows.length?rows.slice(0,10).map(r=>`<li style="--w:${(val(r)/mx*100).toFixed(1)}%"><span>${E(lab(r))}</span><b>${N(val(r))}</b><i></i></li>`).join(""):'<li class="empty">No visits yet.</li>'; }
+function chart(days){
+  const svg=$("chart"), W=svg.clientWidth||800, H=240, pl=34, pb=24, pt=10;
+  const list=[]; const by=Object.fromEntries(days.map(d=>[d.d,d]));
+  const first=days.length?Math.ceil((Date.now()-new Date(days[0].d+"T00:00+05:30"))/864e5):0, span=Math.min(29,Math.max(6,first));
+  for(let i=span;i>=0;i--){ const t=new Date(Date.now()-i*864e5).toLocaleDateString("en-CA",{timeZone:"Asia/Kolkata"}); list.push(by[t]||{d:t,views:0,visitors:0,new:0}); }
+  const mx=Math.max(4,...list.map(d=>d.views)), bw=(W-pl)/list.length, y=v=>H-pb-(v/mx)*(H-pb-pt);
+  let h=""; [0,.5,1].forEach(f=>{ const v=Math.round(mx*f), yy=y(v); h+=`<line x1="${pl}" x2="${W}" y1="${yy}" y2="${yy}" stroke="#EADFCB"/><text x="${pl-6}" y="${yy+4}" text-anchor="end" font-size="11" fill="#5A566A">${v}</text>`; });
+  list.forEach((d,i)=>{ const x=pl+i*bw; h+=`<rect data-i="${i}" x="${x+bw*.18}" y="${y(d.visitors)}" width="${Math.max(2,bw*.64)}" height="${H-pb-y(d.visitors)}" rx="3" fill="#1F5FBF"/><rect data-i="${i}" x="${x}" y="${pt}" width="${bw}" height="${H-pb-pt}" fill="transparent" style="cursor:pointer"/>`;
+    if(list.length<=10||(list.length-1-i)%5===0) h+=`<text x="${x+bw/2}" y="${H-6}" text-anchor="middle" font-size="11" fill="#5A566A">${new Date(d.d+"T12:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"})}</text>`; });
+  h+=`<polyline fill="none" stroke="#F28C28" stroke-width="2.5" stroke-linejoin="round" points="${list.map((d,i)=>`${pl+i*bw+bw/2},${y(d.views)}`).join(" ")}"/>`;
+  list.forEach((d,i)=>{ if(d.views) h+=`<circle cx="${pl+i*bw+bw/2}" cy="${y(d.views)}" r="3" fill="#F28C28"/>`; });
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.innerHTML=h;
+  svg.onclick=e=>{ const i=e.target.dataset.i; if(i==null) return; const d=list[i]; $("tip").textContent=`${new Date(d.d+"T12:00").toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"})}: ${N(d.visitors)} visitors, ${N(d.views)} page views, ${N(d.new)} new`; };
+}
+fetch(API+"?action=hits").then(r=>r.json()).then(s=>{
+  const days=s.days||[], t=days.find(d=>d.d===day)||{views:0,visitors:0};
+  const wk=days.filter(d=>d.d>new Date(Date.now()-7*864e5).toLocaleDateString("en-CA",{timeZone:"Asia/Kolkata"}));
+  $("tV").textContent=N(t.visitors); $("tP").textContent=`visitors · ${N(t.views)} page views`;
+  $("wV").textContent=N(wk.reduce((a,d)=>a+d.visitors,0)); $("wP").textContent=`visitors · ${N(wk.reduce((a,d)=>a+d.views,0))} page views`;
+  $("aP").textContent=N(s.total.views); $("aN").textContent=N(s.total.new);
+  const mv=days.reduce((a,d)=>a+d.mobile,0); $("mob").textContent=s.total.views?Math.round(mv/s.total.views*100)+"%":"–";
+  $("upd").textContent="Updated "+s.updated+" IST.";
+  bars($("pages"),s.pages||[],r=>NAMES[r.p]||r.p,r=>r.views); bars($("src"),s.sources||[],r=>r.s,r=>r.visits);
+  chart(days); addEventListener("resize",()=>chart(days));
+}).catch(()=>{ $("upd").textContent="Couldn't load stats. Try again in a minute."; });
+}
+</script></body></html>

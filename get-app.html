@@ -49,4 +49,4 @@ ol{margin:0;padding-left:22px}li{margin:6px 0}
   $('install').onclick=function(){ if(!deferred) return; deferred.prompt(); deferred.userChoice.then(function(c){ $('instMsg').textContent=c.outcome==='accepted'?'Installed! Look for MBM \'01 on your home screen.':'No problem, you can install it later.'; deferred=null; }); };
 })();
 </script>
-</body></html>
+<script src="hit.js" defer></script></body></html>

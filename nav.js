@@ -80,3 +80,4 @@
 
   old.parentNode.replaceChild(nav, old);
 })();
+(function(){ if (document.querySelector('script[src^="hit.js"]')) return; var s = document.createElement("script"); s.src = "hit.js"; s.defer = true; document.head.appendChild(s); })();
