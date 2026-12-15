@@ -66,6 +66,11 @@ a{color:inherit}img{display:block;max-width:100%}
 .foot{text-align:center;padding:24px 0 0;font:italic 16px var(--serif);color:var(--ink-2)}
 .ear{background:var(--ink);color:#fff;padding:8px 12px;border:0;margin-top:8px}
 .sec>h2{border-left:8px solid var(--saf);padding-left:12px}.sec>p.s{padding-left:20px}
+.vid{background:#000;box-shadow:0 10px 30px rgba(0,0,0,.18)}.vid video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.cap a{color:var(--red);font-weight:700}
+.side a.box.dress{display:block;text-decoration:none;border-top-color:var(--pink)}
+.dress ul{list-style:none;margin:6px 0 10px;padding:0}.dress li{padding:5px 0;border-bottom:1px dotted var(--ink-2);font-size:15px}.dress li b{display:block;font:800 11px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--pink)}
+.dress span{font:800 14px var(--body);text-decoration:underline}
 </style></head><body>
 <nav></nav>
 <div class="paper">
@@ -77,11 +82,11 @@ a{color:inherit}img{display:block;max-width:100%}
  <div class="ear"><span><b id="dd">11 days</b> to the reunion</span><span>25–27 Dec · Garh Govind, Jodhpur</span><span id="wallN">Photo Wall: busy</span></div>
  <section class="front">
   <div class="lead">
-   <div class="kick">Exclusive</div>
-   <h2 class="hl">Batch of 2001 returns to Jodhpur after 25 years</h2>
-   <p class="dek">Engineers, founders, professors and one Rajasthani royal (AI-assisted) expected to gather at Garh Govind this Christmas.</p>
-   <a class="fig" href="wall.html" id="leadFig"><img id="leadImg" alt="From the Photo Wall"></a>
-   <p class="cap" id="leadCap">From the Photo Wall.</p>
+   <div class="kick">Exclusive · Video</div>
+   <h2 class="hl">Batch of 2001 drops a song before the reunion</h2>
+   <p class="dek">Nehru jackets, dark glasses and 25 years of dosti. The gang lip-syncs its way to Jodhpur. Sound on.</p>
+   <div class="vid"><video id="song" controls playsinline preload="metadata" poster="video/mbm01-song.jpg"><source src="video/mbm01-song.mp4" type="video/mp4"></video></div>
+   <p class="cap">The MBM '01 song, 3 min 36 s. <a href="video/mbm01-song.mp4" download>Save the video</a></p>
    <div class="cols">
     <p>JODHPUR. A quarter century after they last queued outside the MBM canteen, the 2001 batch is packing its bags. Sources confirm three days of felicitation, a campus walk and cultural nights.</p>
     <p>Ahead of the trip, batchmates have dug out hostel photos, farewell pictures and lab-coat evidence for the Photo Wall. Everyone's story now sits in the new Alumni Book.</p>
@@ -91,6 +96,7 @@ a{color:inherit}img{display:block;max-width:100%}
   </div>
   <aside class="side">
    <div class="box c"><div class="kick">Countdown</div><div class="count" id="big">11<small>days to go</small></div></div>
+   <a class="box dress" href="dresscode.html"><div class="kick">Style section</div><h3>What to wear</h3><ul><li><b>25 Dec, day</b> Formal / smart casual</li><li><b>25 Dec, night</b> Ethnic</li><li><b>26 Dec, day</b> Formal + Nehru jacket, sarees</li><li><b>26 Dec, night</b> Western</li></ul><span>Full dress code and ramp walk →</span></a>
    <div class="box"><div class="kick">Census</div><h3>Where the batch lives now</h3><ul class="cities" id="cities"></ul><p style="margin:8px 0 0"><a href="alumnibook.html" style="font:800 14px var(--body)">See the map in the book →</a></p></div>
   </aside>
  </section>
@@ -123,8 +129,7 @@ const day=Math.floor(Date.now()/864e5), pick=[0,1,2,3].map(i=>P[(day*7+i*23)%P.l
 $("stories").innerHTML=pick.map((p,i)=>`<a class="story" style="--c:${["#D63B2F","#1F5FBF","#E0457B","#1F8F4E"][i]}" href="alumnibook.html#who=${E(p[3])}"><img src="img/${E(p[2])}" alt=""><div><b>${E(p[0])}</b><i>${E(p[5])} · ${E(p[4])}</i><span>${E(p[6])}</span></div></a>`).join("");
 fetch(API+"?action=wall").then(r=>r.json()).then(d=>{ const A=(d.photos||[]).filter(x=>!x.video&&!/AI look/.test(x.caption||"")), love=x=>x.react.laugh+x.react.heart+x.react.fire;
   if(A.length) $("wallN").textContent=`Photo Wall: ${A.length} photos`;
-  const best=[...A].sort((a,b)=>love(b)-love(a)); const lead=best[day%Math.min(5,best.length)];
-  if(lead){ $("leadImg").src=th(lead.photo,1200); $("leadFig").href="wall.html#p="+lead.id; $("leadCap").textContent=`${lead.caption||"From the Photo Wall"}. Sent in by ${lead.uploader}.`; }
+  const best=[...A].sort((a,b)=>love(b)-love(a)); const lead=null;
   $("strip").innerHTML=best.filter(x=>x!==lead).slice(0,12).map(p=>`<a href="wall.html#p=${E(p.id)}"><img src="${th(p.photo,400)}" alt="" loading="lazy"><span>${E(p.caption||p.uploader)}</span></a>`).join("");
 }).catch(()=>{});
 }

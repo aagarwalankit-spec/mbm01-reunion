@@ -8,7 +8,7 @@
   var GROUPS = [
     { t: "The reunion", items: [
       ["Schedule", H("#schedule"), "🗓️"], ["Venues", H("#venues"), "🏰"], ["Travel & stay", H("#travel"), "🚆"],
-      ["Food menu", "menu.html", "🍛"], ["Announcements", "news.html", "📣"], ["FAQ", H("#faq"), "❓"], ["Get the app", "get-app.html", "📲"] ] },
+      ["Dress code", "dresscode.html", "👗"], ["Food menu", "menu.html", "🍛"], ["Announcements", "news.html", "📣"], ["FAQ", H("#faq"), "❓"], ["Get the app", "get-app.html", "📲"] ] },
     { t: "Batchmates", items: [
       ["Batch list", H("#batch"), "✅"], ["Then & Now", "batchmates.html", "📸"], ["Slam Book", "slam.html", "📖"], ["Professional Wall", "work.html", "🏢"], ["Memories", H("#memories"), "🎞️"] ] },
     { t: "Photos", items: [ ["AI Looks", "looks.html", "🪄"], ["Photo Wall", "wall.html", "🖼️"], ["Photo Booth", "booth.html", "🤳"], ["Poster Maker", "poster.html", "🎨"], ["Post to Instagram", "insta.html", "📸"], ["Photo Book", "book.html", "📖"] ] },
