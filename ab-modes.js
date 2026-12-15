@@ -152,6 +152,65 @@ function quiz(){ const v=views.quiz, pool=P.filter(p=>p.photo), p=pool[Math.floo
 function confetti(){ if(matchMedia("(prefers-reduced-motion: reduce)").matches) return; const box=document.createElement("div"); box.className="conf"; const cs=Object.values(COL).concat(["#F2B84B","#fff"]);
   box.innerHTML=Array.from({length:60},(_,i)=>`<i style="left:${Math.random()*100}%;background:${cs[i%cs.length]};animation-delay:${Math.random()*.3}s;transform:rotate(${Math.random()*360}deg)"></i>`).join(""); document.body.appendChild(box); setTimeout(()=>box.remove(),1800); }
 
+/* ---------- filter by location ---------- */
+(function(){
+  const st=document.createElement("style");
+  st.textContent=`.locf{position:relative;flex:0 1 auto}
+.locf select{appearance:none;-webkit-appearance:none;font:700 14px Inter;color:var(--ink);background:var(--p);border:1px solid var(--line);border-radius:12px;padding:11px 34px 11px 36px;cursor:pointer;max-width:220px}
+.locf select:focus{outline:2px solid var(--acc);outline-offset:1px}
+.locf:before{content:"📍";position:absolute;left:12px;top:10px;pointer-events:none}
+.locf:after{content:"▾";position:absolute;right:13px;top:10px;color:var(--ink2);pointer-events:none}
+.locf.on select{border-color:var(--acc);color:var(--acc)}
+.lp{position:fixed;inset:0;z-index:35;background:rgba(8,6,4,.72);backdrop-filter:blur(6px);display:flex;justify-content:center;align-items:flex-start;overflow:auto;padding:24px 16px;animation:fade .2s}
+.lp .in{width:min(980px,100%);background:var(--g);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lp .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.lp h2{font:900 clamp(24px,4vw,34px)/1.1 "Playfair Display",serif;margin:0}.lp h2 em{color:var(--acc);font-style:normal}
+.lp .sub{color:var(--ink2);font:500 14px Inter;margin:4px 0 0}
+.lp .x{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--p);color:var(--ink);font-size:20px;cursor:pointer}
+.lp .loc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.lp .loc button{font:700 12.5px Inter;color:var(--ink2);background:var(--p);border:1px solid var(--line);border-radius:999px;padding:6px 11px;cursor:pointer}
+.lp .loc button.on{color:var(--g);background:var(--acc);border-color:var(--acc)}
+.lp .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
+.lp .pc{display:flex;gap:10px;align-items:center;text-align:left;background:var(--p);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:14px;padding:10px;color:var(--ink);cursor:pointer;transition:transform .15s}
+.lp .pc:hover{transform:translateY(-2px);border-color:var(--c)}
+.lp .pc img,.lp .pc .ini{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 20%;flex:none;background:#3a3129;display:grid;place-items:center;font-weight:800}
+.lp .pc b{display:block;font:800 15px/1.2 Inter}.lp .pc small{display:block;color:var(--ink2);font:500 12.5px/1.35 Inter;margin-top:2px}
+.lp .pc i{display:block;font:700 11px Inter;font-style:normal;color:var(--c);margin-top:3px;filter:brightness(1.15)}
+@media(max-width:600px){.locf{flex:1 1 100%}.locf select{max-width:none;width:100%}}`;
+  document.head.appendChild(st);
+  const by={}; P.forEach(p=>{ const c=cityOf(p.city); (by[c]=by[c]||[]).push(p); });
+  const order=["Rajasthan","Rest of India","United States","United Kingdom","Europe","Australia"];
+  const R={}; Object.keys(by).forEach(c=>{ (R[region(c)]=R[region(c)]||[]).push(c); });
+  const abroad=P.filter(p=>ABROAD[cityOf(p.city)]);
+  const wrap=document.createElement("label"); wrap.className="locf"; wrap.title="Filter by location";
+  wrap.innerHTML=`<span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Filter by location</span><select id="locsel"><option value="">All locations</option>`+
+    order.filter(r=>R[r]).map(r=>{ const cs=R[r].sort((a,b)=>by[b].length-by[a].length||a.localeCompare(b)), n=cs.reduce((s,c)=>s+by[c].length,0);
+      return `<optgroup label="${E(r)}">`+(cs.length>1?`<option value="r:${E(r)}">All of ${E(r)} (${n})</option>`:"")+cs.map(c=>`<option value="c:${E(c)}">${E(c)} (${by[c].length})</option>`).join("")+`</optgroup>`; }).join("")+
+    `<optgroup label="Abroad"><option value="a:">Everyone abroad (${abroad.length})</option></optgroup></select>`;
+  document.querySelector(".bar .sr").after(wrap);
+  const sel=$("locsel");
+  const pick=v=>{ if(!v) return null; const [k,x]=[v.slice(0,1),v.slice(2)];
+    if(k==="c"&&by[x]) return {t:x,L:by[x]}; if(k==="r"&&R[x]) return {t:x,L:P.filter(p=>region(cityOf(p.city))===x)}; if(k==="a") return {t:"abroad",L:abroad}; return null; };
+  function close(){ const o=$("lp"); if(o) o.remove(); sel.value=""; wrap.classList.remove("on"); document.body.style.overflow=""; if(/^#loc=/.test(location.hash)) history.replaceState(null,"",location.pathname); }
+  function show(v){ const r=pick(v); if(!r){ close(); return; } sel.value=v; wrap.classList.add("on");
+    const L=r.L.slice().sort((a,b)=>a.name.localeCompare(b.name)), sub={};
+    L.forEach(p=>{ const l=locOf(p.city)||(r.t===cityOf(p.city)?null:cityOf(p.city)); if(l) sub[l]=(sub[l]||0)+1; });
+    let o=$("lp"); if(!o){ o=document.createElement("div"); o.id="lp"; o.className="lp"; document.body.appendChild(o); }
+    document.body.style.overflow="hidden";
+    const where=r.t==="abroad"?"abroad":"in <em>"+E(r.t)+"</em>";
+    o.innerHTML=`<div class="in" role="dialog" aria-label="Batchmates by location"><div class="hd"><div><h2>${L.length} batchmate${L.length===1?"":"s"} ${where}</h2><p class="sub">Tap anyone to read their story.</p></div><button type="button" class="x" aria-label="Close">✕</button></div>
+      ${Object.keys(sub).length>1?`<div class="loc"><button type="button" class="on" data-l="">All (${L.length})</button>${Object.entries(sub).sort((a,b)=>b[1]-a[1]).map(([l,n])=>`<button type="button" data-l="${E(l)}">${E(l)} (${n})</button>`).join("")}</div>`:""}
+      <div class="grid">${L.map(p=>`<button type="button" class="pc" style="--c:${COL[p.branch]}" data-id="${p.id}" data-l="${E(locOf(p.city)||cityOf(p.city))}">${face(p)}<span><b>${E(p.name)}</b><small>${E(p.role)}</small><i>${E(p.city)} · ${E(p.branch)}</i></span></button>`).join("")}</div></div>`;
+    o.querySelector(".x").onclick=close; o.onclick=e=>{ if(e.target===o) close(); };
+    o.querySelectorAll(".pc").forEach(b=>b.onclick=()=>open(P.find(p=>p.id===b.dataset.id)));
+    o.querySelectorAll(".loc button").forEach(b=>b.onclick=()=>{ o.querySelectorAll(".loc button").forEach(x=>x.classList.toggle("on",x===b)); const l=b.dataset.l; o.querySelectorAll(".pc").forEach(c=>c.hidden=!!l&&c.dataset.l!==l); });
+    history.replaceState(null,"","#loc="+encodeURIComponent(v));
+  }
+  sel.onchange=()=>show(sel.value);
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&$("lp")&&!document.querySelector(".mod")) close(); });
+  const m=location.hash.match(/^#loc=(.+)$/); if(m) setTimeout(()=>show(decodeURIComponent(m[1])),300);
+})();
+
 /* ---------- start ---------- */
 const h=location.hash.slice(1); setMode(["faces","cities","quiz"].includes(h)?h:"book");
 })();
