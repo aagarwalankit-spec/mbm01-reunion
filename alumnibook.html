@@ -219,7 +219,7 @@ body{font-family:Inter,sans-serif;overflow-x:hidden}
 const W=794,H=1123, STY=[["Magazine",1],["Scrapbook",2],["Bold",3],["Newspaper",4],["Boarding pass",5],["Social",6]];
 const BR=Object.keys(COL);
 const slug=s=>s.toLowerCase().replace(/[^a-z]+/g,"-").replace(/^-|-$/g,"");
-const byPage={}; BOOK.profiles.forEach(p=>{ p.id=slug(p.name); (byPage[p.page]=byPage[p.page]||[]).push(p); });
+const byPage={}; BOOK.profiles.forEach(p=>{ p.id=p.id||slug(p.name); (byPage[p.page]=byPage[p.page]||[]).push(p); });
 // album lookup: which album photo belongs to a batchmate
 const norm=s=>(s||"").toLowerCase().normalize("NFD").replace(/[^a-z ]/g," ").replace(/\s+/g," ").trim();
 const tok=s=>norm(s).split(" ").filter(w=>w.length>1);
@@ -339,7 +339,7 @@ try{ const s=+localStorage.getItem("abStyle"); if(s>=1&&s<=6){ S=s; sb.querySele
 const ch=document.getElementById("chips"); ch.innerHTML=`<button data-b="" type="button">📖 Cover</button>`+BR.map(b=>`<button type="button" data-b="${b}"><i style="background:${COL[b]}"></i>${b}</button>`).join("")+`<button type="button" data-b="__alb">♥ Family Album</button>`;
 ch.querySelectorAll("button").forEach(b=>b.onclick=()=>{ const v=b.dataset.b; const i=v===""?0:v==="__alb"?PAGES.findIndex(x=>x.k==="alb"):PAGES.findIndex(x=>x.k==="prof"&&x.list[0].branch===v); go(i); });
 // deep link
-const m=location.hash.match(/who=([a-z-]+)/); draw(); if(m){ const p=BOOK.profiles.find(x=>x.id===m[1]); if(p){ jumpTo(p); setTimeout(()=>openP(p.id),400); } }
+const m=location.hash.match(/who=([a-z0-9-]+)/); draw(); if(m){ const p=BOOK.profiles.find(x=>x.id===m[1]); if(p){ jumpTo(p); setTimeout(()=>openP(p.id),400); } }
 window.__ab={go,openP,step,PAGES};
 })();
 </script>

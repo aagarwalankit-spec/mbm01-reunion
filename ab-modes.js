@@ -74,12 +74,12 @@ addEventListener("keydown",e=>{ if(!st) return; if(e.key==="Escape") closeStorie
 // city name as printed -> [display city, locality]
 const GROUP={"Gurgaon":["Delhi NCR","Gurugram"],"Gurugram":["Delhi NCR","Gurugram"],"Noida":["Delhi NCR","Noida"],"Greater Noida":["Delhi NCR","Greater Noida"],"Delhi":["Delhi NCR","Delhi"],
  "Fremont, California":["SF Bay Area","Fremont"],"Milpitas, California":["SF Bay Area","Milpitas"],"Pleasanton, California":["SF Bay Area","Pleasanton"],
- "Bangalore":["Bengaluru"],"Kekri, Ajmer":["Ajmer","Kekri"],"Ajmer, Rajasthan":["Ajmer"],"Kolkata / Jaipur":["Kolkata"],"Surat, Gujarat":["Surat"]};
+ "Bangalore":["Bengaluru"],"Kekri, Ajmer":["Ajmer","Kekri"],"Ajmer, Rajasthan":["Ajmer"],"Kolkata / Jaipur":["Kolkata"],"Surat, Gujarat":["Surat"],"New Delhi":["Delhi NCR","Delhi"],"Delhi NCR":["Delhi NCR"],"Ghaziabad":["Delhi NCR","Ghaziabad"],"San Ramon, California, USA":["SF Bay Area","San Ramon"],"San Ramon, California":["SF Bay Area","San Ramon"],"Rajkot, Gujarat":["Rajkot"],"Alwar, Rajasthan":["Alwar"],"Sikar, Rajasthan":["Sikar"],"Jaipur, Rajasthan":["Jaipur"],"Khetri Nagar, Jhunjhunu":["Khetri Nagar"],"Gayaji, Bihar":["Gaya"],"Ahmedabad / Jodhpur":["Ahmedabad"],"Navi Mumbai":["Mumbai","Navi Mumbai"],"Dallas, Texas (USA)":["Dallas"],"Edison, New Jersey":["New Jersey","Edison"],"New Jersey, USA":["New Jersey"],"Columbus, Ohio":["Columbus"],"Bentonville, Arkansas":["Bentonville"],"Andover, USA":["Andover"],"Aarhus, Denmark":["Aarhus"],"Melbourne, Australia":["Melbourne"],"Orlando, Florida":["Orlando"]};
 const cityOf=c=>{ const g=GROUP[c]; return g?g[0]:c.replace(/, (Texas|Indiana|USA|UK|Netherlands|Australia)$/,""); };
 const locOf=c=>{ const g=GROUP[c]; return g&&g[1]?g[1]:null; };
-const RAJ=["Jaipur","Jodhpur","Udaipur","Bhilwara","Sri Ganganagar","Dholpur","Sikar","Ajmer","Bikaner","Kota"];
+const RAJ=["Jaipur","Jodhpur","Udaipur","Bhilwara","Sri Ganganagar","Dholpur","Sikar","Ajmer","Bikaner","Kota","Alwar","Khetri Nagar","Suratgarh","Barmer","Pali","Nagaur","Jhunjhunu","Chittorgarh","Banswara"];
 const ABROAD={"SF Bay Area":"United States","Houston":"United States","Dallas":"United States","The Woodlands":"United States","Philadelphia":"United States","New Jersey":"United States","New York":"United States","Carmel":"United States",
- "Bourne":"United Kingdom","Cheltenham":"United Kingdom","Wokingham":"United Kingdom","Veldhoven":"Europe","Amsterdam":"Europe","Melbourne":"Australia"};
+ "Bourne":"United Kingdom","Cheltenham":"United Kingdom","Wokingham":"United Kingdom","Veldhoven":"Europe","Amsterdam":"Europe","Melbourne":"Asia-Pacific","Columbus":"United States","Bentonville":"United States","Andover":"United States","San Ramon":"United States","Aarhus":"Europe","Singapore":"Asia-Pacific","Michigan":"United States","Orlando":"United States","Reading":"United Kingdom"};
 const region=c=>RAJ.includes(c)?"Rajasthan":ABROAD[c]||"Rest of India";
 const TAG={"Jaipur":"The Pink City","Jodhpur":"Home ground · The Blue City","Udaipur":"City of Lakes","Bikaner":"Junagarh & bhujia","Ajmer":"Dargah city","Kota":"Coaching capital","Mumbai":"Gateway of India","Bengaluru":"Garden City","Pune":"Oxford of the East","Hyderabad":"Charminar & biryani","Delhi NCR":"India Gate & beyond","Kolkata":"City of Joy","Ahmedabad":"Sabarmati riverfront","Surat":"Diamond city","Prayagraj":"Sangam city","Belagavi":"Gateway to Goa","SF Bay Area":"Golden Gate & Silicon Valley","New York":"The Big Apple","Houston":"Space City","Dallas":"Big D","Philadelphia":"City of Brotherly Love","Amsterdam":"Canals & bikes","Melbourne":"Trams & coffee","Cheltenham":"Regency spa town","Wokingham":"Berkshire market town","Bourne":"Lincolnshire town","Veldhoven":"Brainport Eindhoven","New Jersey":"The Garden State","The Woodlands":"Forest city, Texas","Carmel":"Roundabout capital, Indiana"};
 // ---- illustrated scenes (SVG, viewBox 0 0 400 220) ----
@@ -117,7 +117,7 @@ let pickCity=null;
 function cities(){ const v=views.cities, q=($("q").value||"").toLowerCase().trim();
   const by={}; P.forEach(p=>{ const c=cityOf(p.city); (by[c]=by[c]||[]).push(p); });
   const R={}; Object.entries(by).forEach(([c,L])=>{ (R[region(c)]=R[region(c)]||[]).push([c,L]); });
-  const order=["Rajasthan","Rest of India","United States","United Kingdom","Europe","Australia"];
+  const order=["Rajasthan","Rest of India","United States","United Kingdom","Europe","Asia-Pacific"];
   const abroad=P.filter(p=>ABROAD[cityOf(p.city)]).length, jod=(by["Jodhpur"]||[]).length;
   const locs=L=>{ const m={}; L.forEach(p=>{ const l=locOf(p.city); if(l) m[l]=(m[l]||0)+1; }); const e=Object.entries(m).sort((a,b)=>b[1]-a[1]); return e.length>1?e.map(([k,n])=>`${E(k)} ${n}`).join(" · "):""; };
   v.innerHTML=`<div class="cwrap"><div class="vh"><div><h2>Where the batch lives now</h2><p>${Object.keys(by).length} cities, ${abroad} batchmates abroad, ${jod} still in Jodhpur. Tap a city to see who's there.</p></div>
@@ -179,7 +179,7 @@ function confetti(){ if(matchMedia("(prefers-reduced-motion: reduce)").matches) 
 @media(max-width:600px){.locf{flex:1 1 100%}.locf select{max-width:none;width:100%}}`;
   document.head.appendChild(st);
   const by={}; P.forEach(p=>{ const c=cityOf(p.city); (by[c]=by[c]||[]).push(p); });
-  const order=["Rajasthan","Rest of India","United States","United Kingdom","Europe","Australia"];
+  const order=["Rajasthan","Rest of India","United States","United Kingdom","Europe","Asia-Pacific"];
   const R={}; Object.keys(by).forEach(c=>{ (R[region(c)]=R[region(c)]||[]).push(c); });
   const abroad=P.filter(p=>ABROAD[cityOf(p.city)]);
   const wrap=document.createElement("label"); wrap.className="locf"; wrap.title="Filter by location";
